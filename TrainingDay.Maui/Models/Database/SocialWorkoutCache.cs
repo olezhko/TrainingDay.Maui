@@ -34,26 +34,29 @@ public class SocialWorkoutCacheEntity
 
     public bool LikedByMe { get; set; }
 
-    public static SocialWorkoutCacheEntity FromDto(SocialWorkoutDto dto)
+    public int AddedToWorkoutsCount { get; set; }
+
+    public static SocialWorkoutCacheEntity FromDomain(SocialWorkout item)
     {
         return new SocialWorkoutCacheEntity
         {
-            ServerId = dto.Id,
-            OwnerUserId = dto.OwnerUserId,
-            OwnerNickname = dto.OwnerNickname,
-            WorkoutName = dto.WorkoutName,
-            Date = dto.Date,
-            DurationTicks = dto.Duration.Ticks,
-            BaseExercisesJson = JsonSerializer.Serialize(dto.BaseExercises),
-            CustomExercisesJson = JsonSerializer.Serialize(dto.CustomExercises),
-            LikesCount = dto.LikesCount,
-            LikedByMe = dto.LikedByMe,
+            ServerId = item.Id,
+            OwnerUserId = item.OwnerUserId,
+            OwnerNickname = item.OwnerNickname,
+            WorkoutName = item.WorkoutName,
+            Date = item.Date,
+            DurationTicks = item.Duration.Ticks,
+            BaseExercisesJson = JsonSerializer.Serialize(item.BaseExercises),
+            CustomExercisesJson = JsonSerializer.Serialize(item.CustomExercises),
+            LikesCount = item.LikesCount,
+            LikedByMe = item.LikedByMe,
+            AddedToWorkoutsCount = item.AddedToWorkoutsCount,
         };
     }
 
-    public SocialWorkoutDto ToDto()
+    public SocialWorkout ToDomain()
     {
-        return new SocialWorkoutDto
+        return new SocialWorkout
         {
             Id = ServerId,
             OwnerUserId = OwnerUserId,
@@ -65,6 +68,7 @@ public class SocialWorkoutCacheEntity
             CustomExercises = JsonSerializer.Deserialize<List<SocialWorkoutExerciseDto>>(CustomExercisesJson) ?? [],
             LikesCount = LikesCount,
             LikedByMe = LikedByMe,
+            AddedToWorkoutsCount = AddedToWorkoutsCount,
         };
     }
 }

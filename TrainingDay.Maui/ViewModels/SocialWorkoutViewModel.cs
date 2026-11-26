@@ -11,7 +11,7 @@ namespace TrainingDay.Maui.ViewModels;
 
 public class SocialWorkoutViewModel : BaseViewModel
 {
-    public SocialWorkoutViewModel(SocialWorkoutDto dto, IReadOnlyList<ExerciseEntity> localExercises)
+    public SocialWorkoutViewModel(SocialWorkout dto, IReadOnlyList<ExerciseEntity> localExercises)
     {
         ServerId = dto.Id;
         OwnerNickname = dto.OwnerNickname;
@@ -21,6 +21,7 @@ public class SocialWorkoutViewModel : BaseViewModel
         Exercises = MergeExercises(dto, localExercises);
         LikesCount = dto.LikesCount;
         IsLikedByMe = dto.LikedByMe;
+        AddedToWorkoutsCount = dto.AddedToWorkoutsCount;
 
         TopMuscles = string.Join(", ", Exercises
             .SelectMany(item => MuscleViewModelExtensions.ConvertFromStringToList(string.Join(",", item.MusclesString)))
@@ -35,7 +36,7 @@ public class SocialWorkoutViewModel : BaseViewModel
     /// exercise content it already owns); resolve name/muscles/tags from the local exercise DB.
     /// Custom exercises already carry their own name/muscles/tags from the server.
     /// </summary>
-    private static List<SocialWorkoutExerciseDisplay> MergeExercises(SocialWorkoutDto dto, IReadOnlyList<ExerciseEntity> localExercises)
+    private static List<SocialWorkoutExerciseDisplay> MergeExercises(SocialWorkout dto, IReadOnlyList<ExerciseEntity> localExercises)
     {
         var result = new List<SocialWorkoutExerciseDisplay>();
 
@@ -162,6 +163,21 @@ public class SocialWorkoutViewModel : BaseViewModel
         get => isLikedByMe;
         set => SetProperty(ref isLikedByMe, value);
     }
+
+    private int addedToWorkoutsCount;
+    public int AddedToWorkoutsCount
+    {
+        get => addedToWorkoutsCount;
+        set
+        {
+            if (SetProperty(ref addedToWorkoutsCount, value))
+            {
+                OnPropertyChanged(nameof(HasAddedToWorkouts));
+            }
+        }
+    }
+
+    public bool HasAddedToWorkouts => AddedToWorkoutsCount > 0;
 
     /// <summary>
     /// Optimistically flips the like state so the heart reacts instantly, then rolls back if the server rejects it.

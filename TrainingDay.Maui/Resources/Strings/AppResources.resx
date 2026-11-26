@@ -903,4 +903,67 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="FavouriteString" xml:space="preserve">
     <value>Favourite</value>
   </data>
+  <data name="AddedToWorkoutsString" xml:space="preserve">
+    <value>Added to workouts</value>
+  </data>
+  <data name="AddedToWorkoutsCountFormat" xml:space="preserve">
+    <value>Added to workouts: {0}</value>
+  </data>
+  <data name="ProgressTitle" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="ProgressCardHint" xml:space="preserve">
+    <value>How your weights and reps grow</value>
+  </data>
+  <data name="ProgressEmptyTitle" xml:space="preserve">
+    <value>Not enough data yet</value>
+  </data>
+  <data name="ProgressEmptyHint" xml:space="preserve">
+    <value>Do the same exercise in at least two workouts in this period to see your progress.</value>
+  </data>
+  <data name="ProgressAllTime" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="ProgressMetricMaxWeight" xml:space="preserve">
+    <value>Max weight</value>
+  </data>
+  <data name="ProgressMetricOneRepMax" xml:space="preserve">
+    <value>Est. 1RM</value>
+  </data>
+  <data name="ProgressMetricVolume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="ProgressMetricMaxReps" xml:space="preserve">
+    <value>Max reps</value>
+  </data>
+  <data name="ProgressMetricTotalReps" xml:space="preserve">
+    <value>Total reps</value>
+  </data>
+  <data name="ProgressMetricTime" xml:space="preserve">
+    <value>Best time</value>
+  </data>
+  <data name="ProgressRecordsTitle" xml:space="preserve">
+    <value>Personal records</value>
+  </data>
+  <data name="ProgressFirst" xml:space="preserve">
+    <value>First</value>
+  </data>
+  <data name="ProgressLatest" xml:space="preserve">
+    <value>Latest</value>
+  </data>
+  <data name="ProgressChange" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="ProgressSessionsFormat" xml:space="preserve">
+    <value>Workouts: {0}</value>
+  </data>
+  <data name="ProgressNoDataInPeriod" xml:space="preserve">
+    <value>No workouts with this exercise in this period</value>
+  </data>
+  <data name="NewRecordsTitle" xml:space="preserve">
+    <value>New personal records!</value>
+  </data>
+  <data name="NewRecordPreviousFormat" xml:space="preserve">
+    <value>Previous best: {0}</value>
+  </data>
 </root>

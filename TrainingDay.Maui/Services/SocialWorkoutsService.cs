@@ -9,11 +9,14 @@ public interface ISocialWorkoutsService
 {
     Task ShareWorkoutAsync(ShareSocialWorkoutRequest workout);
 
-    Task<IReadOnlyList<SocialWorkoutDto>> GetFeedAsync(int page, int pageSize);
+    Task<IReadOnlyList<SocialWorkout>> GetFeedAsync(int page, int pageSize);
 
     Task<bool> LikeAsync(string serverId);
 
     Task<bool> UnlikeAsync(string serverId);
+
+    /// <summary>Records one 'Add to my workouts' click. Returns the new count, or null if the call failed.</summary>
+    Task<int?> RegisterAddedToWorkoutsAsync(string serverId);
 }
 
 public class HttpSocialWorkoutsService : IDisposable, ISocialWorkoutsService
@@ -47,7 +50,7 @@ public class HttpSocialWorkoutsService : IDisposable, ISocialWorkoutsService
         await client.ExecuteAsync(request);
     }
 
-    public async Task<IReadOnlyList<SocialWorkoutDto>> GetFeedAsync(int page, int pageSize)
+    public async Task<IReadOnlyList<SocialWorkout>> GetFeedAsync(int page, int pageSize)
     {
         var request = CreateAuthorizedRequest(string.Empty, Method.Get);
         request.AddQueryParameter("page", page);
@@ -59,7 +62,7 @@ public class HttpSocialWorkoutsService : IDisposable, ISocialWorkoutsService
             return [];
         }
 
-        var result = JsonSerializer.Deserialize<PagedResult<SocialWorkoutDto>>(response.Content, JsonOptions);
+        var result = JsonSerializer.Deserialize<PagedResult<SocialWorkout>>(response.Content, JsonOptions);
         return result?.Items ?? [];
     }
 
@@ -85,6 +88,19 @@ public class HttpSocialWorkoutsService : IDisposable, ISocialWorkoutsService
         var request = CreateAuthorizedRequest($"{serverId}/like", Method.Delete);
         var response = await client.ExecuteAsync(request);
         return response.IsSuccessful;
+    }
+
+    public async Task<int?> RegisterAddedToWorkoutsAsync(string serverId)
+    {
+        // Anonymous endpoint: counting works for logged-out users too.
+        var request = new RestRequest($"{serverId}/added-to-workouts", Method.Post);
+        var response = await client.ExecuteAsync(request);
+        if (!response.IsSuccessful || !int.TryParse(response.Content, out var count))
+        {
+            return null;
+        }
+
+        return count;
     }
 
     private RestRequest CreateAuthorizedRequest(string resource, Method method)

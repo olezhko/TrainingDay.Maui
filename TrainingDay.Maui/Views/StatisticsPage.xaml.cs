@@ -17,4 +17,9 @@ public partial class StatisticsPage : ContentPage
         base.OnAppearing();
         await viewModel.LoadDataAsync();
     }
+
+    private async void OpenProgress_Tapped(object? sender, TappedEventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ProgressPage));
+    }
 }

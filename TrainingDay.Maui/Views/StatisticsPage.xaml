@@ -56,6 +56,22 @@
 
         <ScrollView IsVisible="{Binding IsLastTrainingsAvailable}">
             <VerticalStackLayout Padding="10" Spacing="10">
+                <!-- Entry to per-exercise progress: how weights and reps grew -->
+                <Border Style="{StaticResource StatTileStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OpenProgress_Tapped"/>
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Text="📈" FontSize="28" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{x:Static resx:AppResources.ProgressTitle}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Main}"/>
+                            <Label Style="{StaticResource StatCaptionStyle}" Text="{x:Static resx:AppResources.ProgressCardHint}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="›" FontSize="26" VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray500}}"/>
+                    </Grid>
+                </Border>
+
                 <!-- Key numbers as tiles: the value first, what it means underneath -->
                 <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
                     <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource StatTileStyle}">

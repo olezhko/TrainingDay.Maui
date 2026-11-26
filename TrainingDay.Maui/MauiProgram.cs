@@ -66,6 +66,11 @@ namespace TrainingDay.Maui
             builder.Services.AddSingleton<IExerciseImageService>(_ => new ExerciseImageService(App.Database));
             builder.Services.AddSingleton<WorkoutService>();
             builder.Services.AddSingleton<IWorkoutQuestinariumService>(_ => new WorkoutQuestinariumService(App.Database));
+            builder.Services.AddSingleton<IProgressService>(_ => new ProgressService(App.Database));
+            builder.Services.AddTransient<ProgressPageViewModel>();
+            builder.Services.AddTransient<ProgressPage>();
+            builder.Services.AddTransient<ExerciseProgressPageViewModel>();
+            builder.Services.AddTransient<ExerciseProgressPage>();
 
             builder.Services.AddSingleton<IAuthService, AuthService>();
             builder.Services.AddSingleton<IUserSettingsService, HttpUserSettingsService>();

@@ -1,8 +1,10 @@
 ﻿using CommunityToolkit.Maui;
 using CommunityToolkit.Maui.Extensions;
 using Microsoft.Maui.Controls.Shapes;
+using TrainingDay.Maui.Models;
 using TrainingDay.Maui.Models.Database;
 using TrainingDay.Maui.Resources.Strings;
+using TrainingDay.Maui.ViewModels;
 
 namespace TrainingDay.Maui.Controls.PopUp
 {
@@ -59,6 +61,103 @@ namespace TrainingDay.Maui.Controls.PopUp
                     new ScrollView { MaximumHeightRequest = 340, Content = messageLabel },
                     okButton,
                 },
+            };
+        }
+
+        // Personal records set in the workout that was just finished: one row per exercise with the new and previous best
+        internal static View BuildNewRecordsPopup(IReadOnlyList<NewPersonalRecord> records)
+        {
+            var titleLabel = new Label
+            {
+                Text = "🏆 " + AppResources.NewRecordsTitle,
+                FontSize = 20,
+                FontAttributes = FontAttributes.Bold,
+                HorizontalTextAlignment = TextAlignment.Center,
+            };
+            SemanticProperties.SetHeadingLevel(titleLabel, SemanticHeadingLevel.Level1);
+
+            var rows = new VerticalStackLayout { Spacing = 8 };
+            foreach (var record in records)
+            {
+                rows.Children.Add(BuildRecordRow(record));
+            }
+
+            var okButton = new Button
+            {
+                Text = AppResources.OkString,
+                FontSize = 15,
+                HeightRequest = 44,
+                Style = App.Current.Resources["ActionButton"] as Style,
+            };
+
+            // Closing twice throws, so ignore taps after the first one
+            bool isClosing = false;
+            okButton.Clicked += async (s, e) =>
+            {
+                if (isClosing)
+                    return;
+
+                isClosing = true;
+                await Shell.Current.ClosePopupAsync();
+            };
+
+            return new VerticalStackLayout
+            {
+                Spacing = 12,
+                Padding = new Thickness(20),
+                WidthRequest = 320,
+                Style = App.Current.Resources["PopupLayout"] as Style,
+                Children =
+                {
+                    titleLabel,
+                    new ScrollView { MaximumHeightRequest = 340, Content = rows },
+                    okButton,
+                },
+            };
+        }
+
+        private static Border BuildRecordRow(NewPersonalRecord record)
+        {
+            var nameLabel = new Label
+            {
+                Text = record.ExerciseName,
+                FontSize = 15,
+                FontAttributes = FontAttributes.Bold,
+                MaxLines = 2,
+                LineBreakMode = LineBreakMode.TailTruncation,
+            };
+
+            var valueLabel = new Label
+            {
+                FontSize = 14,
+                FormattedText = new FormattedString
+                {
+                    Spans =
+                    {
+                        new Span { Text = ProgressFormatter.GetMetricName(record.Metric) + ": " },
+                        new Span
+                        {
+                            Text = ProgressFormatter.FormatValue(record.Metric, record.Value),
+                            FontAttributes = FontAttributes.Bold,
+                            TextColor = App.Current.Resources["Main"] as Color,
+                        },
+                    },
+                },
+            };
+
+            var previousLabel = new Label
+            {
+                Text = string.Format(AppResources.NewRecordPreviousFormat, ProgressFormatter.FormatValue(record.Metric, record.PreviousBest)),
+                FontSize = 12,
+            };
+            previousLabel.SetAppThemeColor(Label.TextColorProperty,
+                App.Current.Resources["Gray500"] as Color, App.Current.Resources["Gray300"] as Color);
+
+            return new Border
+            {
+                Style = App.Current.Resources["BorderCellStyle"] as Style,
+                Padding = new Thickness(12, 8),
+                Content = new VerticalStackLayout { Spacing = 2, Children = { nameLabel, valueLabel, previousLabel } },
             };
         }
 

@@ -2341,5 +2341,194 @@ namespace TrainingDay.Maui.Resources.Strings {
                 return ResourceManager.GetString("AddExercisesString", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added to workouts.
+        /// </summary>
+        internal static string AddedToWorkoutsString {
+            get {
+                return ResourceManager.GetString("AddedToWorkoutsString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added to workouts: {0}.
+        /// </summary>
+        internal static string AddedToWorkoutsCountFormat {
+            get {
+                return ResourceManager.GetString("AddedToWorkoutsCountFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress.
+        /// </summary>
+        internal static string ProgressTitle {
+            get {
+                return ResourceManager.GetString("ProgressTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How your weights and reps grow.
+        /// </summary>
+        internal static string ProgressCardHint {
+            get {
+                return ResourceManager.GetString("ProgressCardHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not enough data yet.
+        /// </summary>
+        internal static string ProgressEmptyTitle {
+            get {
+                return ResourceManager.GetString("ProgressEmptyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do the same exercise in at least two workouts in this period to see your progress..
+        /// </summary>
+        internal static string ProgressEmptyHint {
+            get {
+                return ResourceManager.GetString("ProgressEmptyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        internal static string ProgressAllTime {
+            get {
+                return ResourceManager.GetString("ProgressAllTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max weight.
+        /// </summary>
+        internal static string ProgressMetricMaxWeight {
+            get {
+                return ResourceManager.GetString("ProgressMetricMaxWeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Est. 1RM.
+        /// </summary>
+        internal static string ProgressMetricOneRepMax {
+            get {
+                return ResourceManager.GetString("ProgressMetricOneRepMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volume.
+        /// </summary>
+        internal static string ProgressMetricVolume {
+            get {
+                return ResourceManager.GetString("ProgressMetricVolume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max reps.
+        /// </summary>
+        internal static string ProgressMetricMaxReps {
+            get {
+                return ResourceManager.GetString("ProgressMetricMaxReps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total reps.
+        /// </summary>
+        internal static string ProgressMetricTotalReps {
+            get {
+                return ResourceManager.GetString("ProgressMetricTotalReps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best time.
+        /// </summary>
+        internal static string ProgressMetricTime {
+            get {
+                return ResourceManager.GetString("ProgressMetricTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Personal records.
+        /// </summary>
+        internal static string ProgressRecordsTitle {
+            get {
+                return ResourceManager.GetString("ProgressRecordsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First.
+        /// </summary>
+        internal static string ProgressFirst {
+            get {
+                return ResourceManager.GetString("ProgressFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Latest.
+        /// </summary>
+        internal static string ProgressLatest {
+            get {
+                return ResourceManager.GetString("ProgressLatest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change.
+        /// </summary>
+        internal static string ProgressChange {
+            get {
+                return ResourceManager.GetString("ProgressChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Workouts: {0}.
+        /// </summary>
+        internal static string ProgressSessionsFormat {
+            get {
+                return ResourceManager.GetString("ProgressSessionsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No workouts with this exercise in this period.
+        /// </summary>
+        internal static string ProgressNoDataInPeriod {
+            get {
+                return ResourceManager.GetString("ProgressNoDataInPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New personal records!.
+        /// </summary>
+        internal static string NewRecordsTitle {
+            get {
+                return ResourceManager.GetString("NewRecordsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Previous best: {0}.
+        /// </summary>
+        internal static string NewRecordPreviousFormat {
+            get {
+                return ResourceManager.GetString("NewRecordPreviousFormat", resourceCulture);
+            }
+        }
     }
 }

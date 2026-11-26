@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels.Pages"
+             xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
+             xmlns:charts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
+             x:Class="TrainingDay.Maui.Views.ExerciseProgressPage"
+             x:DataType="viewModels:ExerciseProgressPageViewModel"
+             Title="{Binding Name}"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Dark={StaticResource ContentPageBackgroundColor}, Light={StaticResource ContentPageBackgroundColorLight}}">
+
+    <Shell.TitleView>
+        <Grid Style="{StaticResource PageTitleViewStyle}">
+            <Label Style="{StaticResource PageTitleStyle}" Text="{Binding Name}" LineBreakMode="TailTruncation"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="SummaryValueStyle">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="MaxLines" Value="1"/>
+            <Setter Property="LineBreakMode" Value="TailTruncation"/>
+        </Style>
+        <Style TargetType="Label" x:Key="SummaryCaptionStyle">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+        <ScrollView IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}">
+            <VerticalStackLayout Padding="10" Spacing="10">
+                <controls:ProgressPeriodSelector SelectedPeriod="{Binding SelectedPeriod}"/>
+
+                <!-- Metric chips: only when the exercise has more than one thing to chart -->
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" IsVisible="{Binding ShowMetrics}">
+                    <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Metrics}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="viewModels:ProgressMetricOption">
+                                <Border Padding="14,8" StrokeShape="RoundRectangle 18" StrokeThickness="1" BackgroundColor="Transparent"
+                                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SelectMetricCommand, Source={RelativeSource AncestorType={x:Type viewModels:ExerciseProgressPageViewModel}}, x:DataType=viewModels:ExerciseProgressPageViewModel}"
+                                                              CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
+                                            <Setter Property="Stroke" Value="{StaticResource Main}"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="{Binding Name}" FontSize="14"
+                                           TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource White}"/>
+                                                <Setter Property="FontAttributes" Value="Bold"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <!-- First / latest / change for the selected period and metric -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" IsVisible="{Binding HasPeriodData}">
+                    <Border Style="{StaticResource BorderCellStyle}" Padding="12,10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource SummaryValueStyle}" Text="{Binding FirstText}"/>
+                            <Label Style="{StaticResource SummaryCaptionStyle}" Text="{x:Static resx:AppResources.ProgressFirst}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource BorderCellStyle}" Padding="12,10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource SummaryValueStyle}" Text="{Binding LatestText}" TextColor="{StaticResource Main}"/>
+                            <Label Style="{StaticResource SummaryCaptionStyle}" Text="{x:Static resx:AppResources.ProgressLatest}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource BorderCellStyle}" Padding="12,10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource SummaryValueStyle}" Text="{Binding ChangeText}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsImproved}" Value="True">
+                                        <Setter Property="TextColor" Value="#2E7D32"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsDeclined}" Value="True">
+                                        <Setter Property="TextColor" Value="#C62828"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Style="{StaticResource SummaryCaptionStyle}" Text="{x:Static resx:AppResources.ProgressChange}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Border Style="{StaticResource BorderCellStyle}" Padding="5" HeightRequest="280">
+                    <Grid>
+                        <charts:ChartView Chart="{Binding Chart}" IsVisible="{Binding HasPeriodData}" VerticalOptions="Fill"/>
+
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="6" Padding="20"
+                                             IsVisible="{Binding HasPeriodData, Converter={StaticResource InvertedBoolConverter}}">
+                            <Label Text="{x:Static resx:AppResources.ProgressNoDataInPeriod}" FontSize="15" HorizontalTextAlignment="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Personal records over the whole history, not just the period -->
+                <Border Style="{StaticResource BorderCellStyle}" Padding="14,12" IsVisible="{Binding HasRecords}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{x:Static resx:AppResources.ProgressRecordsTitle}" FontSize="13" FontAttributes="Bold" TextTransform="Uppercase"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"
+                               SemanticProperties.HeadingLevel="Level2"/>
+                        <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Records}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="viewModels:ProgressRecord">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                        <Label Text="🏆" FontSize="16" VerticalOptions="Center"/>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="15"/>
+                                            <Label Text="{Binding Date}" FontSize="12"
+                                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding Value}" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"
+                                               TextColor="{StaticResource Main}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

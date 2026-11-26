@@ -108,7 +108,7 @@ public class SocialWorkoutsPageViewModel : BaseViewModel
                 }
 
                 IsOffline = false;
-                App.Database.SaveSocialWorkoutCacheItems(items.Select(SocialWorkoutCacheEntity.FromDto));
+                App.Database.SaveSocialWorkoutCacheItems(items.Select(SocialWorkoutCacheEntity.FromDomain));
             }
             else
             {
@@ -135,7 +135,7 @@ public class SocialWorkoutsPageViewModel : BaseViewModel
         var cached = App.Database.GetSocialWorkoutCacheItems();
         foreach (var item in cached)
         {
-            Feed.Add(new SocialWorkoutViewModel(item.ToDto(), localExercises));
+            Feed.Add(new SocialWorkoutViewModel(item.ToDomain(), localExercises));
         }
 
         IsOffline = true;

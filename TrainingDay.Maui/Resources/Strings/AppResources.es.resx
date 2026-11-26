@@ -888,4 +888,67 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="FavouriteString" xml:space="preserve">
     <value>Favorito</value>
   </data>
+  <data name="AddedToWorkoutsString" xml:space="preserve">
+    <value>Añadido a entrenamientos</value>
+  </data>
+  <data name="AddedToWorkoutsCountFormat" xml:space="preserve">
+    <value>Añadido a entrenamientos: {0}</value>
+  </data>
+  <data name="ProgressTitle" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="ProgressCardHint" xml:space="preserve">
+    <value>Cómo crecen tus pesos y repeticiones</value>
+  </data>
+  <data name="ProgressEmptyTitle" xml:space="preserve">
+    <value>Aún no hay suficientes datos</value>
+  </data>
+  <data name="ProgressEmptyHint" xml:space="preserve">
+    <value>Haz el mismo ejercicio en al menos dos entrenamientos de este periodo para ver tu progreso.</value>
+  </data>
+  <data name="ProgressAllTime" xml:space="preserve">
+    <value>Todo</value>
+  </data>
+  <data name="ProgressMetricMaxWeight" xml:space="preserve">
+    <value>Peso máx.</value>
+  </data>
+  <data name="ProgressMetricOneRepMax" xml:space="preserve">
+    <value>1RM est.</value>
+  </data>
+  <data name="ProgressMetricVolume" xml:space="preserve">
+    <value>Volumen</value>
+  </data>
+  <data name="ProgressMetricMaxReps" xml:space="preserve">
+    <value>Reps máx.</value>
+  </data>
+  <data name="ProgressMetricTotalReps" xml:space="preserve">
+    <value>Reps totales</value>
+  </data>
+  <data name="ProgressMetricTime" xml:space="preserve">
+    <value>Mejor tiempo</value>
+  </data>
+  <data name="ProgressRecordsTitle" xml:space="preserve">
+    <value>Récords personales</value>
+  </data>
+  <data name="ProgressFirst" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="ProgressLatest" xml:space="preserve">
+    <value>Actual</value>
+  </data>
+  <data name="ProgressChange" xml:space="preserve">
+    <value>Cambio</value>
+  </data>
+  <data name="ProgressSessionsFormat" xml:space="preserve">
+    <value>Entrenamientos: {0}</value>
+  </data>
+  <data name="ProgressNoDataInPeriod" xml:space="preserve">
+    <value>No hay entrenamientos con este ejercicio en este periodo</value>
+  </data>
+  <data name="NewRecordsTitle" xml:space="preserve">
+    <value>¡Nuevos récords personales!</value>
+  </data>
+  <data name="NewRecordPreviousFormat" xml:space="preserve">
+    <value>Mejor anterior: {0}</value>
+  </data>
 </root>

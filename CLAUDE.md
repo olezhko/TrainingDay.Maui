@@ -47,6 +47,7 @@ Dependencies point one way only: **Views / Controls → ViewModels → Services 
 ### Coding Rules
 
 - **No tuples** — neither `System.Tuple<...>` nor value tuples (`(A a, B b)`, `Item1`/`Item2`, `return (x, y)`). Use a named `record` instead (e.g. `TrainingExerciseWithExercise`, `MeasureWeightOption`). A type used only inside one class can be a `private sealed record` nested in it; shared ones go in `Models/`.
+- **Document new features** — when a new feature is added (new page, popup, service, or user-visible behavior), update both `README.md` (feature list / user-facing description) and `CLAUDE.md` (e.g. the **Pages** section, architecture notes, key dependencies) in the same change.
 
 ### Dependency Injection
 
@@ -119,7 +120,7 @@ Filter exercises by equipment (none / barbell / dumbbell), difficulty, and muscl
 
 ### TrainingImplementPage
 **Code-behind heavy** (`TrainingImplementPage.xaml.cs`)  
-Active workout execution screen. Displays a step progress bar across exercises, a do/rest timer toggle with configurable rest duration, and a `SuperSetControl` for entering weight/reps/time per set. Bottom buttons: Cancel (with confirmation), Skip, Finish. Shows confetti on completion.  
+Active workout execution screen. Displays a step progress bar across exercises, a do/rest timer toggle with configurable rest duration, and a `SuperSetControl` for entering weight/reps/time per set. Bottom buttons: Cancel (with confirmation), Skip, Finish. Shows confetti on completion, then a "New personal records" popup (`PopupBuilders.BuildNewRecordsPopup`) when `IProgressService.GetNewRecords` finds any: per exercise, the first of max weight → estimated 1RM (Reps+Weight), max reps (Reps) or best time (Time) that beats every earlier workout. An exercise done for the first time is not a record, and volume doesn't count. A failure here never blocks finishing.  
 DB: writes `LastTrainingEntity`, `LastTrainingExerciseEntity`. API: `PostActionAsync`. Messaging: `IncomingTrainingAddedMessage`.
 
 ### HistoryTrainingPage
@@ -136,6 +137,16 @@ DB: reads `LastTrainingExerciseEntity`; deletes `LastTrainingEntity`.
 **ViewModel:** `StatisticsViewModel`  
 Read-only achievement summary: total trainings, total exercises, total time, distinct-exercise percentage, most active weekday, top-3 most-performed exercises (gold/silver/bronze medals).  
 DB: reads `LastTrainingEntity`, `LastTrainingExerciseEntity`, `ExerciseEntity`.
+A "Progress" card at the top opens `ProgressPage`.
+
+### ProgressPage
+**ViewModel:** `ProgressPageViewModel`  
+Per-exercise progress list. A row shows each exercise done in at least two workouts in the selected period (`ProgressPeriodSelector`: Month / 3 Months / Year / All), with its latest main-metric value, the change over the period (green / red badge) and a sparkline. Has a search bar. Sorted by most recently trained. Tapping a row opens `ExerciseProgressPage`.  
+Data: `IProgressService` (`ProgressService.Build`) parses `LastTrainingExerciseEntity.WeightAndRepsString` into one `ExerciseProgressPoint` per workout. Library exercises are grouped by `CodeNum` and shown under their current localized name; custom ones (`CodeNum == 0`) are grouped by name. Weights are charted as stored (switching kg/lbs only changes the unit label).
+
+### ExerciseProgressPage
+**ViewModel:** `ExerciseProgressPageViewModel` (query parameter `Key`)  
+One exercise's progress: period selector, metric chips (Reps+Weight: max weight / estimated 1RM (Epley) / volume / max reps; Reps: max reps / total reps; Time: best time), First / Latest / Change tiles, a Microcharts line chart (`ProgressChartBuilder`) and personal records over the whole history.
 
 ### WeightViewAndSetPage
 **ViewModel:** `WeightViewAndSetPageViewModel`  

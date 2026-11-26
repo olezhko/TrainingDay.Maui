@@ -95,12 +95,31 @@ public class SocialWorkoutDetailViewModel : BaseViewModel
             await Toast.Make(AppResources.WorkoutAddedSuccessfully).Show();
             LoggingService.TrackEvent("Workout Imported");
 
+            await RegisterAddedToWorkoutsAsync();
+
             await Shell.Current.GoToAsync("..");
         }
         catch (Exception ex)
         {
             LoggingService.TrackError(ex);
             await Toast.Make(AppResources.GenericErrorString).Show();
+        }
+    }
+
+    /// <summary>
+    /// Best effort: the workout is already saved locally, so a failed counter call must not surface an error.
+    /// The returned count updates the shared item VM, so the feed card shows it after navigating back.
+    /// </summary>
+    private async Task RegisterAddedToWorkoutsAsync()
+    {
+        try
+        {
+            var count = await socialWorkoutsService.RegisterAddedToWorkoutsAsync(Workout.ServerId);
+            Workout.AddedToWorkoutsCount = count ?? Workout.AddedToWorkoutsCount + 1;
+        }
+        catch (Exception ex)
+        {
+            LoggingService.TrackError(ex);
         }
     }
 }

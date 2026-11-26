@@ -76,6 +76,14 @@
                                     <Label Text="·" FontSize="13" VerticalOptions="Center"
                                            TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
                                     <Label Text="{Binding ExerciseCountText}" FontSize="13" VerticalOptions="Center"/>
+                                    <!-- How many times others added this workout; hidden while still 0 -->
+                                    <HorizontalStackLayout Spacing="6" IsVisible="{Binding HasAddedToWorkouts}"
+                                                           SemanticProperties.Description="{x:Static resx:AppResources.AddedToWorkoutsString}">
+                                        <Label Text="·" FontSize="13" VerticalOptions="Center"
+                                               TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+                                        <Label Text="📥" FontSize="13" VerticalOptions="Center"/>
+                                        <Label Text="{Binding AddedToWorkoutsCount}" FontSize="13" VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
                                 </HorizontalStackLayout>
 
                                 <!-- Like: tappable from the feed with a 44pt hit target -->

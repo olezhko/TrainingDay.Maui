@@ -23,7 +23,7 @@
             <!-- Summary card scrolls with the list so exercises get the full height -->
             <CollectionView.Header>
                 <Border Style="{StaticResource BorderCellStyle}" Padding="14,12" Margin="0,10,0,10">
-                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4" ColumnSpacing="10">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="4" ColumnSpacing="10">
                         <Label Grid.Row="0" Grid.Column="0" Text="{Binding Workout.Name}" FontSize="20" FontAttributes="Bold"/>
 
                         <Label Grid.Row="1" Grid.Column="0" FontSize="13" LineBreakMode="TailTruncation">
@@ -46,6 +46,14 @@
                             <Label Text="·" FontSize="13" VerticalOptions="Center"
                                    TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
                             <Label Text="{Binding Workout.ExerciseCountText}" FontSize="13" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <!-- How many times users added this workout via 'Add to my workouts' -->
+                        <HorizontalStackLayout Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
+                            <Label Text="📥" FontSize="13" VerticalOptions="Center"/>
+                            <Label FontSize="13" VerticalOptions="Center"
+                                   Text="{Binding Workout.AddedToWorkoutsCount, StringFormat={x:Static resx:AppResources.AddedToWorkoutsCountFormat}}"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
                         </HorizontalStackLayout>
 
                         <!-- Like pill: real hit target instead of a bare heart glyph -->

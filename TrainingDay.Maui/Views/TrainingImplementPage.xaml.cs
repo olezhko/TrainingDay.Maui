@@ -452,14 +452,23 @@ public partial class TrainingImplementPage : ContentPage
         // confetti starts right away; DB writes run off the UI thread meanwhile, sharing never blocks the finish
         var confettiTask = ShowConfettiAsync();
         var elapsedTime = GetElapsedTime();
+        var lastTrainingId = 0;
         await Task.Run(() => App.Database.RunInTransaction(() =>
         {
-            SaveLastTrainingWithExercises(elapsedTime);
+            lastTrainingId = SaveLastTrainingWithExercises(elapsedTime);
             SaveChangedExercises();
         }));
         _ = ShareToSocialFeedIfEnabled(elapsedTime);
 
+        var newRecords = await FindNewRecordsAsync(lastTrainingId);
+
         await confettiTask;
+
+        if (newRecords.Count > 0)
+        {
+            LoggingService.TrackEvent($"{GetType().Name}: New Personal Records");
+            await Shell.Current.ShowPopupAsync(PopupBuilders.BuildNewRecordsPopup(newRecords), PopupBuilders.DefaultPopupOptions);
+        }
 
         if (Settings.IsShowAdvicesOnImplementing)
         {
@@ -473,6 +482,24 @@ public partial class TrainingImplementPage : ContentPage
         await Shell.Current.GoToAsync("//workouts");
 
         _ = PostWorkoutActionAsync();
+    }
+
+    // Records are a bonus: a failure here must never block finishing the workout
+    private async Task<IReadOnlyList<NewPersonalRecord>> FindNewRecordsAsync(int lastTrainingId)
+    {
+        try
+        {
+            var progressService = Handler?.MauiContext?.Services.GetService<IProgressService>();
+            if (progressService == null || lastTrainingId == 0)
+                return [];
+
+            return await Task.Run(() => progressService.GetNewRecords(lastTrainingId));
+        }
+        catch (Exception ex)
+        {
+            LoggingService.TrackError(ex);
+            return [];
+        }
     }
 
     private async Task PostWorkoutActionAsync()
@@ -507,7 +534,8 @@ public partial class TrainingImplementPage : ContentPage
         MainGrid.Remove(confetti);
     }
 
-    private void SaveLastTrainingWithExercises(TimeSpan elapsedTime)
+    /// <returns>Id of the saved history entry.</returns>
+    private int SaveLastTrainingWithExercises(TimeSpan elapsedTime)
     {
         var id = App.Database.SaveItem(new LastTrainingEntity()
         {
@@ -529,6 +557,8 @@ public partial class TrainingImplementPage : ContentPage
                 App.Database.SaveLastTrainingExerciseItem(TrainingExerciseMapper.ToLastTrainingExercise(item, id));
             }
         }
+
+        return id;
     }
 
     private void SaveChangedExercises()
