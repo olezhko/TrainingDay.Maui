@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -17,6 +17,7 @@ public enum EquipmentFilterKind
     NoEquipment,
     Barbell,
     Dumbbell,
+    ResistanceBand,
 }
 
 public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
@@ -25,14 +26,18 @@ public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
 
     public FilterPageViewModel()
     {
-        Muscles = new ObservableCollection<MuscleCheckItem>(Enum.GetValues<MusclesEnum>().Select(muscle => new MuscleCheckItem
-        {
-            Text = ExerciseExtensions.GetEnumDescription(muscle, Settings.GetLanguage()),
-            Muscle = muscle,
-        }));
+        var language = Settings.GetLanguage();
+        MuscleGroups = new ObservableCollection<MuscleGroupItem>(MuscleGroupCatalog.Groups.Select(definition => new MuscleGroupItem(
+            definition.Group,
+            definition.Muscles.Select(muscle => new MuscleCheckItem
+            {
+                Text = ExerciseExtensions.GetEnumDescription(muscle, language),
+                Muscle = muscle,
+            }).ToList())));
 
         ToggleEquipmentCommand = new RelayCommand<EquipmentFilterKind>(ToggleEquipment);
         ToggleMuscleCommand = new RelayCommand<MuscleCheckItem>(ToggleMuscle);
+        ToggleMuscleGroupCommand = new RelayCommand<MuscleGroupItem>(ToggleMuscleGroup);
         ResetDifficultyCommand = new RelayCommand(() => Filter.DifficultyLevel = 0);
         ResetAllCommand = new RelayCommand(ResetAll);
         ApplyCommand = new AsyncRelayCommand(Apply);
@@ -50,9 +55,14 @@ public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
             SetProperty(ref filter, value);
             filter.PropertyChanged += Filter_PropertyChanged;
 
-            foreach (var item in Muscles)
+            foreach (var group in MuscleGroups)
             {
-                item.IsChecked = filter.Muscles.Contains(item.Muscle);
+                foreach (var item in group.Muscles)
+                {
+                    item.IsChecked = filter.Muscles.Contains(item.Muscle);
+                }
+
+                group.Refresh();
             }
 
             OnPropertyChanged(nameof(SelectedMuscles));
@@ -60,7 +70,8 @@ public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
         }
     }
 
-    public ObservableCollection<MuscleCheckItem> Muscles { get; }
+    /// <summary>Muscles split into body areas; each group can be selected or cleared as a whole.</summary>
+    public ObservableCollection<MuscleGroupItem> MuscleGroups { get; }
 
     /// <summary>
     /// Muscles highlighted on the body map; change notifications tell the view to redraw it.
@@ -78,11 +89,13 @@ public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
     public bool HasDifficulty => Filter.DifficultyLevel != 0;
 
     public bool HasActiveFilters => Filter.IsNoEquipmentFilter || Filter.IsBarbellExists || Filter.IsDumbbellExists
-        || Filter.DifficultyLevel != 0 || Filter.Muscles.Count > 0;
+        || Filter.IsResistanceBandExists || Filter.DifficultyLevel != 0 || Filter.Muscles.Count > 0;
 
     public ICommand ToggleEquipmentCommand { get; }
 
     public ICommand ToggleMuscleCommand { get; }
+
+    public ICommand ToggleMuscleGroupCommand { get; }
 
     public ICommand ResetDifficultyCommand { get; }
 
@@ -124,6 +137,9 @@ public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
             case EquipmentFilterKind.Dumbbell:
                 Filter.IsDumbbellExists = !Filter.IsDumbbellExists;
                 break;
+            case EquipmentFilterKind.ResistanceBand:
+                Filter.IsResistanceBandExists = !Filter.IsResistanceBandExists;
+                break;
         }
     }
 
@@ -133,6 +149,23 @@ public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
             return;
 
         SetMuscleChecked(item, !item.IsChecked);
+        MuscleGroups.FirstOrDefault(group => group.Muscles.Contains(item))?.Refresh();
+        OnMusclesChanged();
+    }
+
+    /// <summary>Selects the whole group, or clears it when every muscle in it is already selected.</summary>
+    private void ToggleMuscleGroup(MuscleGroupItem? group)
+    {
+        if (group == null)
+            return;
+
+        bool select = !group.IsAllSelected;
+        foreach (var item in group.Muscles)
+        {
+            SetMuscleChecked(item, select);
+        }
+
+        group.Refresh();
         OnMusclesChanged();
     }
 
@@ -155,10 +188,16 @@ public sealed class FilterPageViewModel : BaseViewModel, IQueryAttributable
         Filter.IsNoEquipmentFilter = false;
         Filter.IsBarbellExists = false;
         Filter.IsDumbbellExists = false;
+        Filter.IsResistanceBandExists = false;
         Filter.DifficultyLevel = 0;
-        foreach (var item in Muscles)
+        foreach (var group in MuscleGroups)
         {
-            SetMuscleChecked(item, false);
+            foreach (var item in group.Muscles)
+            {
+                SetMuscleChecked(item, false);
+            }
+
+            group.Refresh();
         }
 
         OnMusclesChanged();

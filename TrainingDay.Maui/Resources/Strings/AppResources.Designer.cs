@@ -557,6 +557,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Resistance band.
+        /// </summary>
+        internal static string FilterResistanceBand {
+            get {
+                return ResourceManager.GetString("FilterResistanceBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No equipment.
         /// </summary>
         internal static string FilterNoEquipment {
@@ -1574,6 +1583,78 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Chest.
+        /// </summary>
+        internal static string MuscleGroupChest {
+            get {
+                return ResourceManager.GetString("MuscleGroupChest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back.
+        /// </summary>
+        internal static string MuscleGroupBack {
+            get {
+                return ResourceManager.GetString("MuscleGroupBack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shoulders.
+        /// </summary>
+        internal static string MuscleGroupShoulders {
+            get {
+                return ResourceManager.GetString("MuscleGroupShoulders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arms.
+        /// </summary>
+        internal static string MuscleGroupArms {
+            get {
+                return ResourceManager.GetString("MuscleGroupArms", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Abs.
+        /// </summary>
+        internal static string MuscleGroupAbs {
+            get {
+                return ResourceManager.GetString("MuscleGroupAbs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Legs.
+        /// </summary>
+        internal static string MuscleGroupLegs {
+            get {
+                return ResourceManager.GetString("MuscleGroupLegs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other.
+        /// </summary>
+        internal static string MuscleGroupOther {
+            get {
+                return ResourceManager.GetString("MuscleGroupOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        internal static string MuscleGroupSelectedFormat {
+            get {
+                return ResourceManager.GetString("MuscleGroupSelectedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 3 Month.
         /// </summary>
         internal static string ThreeMounthString {
@@ -1628,7 +1709,7 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Click on the desired muscle to apply a filter for those muscles.
+        ///   Looks up a localized string similar to Tap a muscle to filter by it, or tap a group name to select the whole group.
         /// </summary>
         internal static string ToolTipFilterMuscle {
             get {

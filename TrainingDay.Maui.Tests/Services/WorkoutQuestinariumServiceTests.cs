@@ -51,7 +51,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_UsesLevelValues()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest]);
+            var answers = Answers(muscles: [MuscleGroup.Chest]);
 
             var workout = Build(answers);
 
@@ -64,7 +64,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_UsesBeginnerValues_ForBeginner()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest, WorkoutMuscleGroup.Abdominals]) with { Level = WorkoutLevel.Beginner };
+            var answers = Answers(muscles: [MuscleGroup.Chest, MuscleGroup.Abdominals]) with { Level = WorkoutLevel.Beginner };
 
             var workout = Build(answers);
 
@@ -75,7 +75,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_Female_UsesLighterWeights()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest]) with { Gender = WorkoutGender.Female };
+            var answers = Answers(muscles: [MuscleGroup.Chest]) with { Gender = WorkoutGender.Female };
 
             var sets = Sets(Build(answers).Single(item => item.Exercise.CodeNum == 1));
 
@@ -86,7 +86,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_StrengthGoal_HeavierWithFewerRepetitions()
         {
-            var answers = Answers(goals: [WorkoutGoal.Strength], muscles: [WorkoutMuscleGroup.Chest]);
+            var answers = Answers(goals: [WorkoutGoal.Strength], muscles: [MuscleGroup.Chest]);
 
             var sets = Sets(Build(answers).Single(item => item.Exercise.CodeNum == 1));
 
@@ -97,7 +97,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_ConvertsWeightToPounds()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest]);
+            var answers = Answers(muscles: [MuscleGroup.Chest]);
 
             var workout = Build(answers, MeasureWeightTypes.Lbs);
 
@@ -107,7 +107,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_PyramidDirect_IncreasesWeight()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest], techniques: [WorkoutTechnique.PyramidDirect]);
+            var answers = Answers(muscles: [MuscleGroup.Chest], techniques: [WorkoutTechnique.PyramidDirect]);
 
             var weights = Sets(Build(answers).Single(item => item.Exercise.CodeNum == 1)).Select(set => set.Weight).ToList();
 
@@ -118,7 +118,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_DefaultTechnique_UsesStraightSets()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest], techniques: [WorkoutTechnique.Default]);
+            var answers = Answers(muscles: [MuscleGroup.Chest], techniques: [WorkoutTechnique.Default]);
 
             var workout = Build(answers);
 
@@ -161,7 +161,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_PicksOnlySelectedMuscleGroups()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest]);
+            var answers = Answers(muscles: [MuscleGroup.Chest]);
 
             var workout = Build(answers);
 
@@ -182,7 +182,7 @@ namespace TrainingDay.Maui.Tests.Services
         [Test]
         public void BuildWorkout_PyramidDirect_DecreasesRepetitions()
         {
-            var answers = Answers(muscles: [WorkoutMuscleGroup.Chest], techniques: [WorkoutTechnique.PyramidDirect]);
+            var answers = Answers(muscles: [MuscleGroup.Chest], techniques: [WorkoutTechnique.PyramidDirect]);
 
             var workout = Build(answers);
 
@@ -207,7 +207,7 @@ namespace TrainingDay.Maui.Tests.Services
             WorkoutGoal[]? goals = null,
             WorkoutEquipment[]? equipment = null,
             WorkoutTechnique[]? techniques = null,
-            WorkoutMuscleGroup[]? muscles = null)
+            MuscleGroup[]? muscles = null)
         {
             return new WorkoutQuestinariumAnswers(
                 WorkoutGender.Male,

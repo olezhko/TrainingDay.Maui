@@ -9,7 +9,7 @@ public interface ISocialWorkoutsService
 {
     Task ShareWorkoutAsync(ShareSocialWorkoutRequest workout);
 
-    Task<IReadOnlyList<SocialWorkout>> GetFeedAsync(int page, int pageSize);
+    Task<IReadOnlyList<SocialWorkoutDto>> GetFeedAsync(int page, int pageSize);
 
     Task<bool> LikeAsync(string serverId);
 
@@ -50,7 +50,7 @@ public class HttpSocialWorkoutsService : IDisposable, ISocialWorkoutsService
         await client.ExecuteAsync(request);
     }
 
-    public async Task<IReadOnlyList<SocialWorkout>> GetFeedAsync(int page, int pageSize)
+    public async Task<IReadOnlyList<SocialWorkoutDto>> GetFeedAsync(int page, int pageSize)
     {
         var request = CreateAuthorizedRequest(string.Empty, Method.Get);
         request.AddQueryParameter("page", page);
@@ -62,7 +62,7 @@ public class HttpSocialWorkoutsService : IDisposable, ISocialWorkoutsService
             return [];
         }
 
-        var result = JsonSerializer.Deserialize<PagedResult<SocialWorkout>>(response.Content, JsonOptions);
+        var result = JsonSerializer.Deserialize<PagedResult<SocialWorkoutDto>>(response.Content, JsonOptions);
         return result?.Items ?? [];
     }
 

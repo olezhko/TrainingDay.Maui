@@ -252,6 +252,9 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="FilterDumbbell" xml:space="preserve">
     <value>Dumbbell</value>
   </data>
+  <data name="FilterResistanceBand" xml:space="preserve">
+    <value>Resistance band</value>
+  </data>
   <data name="FilterNoEquipment" xml:space="preserve">
     <value>No equipment</value>
   </data>
@@ -469,7 +472,7 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>This button cancels the workout.</value>
   </data>
   <data name="ToolTipFilterMuscle" xml:space="preserve">
-    <value>Click on the desired muscle to apply a filter for those muscles</value>
+    <value>Tap a muscle to filter by it, or tap a group name to select the whole group</value>
   </data>
   <data name="ToolTipFinishExercise" xml:space="preserve">
     <value>This button ends the exercise.</value>
@@ -965,5 +968,29 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   </data>
   <data name="NewRecordPreviousFormat" xml:space="preserve">
     <value>Previous best: {0}</value>
+  </data>
+  <data name="MuscleGroupChest" xml:space="preserve">
+    <value>Chest</value>
+  </data>
+  <data name="MuscleGroupBack" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="MuscleGroupShoulders" xml:space="preserve">
+    <value>Shoulders</value>
+  </data>
+  <data name="MuscleGroupArms" xml:space="preserve">
+    <value>Arms</value>
+  </data>
+  <data name="MuscleGroupAbs" xml:space="preserve">
+    <value>Abs</value>
+  </data>
+  <data name="MuscleGroupLegs" xml:space="preserve">
+    <value>Legs</value>
+  </data>
+  <data name="MuscleGroupOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="MuscleGroupSelectedFormat" xml:space="preserve">
+    <value>{0} of {1}</value>
   </data>
 </root>

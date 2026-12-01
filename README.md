@@ -12,13 +12,13 @@ Exercise Management
 Add, remove, or update exercises within workouts, and organize them effortlessly.
 
 Pre-Built Exercise Library
-Access a comprehensive collection of exercises, each with detailed instructions.
+Access a comprehensive collection of exercises, each with detailed instructions — including 20 resistance-band exercises covering back, chest, shoulders, arms, legs, glutes, core and calves.
 
 Personalized Exercise Settings
 Configure sets, reps, and weights for each exercise.
 
 Advanced Search & Filtering
-Quickly find exercises and filter them by muscle group.
+Quickly find exercises and filter them by muscle, difficulty and equipment (no equipment, barbell, dumbbell, resistance band). Muscles are grouped by body area (chest, back, shoulders, arms, abs, legs, other); tap a group name to select or clear the whole group.
 
 Progress Tracking
 Log completed workouts and track your performance over time.

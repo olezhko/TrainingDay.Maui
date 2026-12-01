@@ -237,6 +237,9 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="FilterDumbbell" xml:space="preserve">
     <value>Mancuerna</value>
   </data>
+  <data name="FilterResistanceBand" xml:space="preserve">
+    <value>Banda elástica</value>
+  </data>
   <data name="FilterNoEquipment" xml:space="preserve">
     <value>Sin equipo</value>
   </data>
@@ -454,7 +457,7 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
     <value>Este botón cancela el entrenamiento</value>
   </data>
   <data name="ToolTipFilterMuscle" xml:space="preserve">
-    <value>Toca los músculos deseados para mostrar los ejercicios de esos músculos</value>
+    <value>Toca un músculo para filtrar por él o el nombre de un grupo para seleccionar todo el grupo</value>
   </data>
   <data name="ToolTipFinishExercise" xml:space="preserve">
     <value>Este botón finaliza el ejercicio</value>
@@ -950,5 +953,29 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   </data>
   <data name="NewRecordPreviousFormat" xml:space="preserve">
     <value>Mejor anterior: {0}</value>
+  </data>
+  <data name="MuscleGroupChest" xml:space="preserve">
+    <value>Pecho</value>
+  </data>
+  <data name="MuscleGroupBack" xml:space="preserve">
+    <value>Espalda</value>
+  </data>
+  <data name="MuscleGroupShoulders" xml:space="preserve">
+    <value>Hombros</value>
+  </data>
+  <data name="MuscleGroupArms" xml:space="preserve">
+    <value>Brazos</value>
+  </data>
+  <data name="MuscleGroupAbs" xml:space="preserve">
+    <value>Abdomen</value>
+  </data>
+  <data name="MuscleGroupLegs" xml:space="preserve">
+    <value>Piernas</value>
+  </data>
+  <data name="MuscleGroupOther" xml:space="preserve">
+    <value>Otros</value>
+  </data>
+  <data name="MuscleGroupSelectedFormat" xml:space="preserve">
+    <value>{0} de {1}</value>
   </data>
 </root>

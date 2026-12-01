@@ -88,6 +88,19 @@
                                     IsToggled="{Binding Filter.IsDumbbellExists}"
                                     SemanticProperties.Description="{x:Static resx:AppResources.FilterDumbbell}"/>
                         </Grid>
+
+                        <BoxView Style="{StaticResource RowSeparatorStyle}" />
+
+                        <Grid Style="{StaticResource EquipmentRowStyle}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.ResistanceBand}" />
+                            </Grid.GestureRecognizers>
+                            <Image Grid.Column="0" Source="resistance_band.png" HeightRequest="40" Aspect="AspectFit" />
+                            <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterResistanceBand}" FontSize="16" VerticalOptions="Center"/>
+                            <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
+                                    IsToggled="{Binding Filter.IsResistanceBandExists}"
+                                    SemanticProperties.Description="{x:Static resx:AppResources.FilterResistanceBand}"/>
+                        </Grid>
                     </VerticalStackLayout>
                 </Border>
 
@@ -139,50 +152,100 @@
                     PaintSurface="OnPaintSurface"
                     VerticalOptions="Start" />
 
-                <FlexLayout
+                <!-- Muscles grouped by body area: tap a header to select / clear the whole group -->
+                <VerticalStackLayout
                     x:Name="MusclesListView"
                     Grid.Row="6"
                     Margin="10,4,10,0"
-                    BindableLayout.ItemsSource="{Binding Muscles}"
-                    IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
-                    AlignContent="Start"
-                    AlignItems="Center"
-                    Direction="Row"
-                    JustifyContent="Center"
-                    Wrap="Wrap">
+                    Spacing="8"
+                    BindableLayout.ItemsSource="{Binding MuscleGroups}"
+                    IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}">
                     <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="viewModels:MuscleCheckItem">
-                            <AbsoluteLayout>
-                                <!-- Chip: outlined when off, filled with the accent colour when on -->
-                                <Border StrokeShape="RoundRectangle 16" StrokeThickness="1" Margin="1,2" Padding="12,7" MinimumHeightRequest="34"
-                                    BackgroundColor="Transparent"
-                                    Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray500}}"
-                                    SemanticProperties.Description="{Binding Text}">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding ToggleMuscleCommand, Source={RelativeSource AncestorType={x:Type pages:FilterPageViewModel}}, x:DataType=pages:FilterPageViewModel}"
-                              CommandParameter="{Binding .}" />
-                                    </Border.GestureRecognizers>
-                                    <Border.Triggers>
-                                        <DataTrigger Binding="{Binding IsChecked}" TargetType="Border" Value="True">
-                                            <Setter Property="BackgroundColor" Value="{StaticResource Main}" />
-                                            <Setter Property="Stroke" Value="{StaticResource Main}" />
-                                        </DataTrigger>
-                                    </Border.Triggers>
-                                    <Label FontSize="14" Text="{Binding Text}" LineBreakMode="NoWrap" 
-                                        TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}">
-                                        <Label.Triggers>
-                                            <DataTrigger Binding="{Binding IsChecked}" TargetType="Label" Value="True">
-                                                <Setter Property="TextColor" Value="White" />
-                                                <Setter Property="FontAttributes" Value="Bold" />
-                                            </DataTrigger>
-                                        </Label.Triggers>
-                                    </Label>
-                                </Border>
-                            </AbsoluteLayout>
-                            
+                        <DataTemplate x:DataType="viewModels:MuscleGroupItem">
+                            <Border Style="{StaticResource BorderCellStyle}" Padding="14,2,14,2">
+                                <VerticalStackLayout Spacing="0">
+                                    <Grid ColumnDefinitions="*,auto,auto" ColumnSpacing="10" MinimumHeightRequest="52"
+                                          SemanticProperties.Description="{Binding SemanticDescription}">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ToggleMuscleGroupCommand, Source={RelativeSource AncestorType={x:Type pages:FilterPageViewModel}}, x:DataType=pages:FilterPageViewModel}"
+                                                                  CommandParameter="{Binding .}" />
+                                        </Grid.GestureRecognizers>
+
+                                        <Label Grid.Column="0" Text="{Binding Title}" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
+
+                                        <!-- "2 of 5": quick overview without scanning the chips -->
+                                        <Label Grid.Column="1" Text="{Binding SelectionText}" FontSize="13" VerticalOptions="Center"
+                                               IsVisible="{Binding HasSeveralMuscles}"
+                                               TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+
+                                        <!-- Tri-state box: empty / dash (some selected) / check (all selected) -->
+                                        <Border Grid.Column="2" WidthRequest="24" HeightRequest="24" Padding="4" VerticalOptions="Center"
+                                                StrokeThickness="2" StrokeShape="RoundRectangle 6" BackgroundColor="Transparent"
+                                                Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray500}}">
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding HasSelection}" Value="True">
+                                                    <Setter Property="Stroke" Value="{StaticResource Main}" />
+                                                    <Setter Property="BackgroundColor" Value="{StaticResource Main}" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                            <Grid>
+                                                <Path Data="M2,7 L6,11 L14,3" Aspect="Uniform" StrokeThickness="2.5"
+                                                      StrokeLineCap="Round" StrokeLineJoin="Round" Stroke="White"
+                                                      IsVisible="{Binding IsAllSelected}" />
+                                                <BoxView HeightRequest="2.5" CornerRadius="1" Color="White" VerticalOptions="Center"
+                                                         IsVisible="{Binding IsPartiallySelected}" />
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- A group with one muscle is toggled by its header alone -->
+                                    <FlexLayout
+                                        BindableLayout.ItemsSource="{Binding Muscles}"
+                                        IsVisible="{Binding HasSeveralMuscles}"
+                                        Margin="0,0,0,10"
+                                        AlignContent="Start"
+                                        AlignItems="Center"
+                                        Direction="Row"
+                                        JustifyContent="Start"
+                                        Wrap="Wrap">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="viewModels:MuscleCheckItem">
+                                                <AbsoluteLayout>
+                                                    <!-- Chip: outlined when off, filled with the accent colour when on -->
+                                                    <Border StrokeShape="RoundRectangle 19" StrokeThickness="1" Margin="0,3,6,3" Padding="14,0" HeightRequest="38"
+                                                        BackgroundColor="Transparent"
+                                                        Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray500}}"
+                                                        SemanticProperties.Description="{Binding Text}">
+                                                        <Border.GestureRecognizers>
+                                                            <TapGestureRecognizer Command="{Binding ToggleMuscleCommand, Source={RelativeSource AncestorType={x:Type pages:FilterPageViewModel}}, x:DataType=pages:FilterPageViewModel}"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Border.GestureRecognizers>
+                                                        <Border.Triggers>
+                                                            <DataTrigger Binding="{Binding IsChecked}" TargetType="Border" Value="True">
+                                                                <Setter Property="BackgroundColor" Value="{StaticResource Main}" />
+                                                                <Setter Property="Stroke" Value="{StaticResource Main}" />
+                                                            </DataTrigger>
+                                                        </Border.Triggers>
+                                                        <Label FontSize="14" Text="{Binding Text}" LineBreakMode="NoWrap" VerticalOptions="Center"
+                                                            TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}">
+                                                            <Label.Triggers>
+                                                                <DataTrigger Binding="{Binding IsChecked}" TargetType="Label" Value="True">
+                                                                    <Setter Property="TextColor" Value="White" />
+                                                                    <Setter Property="FontAttributes" Value="Bold" />
+                                                                </DataTrigger>
+                                                            </Label.Triggers>
+                                                        </Label>
+                                                    </Border>
+                                                </AbsoluteLayout>
+                                                
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Border>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
-                </FlexLayout>
+                </VerticalStackLayout>
 
                 <controls:ToolTipControl
                     Title="{x:Static resx:AppResources.FilterString}"

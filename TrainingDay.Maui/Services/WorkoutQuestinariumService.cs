@@ -21,25 +21,18 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
     private const int MaxStrengthExercises = 16;
     private const int MinRepetitions = 3;
 
-    private static readonly IReadOnlyDictionary<WorkoutMuscleGroup, MusclesEnum[]> MuscleGroups = new Dictionary<WorkoutMuscleGroup, MusclesEnum[]>
-    {
-        [WorkoutMuscleGroup.Chest] = [MusclesEnum.Chest],
-        [WorkoutMuscleGroup.Back] = [MusclesEnum.WidestBack, MusclesEnum.MiddleBack, MusclesEnum.Trapezium, MusclesEnum.ErectorSpinae, MusclesEnum.LowerBack],
-        [WorkoutMuscleGroup.Shoulders] = [MusclesEnum.ShouldersFront, MusclesEnum.ShouldersMiddle, MusclesEnum.ShouldersBack],
-        [WorkoutMuscleGroup.Arms] = [MusclesEnum.Biceps, MusclesEnum.Triceps, MusclesEnum.Forearm],
-        [WorkoutMuscleGroup.Abdominals] = [MusclesEnum.Abdominal],
-        [WorkoutMuscleGroup.Legs] = [MusclesEnum.Quadriceps, MusclesEnum.Thighs, MusclesEnum.Buttocks, MusclesEnum.Caviar, MusclesEnum.ShinCamboloid, MusclesEnum.ShinAnteriorTibialis],
-    };
-
-    /// <summary>Order of muscle groups inside a workout: big compound groups first, abs last.</summary>
-    private static readonly WorkoutMuscleGroup[] GroupOrder =
+    /// <summary>
+    /// Order of muscle groups inside a workout: big compound groups first, abs last.
+    /// <see cref="MuscleGroup.Other"/> is not offered by the questionnaire.
+    /// </summary>
+    private static readonly MuscleGroup[] GroupOrder =
     [
-        WorkoutMuscleGroup.Legs,
-        WorkoutMuscleGroup.Back,
-        WorkoutMuscleGroup.Chest,
-        WorkoutMuscleGroup.Shoulders,
-        WorkoutMuscleGroup.Arms,
-        WorkoutMuscleGroup.Abdominals,
+        MuscleGroup.Legs,
+        MuscleGroup.Back,
+        MuscleGroup.Chest,
+        MuscleGroup.Shoulders,
+        MuscleGroup.Arms,
+        MuscleGroup.Abdominals,
     ];
 
     private static readonly IReadOnlyDictionary<ExerciseTags, WorkoutEquipment> EquipmentTags = new Dictionary<ExerciseTags, WorkoutEquipment>
@@ -49,6 +42,7 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
         [ExerciseTags.BenchExist] = WorkoutEquipment.Bench,
         [ExerciseTags.MachineExist] = WorkoutEquipment.Machines,
         [ExerciseTags.PullUpBarExist] = WorkoutEquipment.PullUpBar,
+        [ExerciseTags.ResistanceBandExist] = WorkoutEquipment.ResistanceBand,
     };
 
     private static readonly IReadOnlyDictionary<WorkoutGoal, SetScheme> GoalSchemes = new Dictionary<WorkoutGoal, SetScheme>
@@ -241,7 +235,7 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
         for (int i = 0; picked.Count < count && failedInRow < groups.Count; i++)
         {
             var group = groups[i % groups.Count];
-            var groupMuscles = MuscleGroups[group];
+            var groupMuscles = MuscleGroupCatalog.MusclesOf(group);
             var available = candidates.Where(candidate => !used.Contains(candidate)).ToList();
 
             // Prefer exercises where the group is the main muscle, fall back to ones that only involve it.
@@ -471,7 +465,7 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
     /// <summary>Same shape as the stored weight-and-reps JSON of a set.</summary>
     private sealed record WeightAndRepsSet(double Weight, int Repetitions);
 
-    private sealed record PickedExercise(Candidate Candidate, WorkoutMuscleGroup Group);
+    private sealed record PickedExercise(Candidate Candidate, MuscleGroup Group);
 
     private sealed record Candidate(
         ExerciseEntity Exercise,

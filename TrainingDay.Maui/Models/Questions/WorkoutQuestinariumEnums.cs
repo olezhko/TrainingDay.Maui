@@ -43,6 +43,7 @@ public enum WorkoutEquipment
     Bench,
     YogaMat,
     Bodyweight,
+    ResistanceBand,
 }
 
 public enum WorkoutTechnique
@@ -53,16 +54,6 @@ public enum WorkoutTechnique
     PyramidDirect,
     PyramidBack,
     Ladder,
-}
-
-public enum WorkoutMuscleGroup
-{
-    Chest,
-    Back,
-    Shoulders,
-    Arms,
-    Abdominals,
-    Legs,
 }
 
 /// <summary>Approximate workout length; the value is the number of minutes.</summary>

@@ -7,7 +7,7 @@ public sealed record WorkoutQuestinariumAnswers(
     IReadOnlyCollection<WorkoutGoal> Goals,
     IReadOnlyCollection<WorkoutEquipment> Equipment,
     IReadOnlyCollection<WorkoutTechnique> Techniques,
-    IReadOnlyCollection<WorkoutMuscleGroup> Muscles,
+    IReadOnlyCollection<MuscleGroup> Muscles,
     WorkoutDuration Duration)
 {
     /// <summary>Builds answers from the selected <c>option</c> values of each question; unknown options are ignored.</summary>
@@ -19,7 +19,7 @@ public sealed record WorkoutQuestinariumAnswers(
             ParseMany<WorkoutGoal>(options, WorkoutQuestion.Goals),
             ParseMany<WorkoutEquipment>(options, WorkoutQuestion.Equipment),
             ParseMany<WorkoutTechnique>(options, WorkoutQuestion.Techniques),
-            ParseMany<WorkoutMuscleGroup>(options, WorkoutQuestion.Muscles),
+            ParseMany<MuscleGroup>(options, WorkoutQuestion.Muscles),
             ParseMany<WorkoutDuration>(options, WorkoutQuestion.Duration).DefaultIfEmpty(WorkoutDuration.Minutes60).First());
     }
 

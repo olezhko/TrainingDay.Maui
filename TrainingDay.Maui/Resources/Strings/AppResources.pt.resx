@@ -237,6 +237,9 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   <data name="FilterDumbbell" xml:space="preserve">
     <value>Halteres</value>
   </data>
+  <data name="FilterResistanceBand" xml:space="preserve">
+    <value>Faixa elástica</value>
+  </data>
   <data name="FilterNoEquipment" xml:space="preserve">
     <value>Sem equipamento</value>
   </data>
@@ -454,7 +457,7 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
     <value>Este botão cancela o treino</value>
   </data>
   <data name="ToolTipFilterMuscle" xml:space="preserve">
-    <value>Toque nos músculos desejados para exibir os exercícios desses músculos</value>
+    <value>Toque em um músculo para filtrar por ele ou no nome de um grupo para selecionar o grupo inteiro</value>
   </data>
   <data name="ToolTipFinishExercise" xml:space="preserve">
     <value>Este botão finaliza o exercício</value>
@@ -950,5 +953,29 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   </data>
   <data name="NewRecordPreviousFormat" xml:space="preserve">
     <value>Melhor anterior: {0}</value>
+  </data>
+  <data name="MuscleGroupChest" xml:space="preserve">
+    <value>Peito</value>
+  </data>
+  <data name="MuscleGroupBack" xml:space="preserve">
+    <value>Costas</value>
+  </data>
+  <data name="MuscleGroupShoulders" xml:space="preserve">
+    <value>Ombros</value>
+  </data>
+  <data name="MuscleGroupArms" xml:space="preserve">
+    <value>Braços</value>
+  </data>
+  <data name="MuscleGroupAbs" xml:space="preserve">
+    <value>Abdômen</value>
+  </data>
+  <data name="MuscleGroupLegs" xml:space="preserve">
+    <value>Pernas</value>
+  </data>
+  <data name="MuscleGroupOther" xml:space="preserve">
+    <value>Outros</value>
+  </data>
+  <data name="MuscleGroupSelectedFormat" xml:space="preserve">
+    <value>{0} de {1}</value>
   </data>
 </root>

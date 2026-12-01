@@ -11,7 +11,7 @@ namespace TrainingDay.Maui.ViewModels;
 
 public class SocialWorkoutViewModel : BaseViewModel
 {
-    public SocialWorkoutViewModel(SocialWorkout dto, IReadOnlyList<ExerciseEntity> localExercises)
+    public SocialWorkoutViewModel(SocialWorkoutDto dto, IReadOnlyList<ExerciseEntity> localExercises)
     {
         ServerId = dto.Id;
         OwnerNickname = dto.OwnerNickname;
@@ -36,7 +36,7 @@ public class SocialWorkoutViewModel : BaseViewModel
     /// exercise content it already owns); resolve name/muscles/tags from the local exercise DB.
     /// Custom exercises already carry their own name/muscles/tags from the server.
     /// </summary>
-    private static List<SocialWorkoutExerciseDisplay> MergeExercises(SocialWorkout dto, IReadOnlyList<ExerciseEntity> localExercises)
+    private static List<SocialWorkoutExerciseDisplay> MergeExercises(SocialWorkoutDto dto, IReadOnlyList<ExerciseEntity> localExercises)
     {
         var result = new List<SocialWorkoutExerciseDisplay>();
 

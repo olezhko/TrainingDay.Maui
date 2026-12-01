@@ -10,6 +10,7 @@ public sealed class FilterModel : ObservableObject
     private bool isNoEquipmentFilter;
     private bool isBarbellExists;
     private bool isDumbbellExists;
+    private bool isResistanceBandExists;
     private int difficultyLevel;
 
     public string? NameFilter { get => nameFilter; set => SetProperty(ref nameFilter, value); }
@@ -18,6 +19,7 @@ public sealed class FilterModel : ObservableObject
     public bool IsNoEquipmentFilter { get => isNoEquipmentFilter; set => SetProperty(ref isNoEquipmentFilter, value); }
     public bool IsBarbellExists { get => isBarbellExists; set => SetProperty(ref isBarbellExists, value); }
     public bool IsDumbbellExists { get => isDumbbellExists; set => SetProperty(ref isDumbbellExists, value); }
+    public bool IsResistanceBandExists { get => isResistanceBandExists; set => SetProperty(ref isResistanceBandExists, value); }
     public int DifficultyLevel { get => difficultyLevel; set => SetProperty(ref difficultyLevel, value); }
 
     public FilterModel()
@@ -32,6 +34,7 @@ public sealed class FilterModel : ObservableObject
         IsNoEquipmentFilter = IsNoEquipmentFilter,
         IsBarbellExists = IsBarbellExists,
         IsDumbbellExists = IsDumbbellExists,
+        IsResistanceBandExists = IsResistanceBandExists,
         DifficultyLevel = DifficultyLevel,
     };
 }

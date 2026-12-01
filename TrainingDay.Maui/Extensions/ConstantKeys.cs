@@ -8,6 +8,6 @@ public static class ConstantKeys
     public const int HalfYearDays = 183;
 
     public static string Version => "1.3.5";
-    public const int ExerciseMaxCodeNum = 146;
+    public const int ExerciseMaxCodeNum = 179;
     public static string SentinelTrackerProjectId => "2f006885b21844f7b42cf71cf5f83787";
 }

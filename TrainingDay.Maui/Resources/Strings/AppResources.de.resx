@@ -225,6 +225,9 @@
   <data name="FilterDumbbell" xml:space="preserve">
     <value>Kurzhantel</value>
   </data>
+  <data name="FilterResistanceBand" xml:space="preserve">
+    <value>Widerstandsband</value>
+  </data>
   <data name="FilterNoEquipment" xml:space="preserve">
     <value>Ohne Geräte</value>
   </data>
@@ -442,7 +445,7 @@
     <value>Diese Taste bricht das Training ab.</value>
   </data>
   <data name="ToolTipFilterMuscle" xml:space="preserve">
-    <value>Klicken Sie auf den gewünschten Muskel, um einen Filter für diese Muskeln anzuwenden</value>
+    <value>Tippen Sie auf einen Muskel, um danach zu filtern, oder auf den Gruppennamen, um die ganze Gruppe auszuwählen</value>
   </data>
   <data name="ToolTipFinishExercise" xml:space="preserve">
     <value>Diese Taste beendet die Übung.</value>
@@ -938,5 +941,29 @@
   </data>
   <data name="NewRecordPreviousFormat" xml:space="preserve">
     <value>Bisheriger Bestwert: {0}</value>
+  </data>
+  <data name="MuscleGroupChest" xml:space="preserve">
+    <value>Brust</value>
+  </data>
+  <data name="MuscleGroupBack" xml:space="preserve">
+    <value>Rücken</value>
+  </data>
+  <data name="MuscleGroupShoulders" xml:space="preserve">
+    <value>Schultern</value>
+  </data>
+  <data name="MuscleGroupArms" xml:space="preserve">
+    <value>Arme</value>
+  </data>
+  <data name="MuscleGroupAbs" xml:space="preserve">
+    <value>Bauch</value>
+  </data>
+  <data name="MuscleGroupLegs" xml:space="preserve">
+    <value>Beine</value>
+  </data>
+  <data name="MuscleGroupOther" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="MuscleGroupSelectedFormat" xml:space="preserve">
+    <value>{0} von {1}</value>
   </data>
 </root>

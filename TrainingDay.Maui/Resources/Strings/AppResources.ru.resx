@@ -237,6 +237,9 @@
   <data name="FilterDumbbell" xml:space="preserve">
     <value>Гантели</value>
   </data>
+  <data name="FilterResistanceBand" xml:space="preserve">
+    <value>Эспандер</value>
+  </data>
   <data name="FilterNoEquipment" xml:space="preserve">
     <value>Без инвентаря</value>
   </data>
@@ -454,7 +457,7 @@
     <value>Эта кнопка для отмены выполнения тренировки</value>
   </data>
   <data name="ToolTipFilterMuscle" xml:space="preserve">
-    <value>Нажмите на нужные мышцы, чтобы отобразить упражнения для этих мышц</value>
+    <value>Нажмите на мышцу, чтобы отфильтровать по ней, или на название группы, чтобы выбрать всю группу</value>
   </data>
   <data name="ToolTipFinishExercise" xml:space="preserve">
     <value>Эта кнопка завершает выполнение упражнения</value>
@@ -950,5 +953,29 @@
   </data>
   <data name="NewRecordPreviousFormat" xml:space="preserve">
     <value>Прежний рекорд: {0}</value>
+  </data>
+  <data name="MuscleGroupChest" xml:space="preserve">
+    <value>Грудь</value>
+  </data>
+  <data name="MuscleGroupBack" xml:space="preserve">
+    <value>Спина</value>
+  </data>
+  <data name="MuscleGroupShoulders" xml:space="preserve">
+    <value>Плечи</value>
+  </data>
+  <data name="MuscleGroupArms" xml:space="preserve">
+    <value>Руки</value>
+  </data>
+  <data name="MuscleGroupAbs" xml:space="preserve">
+    <value>Пресс</value>
+  </data>
+  <data name="MuscleGroupLegs" xml:space="preserve">
+    <value>Ноги</value>
+  </data>
+  <data name="MuscleGroupOther" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="MuscleGroupSelectedFormat" xml:space="preserve">
+    <value>{0} из {1}</value>
   </data>
 </root>

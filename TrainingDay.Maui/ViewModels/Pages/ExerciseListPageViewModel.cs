@@ -55,7 +55,7 @@ public class ExerciseListPageViewModel : BaseViewModel, IQueryAttributable
 
     public string SelectButtonText => HasSelection ? $"{AppResources.SelectString} ({SelectedCount})" : AppResources.SelectString;
 
-    public bool IsFilterActive => Filter.Muscles?.Count > 0 || Filter.IsNoEquipmentFilter || Filter.IsBarbellExists || Filter.IsDumbbellExists || Filter.DifficultyLevel != 0;
+    public bool IsFilterActive => Filter.Muscles?.Count > 0 || Filter.IsNoEquipmentFilter || Filter.IsBarbellExists || Filter.IsDumbbellExists || Filter.IsResistanceBandExists || Filter.DifficultyLevel != 0;
 
     public bool IsAnyFilterApplied => IsFilterActive || !string.IsNullOrWhiteSpace(Filter.NameFilter);
 
@@ -159,7 +159,7 @@ public class ExerciseListPageViewModel : BaseViewModel, IQueryAttributable
     {
         var nameFilter = Filter.NameFilter?.Trim();
         var hasMuscleFilter = Filter.Muscles?.Count > 0;
-        bool checkTags = Filter.IsNoEquipmentFilter || Filter.IsBarbellExists || Filter.IsDumbbellExists;
+        bool checkTags = Filter.IsNoEquipmentFilter || Filter.IsBarbellExists || Filter.IsDumbbellExists || Filter.IsResistanceBandExists;
 
         Items = new ObservableCollection<ExerciseListItemViewModel>(BaseItems.Where(item => IsMatch(item, nameFilter, hasMuscleFilter, checkTags)));
         OnPropertyChanged(nameof(Items));
@@ -179,7 +179,8 @@ public class ExerciseListPageViewModel : BaseViewModel, IQueryAttributable
             var tags = item.Tags ?? [];
             if ((Filter.IsNoEquipmentFilter && !tags.Contains(ExerciseTags.CanDoAtHome))
                 || (Filter.IsBarbellExists && !tags.Contains(ExerciseTags.BarbellExist))
-                || (Filter.IsDumbbellExists && !tags.Contains(ExerciseTags.DumbbellExist)))
+                || (Filter.IsDumbbellExists && !tags.Contains(ExerciseTags.DumbbellExist))
+                || (Filter.IsResistanceBandExists && !tags.Contains(ExerciseTags.ResistanceBandExist)))
             {
                 return false;
             }

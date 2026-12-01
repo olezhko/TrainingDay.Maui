@@ -36,7 +36,7 @@ public class SocialWorkoutCacheEntity
 
     public int AddedToWorkoutsCount { get; set; }
 
-    public static SocialWorkoutCacheEntity FromDomain(SocialWorkout item)
+    public static SocialWorkoutCacheEntity FromDomain(SocialWorkoutDto item)
     {
         return new SocialWorkoutCacheEntity
         {
@@ -54,9 +54,9 @@ public class SocialWorkoutCacheEntity
         };
     }
 
-    public SocialWorkout ToDomain()
+    public SocialWorkoutDto ToDomain()
     {
-        return new SocialWorkout
+        return new SocialWorkoutDto
         {
             Id = ServerId,
             OwnerUserId = OwnerUserId,
