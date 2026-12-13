@@ -436,7 +436,7 @@
     <value>Суперсет создан</value>
   </data>
   <data name="SupersetInvalidMessage" xml:space="preserve">
-    <value>Для создания Суперсета необходимо больше 2ух упражнений</value>
+    <value>Чтобы создать суперсет, выберите хотя бы 2 упражнения</value>
   </data>
   <data name="SuperSetString" xml:space="preserve">
     <value>Суперсет</value>

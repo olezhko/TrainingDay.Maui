@@ -436,7 +436,7 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
     <value>Superset criado</value>
   </data>
   <data name="SupersetInvalidMessage" xml:space="preserve">
-    <value>Para criar um Superset são necessários mais de 2 exercícios</value>
+    <value>Selecione pelo menos 2 exercícios para criar um superset</value>
   </data>
   <data name="SuperSetString" xml:space="preserve">
     <value>Superset</value>

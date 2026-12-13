@@ -424,7 +424,7 @@
     <value>SuperSet erstellt</value>
   </data>
   <data name="SupersetInvalidMessage" xml:space="preserve">
-    <value>Um einen Supersatz zu erstellen, benötigen Sie mehr als 2 Übungen</value>
+    <value>Wählen Sie mindestens 2 Übungen aus, um einen Supersatz zu erstellen</value>
   </data>
   <data name="SuperSetString" xml:space="preserve">
     <value>SuperSet</value>

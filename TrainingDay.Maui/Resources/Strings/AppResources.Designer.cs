@@ -1511,7 +1511,7 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to To create a Superset you need more than 2 exercises.
+        ///   Looks up a localized string similar to Select at least 2 exercises to create a superset.
         /// </summary>
         internal static string SupersetInvalidMessage {
             get {

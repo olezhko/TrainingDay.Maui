@@ -436,7 +436,7 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
     <value>Superset creado</value>
   </data>
   <data name="SupersetInvalidMessage" xml:space="preserve">
-    <value>Para crear un Superset se necesitan más de 2 ejercicios</value>
+    <value>Selecciona al menos 2 ejercicios para crear un superset</value>
   </data>
   <data name="SuperSetString" xml:space="preserve">
     <value>Superset</value>

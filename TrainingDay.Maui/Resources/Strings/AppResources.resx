@@ -451,7 +451,7 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>SuperSet created</value>
   </data>
   <data name="SupersetInvalidMessage" xml:space="preserve">
-    <value>To create a Superset you need more than 2 exercises</value>
+    <value>Select at least 2 exercises to create a superset</value>
   </data>
   <data name="SuperSetString" xml:space="preserve">
     <value>SuperSet</value>

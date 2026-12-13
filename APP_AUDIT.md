@@ -43,8 +43,9 @@ Also:
 `TrainingsPageViewModel.StartTraining` (:305) never checks `HasUnfinishedTraining`. The new `TrainingImplementPage` sets `IsTrainingNotFinished = true` and overwrites the same cache file, so the old in-progress workout is lost.
 **Fix:** ask "Resume / Discard and start new" first.
 
-### 🔴 W-07 — A superset is still created after the "need 2 exercises" error
+### ✅ W-07 — A superset is still created after the "need 2 exercises" error
 `TrainingExercisesPageViewModel.CreateSuperSet` (:265) shows the "Denied" alert when fewer than 2 exercises are selected but has no `return`. It then saves a `SuperSetEntity` holding 0 or 1 exercise. The message itself is also wrong: it says "more than 2", but the rule is "at least 2".
+*Fixed:* `CreateSuperSet` now returns `false` without saving anything when fewer than 2 exercises are selected, and the page stays in selection mode so the user can pick more or cancel. The message now reads "Select at least 2 exercises to create a superset" in all five languages.
 
 ### 🔴 W-08 — News comes in Russian for most users
 `DataService.GetBlogsAsync` (:52) chooses `cultureId = 1` (English) only when `Settings.CultureName` contains "en", and otherwise `2`. `CultureName` stays empty until the user changes the language picker, so **an English-device user who never opened Settings gets culture 2**. German, Spanish and Portuguese users always get culture 2.

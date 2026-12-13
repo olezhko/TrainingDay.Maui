@@ -259,12 +259,14 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
         PrepareAction(Resources.Strings.AppResources.CreateSuperSetString);
     }
 
-    private async Task CreateSuperSet()
+    /// <summary>Creates a superset from the selected exercises; returns false (and creates nothing) when fewer than 2 are selected.</summary>
+    private async Task<bool> CreateSuperSet()
     {
         var countSelected = Training.Exercises.Count(item => item.IsSelected);
         if (countSelected < 2)
         {
             await MessageManager.DisplayAlert(Resources.Strings.AppResources.Denied, Resources.Strings.AppResources.SupersetInvalidMessage, Resources.Strings.AppResources.OkString);
+            return false;
         }
 
         LoggingService.TrackEvent($"{GetType().Name}: CreateSuperSet finished");
@@ -285,6 +287,8 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
                 App.Database.SaveTrainingExerciseItem(TrainingExerciseMapper.ToEntity(trainingExerciseViewModel));
             }
         }
+
+        return true;
     }
 
     private void StartMoveExercises()
@@ -375,8 +379,11 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
         }
         else
         {
-            await CreateSuperSet();
-            StopAction(true);
+            // too few selected: keep the selection mode, so the user can add more or cancel
+            if (await CreateSuperSet())
+            {
+                StopAction(true);
+            }
         }
     }
 
