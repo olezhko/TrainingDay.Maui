@@ -173,6 +173,7 @@ namespace TrainingDay.Maui
             });
         }
 
+        // ToDo: move this to right place
         private static void IncomingTraining(TrainingSerialize vm)
         {
             var exercises = Database.GetExerciseItems().ToList();
@@ -182,9 +183,10 @@ namespace TrainingDay.Maui
 
             foreach (var item in vm.Items)
             {
-                var exercise = exercises.FirstOrDefault(a => a.CodeNum == item.CodeNum);
+                // only library exercises are matched; files from older versions may carry -1 for custom ones
+                var exercise = item.IsBaseExercise() ? exercises.FirstOrDefault(a => a.CodeNum == item.CodeNum) : null;
                 int exerciseId;
-                if (exercise != null && item.CodeNum != 0)
+                if (exercise != null)
                 {
                     exerciseId = exercise.Id;
                 }
@@ -196,8 +198,7 @@ namespace TrainingDay.Maui
                         Name = item.Name,
                         MusclesString = item.Muscles,
                         TagsValue = item.TagsValue,
-                        CodeNum = -1,
-                    };
+                    }.MarkAsCustomExercise();
                     exerciseId = Database.SaveExerciseItem(newItem);
 
                     newItem.Id = exerciseId;

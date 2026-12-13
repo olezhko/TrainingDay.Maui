@@ -8,7 +8,7 @@ namespace TrainingDay.Maui.Models;
 /// SocialWorkoutExerciseDto, PagedResult&lt;T&gt; - already exist in TrainingDay.Common.Models,
 /// shared with the server, and are used directly rather than duplicated here.)
 /// </summary>
-public class SocialWorkoutExerciseDisplay
+public class SocialWorkoutExerciseDisplay : IExerciseWithCodeNum
 {
     public string ExerciseName { get; set; }
 

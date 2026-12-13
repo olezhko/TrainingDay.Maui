@@ -20,7 +20,7 @@ namespace TrainingDay.Maui.Services
         {
             var inits = await ResourceExtension.LoadResourceAsync<BaseExercise>("exercises", Settings.GetLanguage().TwoLetterISOLanguageName);
             var exers = App.Database.GetExerciseItems();
-            exers.Where(item => item.CodeNum != 0).ForEach(exer =>
+            exers.Where(item => item.IsBaseExercise()).ForEach(exer =>
             {
                 try
                 {

@@ -70,6 +70,16 @@ namespace TrainingDay.Maui.Tests.Services
         }
 
         [Test]
+        public void Build_GroupsLegacyNegativeCodeExercises_ByName()
+        {
+            // Up to 1.3.5 custom exercises from shared workouts were saved with CodeNum -1
+            AddExercise(AddTraining(new DateTime(2026, 1, 1)), "Side plank", -1, RepsTags, Sets(Set(0, 10)));
+            AddExercise(AddTraining(new DateTime(2026, 1, 8)), "Wall sit", -1, RepsTags, Sets(Set(0, 12)));
+
+            Assert.That(Build().Select(item => item.Key), Is.EquivalentTo(new[] { "name:Side plank", "name:Wall sit" }));
+        }
+
+        [Test]
         public void Build_GroupsCustomExercises_ByName()
         {
             AddExercise(AddTraining(new DateTime(2026, 1, 1)), "My curl", 0, WeightTags, Sets(Set(10, 10)));

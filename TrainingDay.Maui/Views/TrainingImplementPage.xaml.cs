@@ -601,7 +601,7 @@ public partial class TrainingImplementPage : ContentPage
 
                     var weightAndRepsString = TrainingExerciseMapper.ToWeightAndRepsString(item);
 
-                    if (item.CodeNum > 0)
+                    if (item.IsBaseExercise())
                     {
                         request.BaseExercises.Add(new SocialWorkoutBaseExerciseDto
                         {

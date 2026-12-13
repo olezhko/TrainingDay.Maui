@@ -88,7 +88,7 @@ public class Repository : IRepository
                 AddorUpdateExercise(exercise, dbExercises);
             }
 
-            DeleteUnused(dbExercises);
+            DeleteBaseDuplicatedExercisesThatUnused(dbExercises);
 
             DeleteBrokenBlogs();
         }
@@ -111,17 +111,16 @@ public class Repository : IRepository
     }
 
     #region Update Exercises
-    private void DeleteUnused(IEnumerable<ExerciseEntity> dbExercises)
+    private void DeleteBaseDuplicatedExercisesThatUnused(IEnumerable<ExerciseEntity> dbExercises)
     {
-        var dbGroups = dbExercises.GroupBy(item => item.CodeNum).ToList();
+        // only library exercises are deduplicated; custom ones all share the same CodeNum
+        var dbGroups = dbExercises
+            .Where(item => item.IsBaseExercise())
+            .GroupBy(item => item.CodeNum)
+            .ToList();
 
         foreach (var group in dbGroups)
         {
-            if (group.Key == 0)
-            {
-                continue;
-            }
-
             int count = group.Count();
             if (count > 1)
             {

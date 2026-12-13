@@ -251,4 +251,38 @@ public class DataManageViewModelTests
         Assert.That(targetRepository.Exercises, Has.Count.EqualTo(1));
         Assert.That(targetRepository.Exercises[0].Id, Is.EqualTo(baseExercise.Id));
     }
+
+    [Test]
+    public void ApplyImportJson_KeepsLegacyCustomExercisesWithNegativeCodeNum_Separate()
+    {
+        // Up to 1.3.5 custom exercises from shared workout files were saved with CodeNum -1
+        var training = new TrainingEntity { Id = 1, Title = "Shared" };
+        var plank = new ExerciseEntity { Id = 1, Name = "Side plank", CodeNum = -1 };
+        var hold = new ExerciseEntity { Id = 2, Name = "Wall sit", CodeNum = -1 };
+        var lastTraining = new LastTrainingEntity { Id = 1, Title = "Shared", TrainingId = 1, Time = DateTime.UtcNow };
+        var data = new RepositoryData
+        {
+            Trainings = new[] { training },
+            TrainingExercises = new[]
+            {
+                new TrainingExerciseEntity { Id = 1, TrainingId = 1, ExerciseId = 1, OrderNumber = 0 },
+                new TrainingExerciseEntity { Id = 2, TrainingId = 1, ExerciseId = 2, OrderNumber = 1 },
+            },
+            Groups = Array.Empty<TrainingUnionEntity>(),
+            Exercises = new[] { plank, hold },
+            WeightNotes = Array.Empty<WeightNoteEntity>(),
+            SuperSets = Array.Empty<SuperSetEntity>(),
+            LastTrainings = new[] { lastTraining },
+            LastTrainingExercises = new[] { new LastTrainingExerciseEntity { Id = 1, LastTrainingId = 1, ExerciseName = "Side plank", CodeNum = -1 } },
+        };
+        var json = System.Text.Json.JsonSerializer.Serialize(data);
+
+        var targetRepository = new FakeRepository();
+        new DataManageViewModel(targetRepository).ApplyImportJson(json);
+
+        Assert.That(targetRepository.Exercises.Select(item => item.Name), Is.EquivalentTo(new[] { "Side plank", "Wall sit" }));
+        Assert.That(targetRepository.Exercises.Select(item => item.CodeNum), Is.All.EqualTo(0));
+        Assert.That(targetRepository.TrainingExercises.Select(item => item.ExerciseId).Distinct().Count(), Is.EqualTo(2));
+        Assert.That(targetRepository.LastTrainingExercises.Single().CodeNum, Is.EqualTo(0));
+    }
 }

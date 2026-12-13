@@ -1,6 +1,7 @@
 using System.Text.Json;
 using TrainingDay.Common.Extensions;
 using TrainingDay.Common.Models;
+using TrainingDay.Maui.Extensions;
 using TrainingDay.Maui.Models;
 using TrainingDay.Maui.Models.Database;
 
@@ -91,7 +92,7 @@ public class ProgressService : IProgressService
 
         // Built-in exercises are shown under their current (localized) name, not the one saved at workout time
         var libraryNames = library
-            .Where(item => item.CodeNum != 0)
+            .Where(item => item.IsBaseExercise())
             .GroupBy(item => item.CodeNum)
             .ToDictionary(group => group.Key, group => group.First().Name);
 
@@ -106,7 +107,7 @@ public class ProgressService : IProgressService
 
     /// <summary>Library exercises keep the same code across languages and renames; custom ones only have their name.</summary>
     private static string GetKey(LastTrainingExerciseEntity exercise) =>
-        exercise.CodeNum != 0 ? $"code:{exercise.CodeNum}" : $"name:{exercise.ExerciseName?.Trim()}";
+        exercise.IsBaseExercise() ? $"code:{exercise.CodeNum}" : $"name:{exercise.ExerciseName?.Trim()}";
 
     private static ExerciseProgress? Build(string key, List<HistoryEntry> entries, IReadOnlyDictionary<int, string> libraryNames)
     {
@@ -128,7 +129,7 @@ public class ProgressService : IProgressService
             ? ExerciseProgressKind.Time
             : points.Any(point => point.MaxWeight > 0) ? ExerciseProgressKind.RepsAndWeight : ExerciseProgressKind.Reps;
 
-        var name = latest.CodeNum != 0 && libraryNames.TryGetValue(latest.CodeNum, out var libraryName)
+        var name = latest.IsBaseExercise() && libraryNames.TryGetValue(latest.CodeNum, out var libraryName)
             ? libraryName
             : latest.ExerciseName;
 

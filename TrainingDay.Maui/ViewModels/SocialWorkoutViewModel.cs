@@ -59,8 +59,7 @@ public class SocialWorkoutViewModel : BaseViewModel
             MusclesString = [.. item.MusclesString],
             WeightAndRepsString = item.WeightAndRepsString,
             TagsValue = [.. item.TagsValue],
-            CodeNum = 0,
-        }));
+        }.MarkAsCustomExercise()));
 
         return result;
     }

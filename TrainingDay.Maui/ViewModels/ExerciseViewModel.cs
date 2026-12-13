@@ -11,7 +11,7 @@ using TrainingDay.Maui.Models.Database;
 namespace TrainingDay.Maui.ViewModels;
 
 [QueryProperty(nameof(LoadId), nameof(LoadId))]
-public class ExerciseViewModel : BaseViewModel
+public class ExerciseViewModel : BaseViewModel, IExerciseWithCodeNum
 {
     private string _name;
     private int _id;
@@ -69,7 +69,7 @@ public class ExerciseViewModel : BaseViewModel
     }
 
     #region Properties
-    public bool IsBase => CodeNum != 0;
+    public bool IsBase => this.IsBaseExercise();
     public int Id { get; set; }
     public int LoadId
     {

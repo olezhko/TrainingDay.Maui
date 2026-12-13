@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
+using TrainingDay.Maui.Extensions;
 using TrainingDay.Maui.Models.Database;
 using TrainingDay.Maui.Models.Messages;
 using TrainingDay.Maui.Models.Serialize;
@@ -95,8 +96,10 @@ public class DataManageViewModel : BaseViewModel
         {
             int oldId = exercise.Id;
             exercise.Id = 0;
-            if (exercise.CodeNum == 0)
+            // backups from versions up to 1.3.5 may hold custom exercises with CodeNum -1
+            if (!exercise.IsBaseExercise())
             {
+                exercise.MarkAsCustomExercise();
                 int newId = _repository.SaveExerciseItem(exercise);
                 exercisePairs.Add(oldId, newId);
             }
@@ -192,6 +195,11 @@ public class DataManageViewModel : BaseViewModel
             int oldId = item.Id;
             item.Id = 0;
             item.LastTrainingId = newLastTrainingId;
+            if (!item.IsBaseExercise())
+            {
+                item.MarkAsCustomExercise(); // -1 marked custom exercises up to 1.3.5
+            }
+
             int newId = _repository.SaveLastTrainingExerciseItem(item);
         }
     }

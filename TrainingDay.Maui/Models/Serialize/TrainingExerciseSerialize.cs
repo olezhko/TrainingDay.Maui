@@ -1,7 +1,7 @@
 ﻿namespace TrainingDay.Maui.Models.Serialize;
 
 [Serializable]
-public class TrainingExerciseSerialize
+public class TrainingExerciseSerialize : IExerciseWithCodeNum
 {
     public int ExerciseId { get; set; }
     public int TrainingId { get; set; }

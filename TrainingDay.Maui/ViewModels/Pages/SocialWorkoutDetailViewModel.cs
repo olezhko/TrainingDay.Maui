@@ -64,7 +64,7 @@ public class SocialWorkoutDetailViewModel : BaseViewModel
             int order = 0;
             foreach (var exercise in Workout.Exercises)
             {
-                var localExercise = exercise.CodeNum != 0
+                var localExercise = exercise.IsBaseExercise()
                     ? localExercises.FirstOrDefault(item => item.CodeNum == exercise.CodeNum)
                     : null;
 
