@@ -106,7 +106,7 @@ DB: writes `TrainingExerciseEntity`.
 
 ### ExerciseItemPage
 **ViewModel:** `ExerciseViewModel`  
-Create or edit an exercise definition: name, image, targeted muscles, difficulty (1–3), type (Reps / Reps+Weight / Time), and three instruction sections. Shows a muscle-map overlay for muscle selection. Deletes are blocked if the exercise is used in any training.  
+Create or edit an exercise definition: name, image, targeted muscles, difficulty (1–3), type (Reps / Reps+Weight / Time), and three instruction sections. Shows a muscle-map overlay for muscle selection. Library exercises (`IsBaseExercise()`) are read-only except Favourite and can't be deleted, because `Repository.InitBasic` restores them on every launch. Deleting a custom exercise lists the trainings that use it and removes it from them after confirmation.  
 DB: reads/writes `ExerciseEntity`; writes `ImageEntity`.
 
 ### ExerciseListPage

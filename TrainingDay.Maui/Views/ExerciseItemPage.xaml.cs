@@ -29,7 +29,7 @@ public partial class ExerciseItemPage : ContentPage
         base.OnAppearing();
         ExerciseViewModel item = BindingContext as ExerciseViewModel;
 
-        if (item.LoadId == 0)
+        if (item.LoadId == 0) // new exercise
         {
             TitleLabel.Text = AppResources.CreateNewString;
             DeleteExerciseToolbarItem.IsVisible = false;
@@ -37,6 +37,8 @@ public partial class ExerciseItemPage : ContentPage
         else
         {
             TitleLabel.Text = item.Name;
+            // library exercises are restored on every launch, so deleting one would not stick
+            DeleteExerciseToolbarItem.IsVisible = !item.IsBase;
         }
 
         DifficultyLevelLabel.Text = $"{AppResources.Difficulty}: {GetDifficultyLevelLabel((int)item.DifficultType)}";
@@ -90,7 +92,7 @@ public partial class ExerciseItemPage : ContentPage
     private async void Remove_clicked(object sender, EventArgs e)
     {
         ExerciseViewModel ex = BindingContext as ExerciseViewModel;
-        if (ex.LoadId != 0)
+        if (ex.LoadId != 0 && !ex.IsBaseExercise())
         {
             var trainingIdsWithThisExercise = App.Database.GetTrainingExerciseItemsByExerciseId(ex.LoadId)
                 .Select(item => item.TrainingId)

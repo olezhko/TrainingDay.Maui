@@ -2,7 +2,7 @@ namespace TrainingDay.Maui.Services;
 
 public interface IExerciseImageService
 {
-    /// <summary>Storage key of an exercise image: built-in exercises use their code, user ones "new_{id}".</summary>
+    /// <summary>Storage key of an exercise image: built-in exercises use their code, user ones (CodeNum 0, or -1 before 1.3.6) "new_{id}".</summary>
     string GetImageKey(int codeNum, int exerciseId);
 
     /// <summary>Returns true if the image bytes are already in memory (data is null when the exercise has no image).</summary>
@@ -21,7 +21,7 @@ public class ExerciseImageService : IExerciseImageService
         this.repository = repository;
     }
 
-    public string GetImageKey(int codeNum, int exerciseId) => codeNum != 0 ? codeNum.ToString() : $"new_{exerciseId}";
+    public string GetImageKey(int codeNum, int exerciseId) => codeNum > 0 ? codeNum.ToString() : $"new_{exerciseId}";
 
     public bool TryGetCachedImageData(string key, out byte[]? data) => repository.TryGetCachedImageData(key, out data);
 

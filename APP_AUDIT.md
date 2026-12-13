@@ -19,9 +19,10 @@ Progress (`ProgressService.cs:94-109`) also groups them under `code:-1`, and bac
 `Settings.ShareCompletedWorkouts` defaults to **true** (`Services/Settings.cs:158`). `ShareWorkoutAsync` posts anonymously when nobody is logged in (`SocialWorkoutsService.cs:45`). So a fresh install publishes every finished workout to the public Feed. The user never opted in and may never have opened Settings.
 **Fix:** default to `false`, ask once (for example after the first finished workout, or on first visit to the Feed tab), and mention it in the privacy policy.
 
-### 🔴 W-03 — Edits to built-in exercises are reverted, and deleted ones come back
+### ✅ W-03 — Edits to built-in exercises are reverted, and deleted ones come back
 `Repository.InitBasic` → `AddorUpdateExercise` (`Repository.cs:146-165`) overwrites name, description, muscles and tags of every library exercise on every launch, and re-creates any the user deleted. `ExerciseItemPage` lets the user edit and delete library exercises, and says "Saved" / "Deleted" when they do. On top of that, `App.DownloadImagesAsync` (`App.xaml.cs:110`) replaces a library exercise's photo whenever the server image size differs.
 **Fix:** make library exercises read-only (offer "Duplicate as custom"), or store user overrides separately.
+*Fixed:* the audit overstated the edit part. `ExerciseItemPage` already showed library exercises read-only (name, muscles, difficulty, type, instructions and the photo button are hidden or locked); only Favourite can change, and `AddorUpdateExercise` keeps it. The real gap was Delete: it is now hidden for library exercises (and `Remove_clicked` refuses them). Also, `ExerciseImageService.GetImageKey` now treats the legacy `-1` as custom (`new_{id}`), not as image key `"-1"`. Not done: "Duplicate as custom".
 
 ### 🔴 W-04 — Import says "Saved" even when it failed
 `DataManageViewModel.ImportData` calls `ApplyImportJson` (:56), which catches every exception (:75), then always shows the "Saved" toast. If the file is wrong or broken, the user is told it worked. `IsBusy` also stays `true` if `File.ReadAllText` throws.
