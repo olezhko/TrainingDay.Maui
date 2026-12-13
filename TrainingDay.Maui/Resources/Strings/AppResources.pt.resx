@@ -978,4 +978,16 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} de {1}</value>
   </data>
+  <data name="PreparedActiveAge" xml:space="preserve">
+    <value>Ativo 60+</value>
+  </data>
+  <data name="ActiveAgeSafetyTitle" xml:space="preserve">
+    <value>Antes de começar</value>
+  </data>
+  <data name="ActiveAgeSafetyNote" xml:space="preserve">
+    <value>• Consulte o seu médico antes de iniciar um novo programa de exercícios.
+• Mantenha uma cadeira firme ou uma parede ao alcance.
+• Mova-se devagar e respire normalmente; não prenda a respiração.
+• Pare e descanse se sentir tontura, falta de ar ou dor no peito.</value>
+  </data>
 </root>

@@ -993,4 +993,16 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} of {1}</value>
   </data>
+  <data name="PreparedActiveAge" xml:space="preserve">
+    <value>Active Age 60+</value>
+  </data>
+  <data name="ActiveAgeSafetyTitle" xml:space="preserve">
+    <value>Before you start</value>
+  </data>
+  <data name="ActiveAgeSafetyNote" xml:space="preserve">
+    <value>• Check with your doctor before starting a new exercise program.
+• Keep a sturdy chair or a wall within reach.
+• Move slowly and breathe normally; don't hold your breath.
+• Stop and rest if you feel dizzy, short of breath, or have chest pain.</value>
+  </data>
 </root>

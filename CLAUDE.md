@@ -91,7 +91,7 @@ DB: reads `TrainingEntity`, `LastTrainingEntity` (last performed date).
 
 ### PreparedTrainingsPage
 **ViewModel:** `PreparedTrainingsPageViewModel`  
-Gallery of 12 built-in workout templates (Beginner, Morning, Cardio, Abs, etc.) plus a "Create Custom" button and an AI questionnaire entry point. Selecting a template saves a new `TrainingEntity` and its `TrainingExerciseEntity` rows, then navigates to `TrainingExercisesPage`.  
+Gallery of 13 built-in workout templates (Beginner, Active Age 60+, Morning, Cardio, Abs, etc.) plus a "Create Custom" button and an AI questionnaire entry point. Selecting a template saves a new `TrainingEntity` and its `TrainingExerciseEntity` rows, then navigates to `TrainingExercisesPage`. A template can give each exercise its own starting sets × reps or time (`PreparedExercise` / `PreparedTemplates` in `Models/`, applied by `TrainingExerciseViewModel.Create(exercise, defaults)`) and a `SafetyNote` shown in a dialog before the training is created (Active Age 60+ uses both; see `specs/002-senior-prepared-training`). Every selection is tracked as `Prepared training added {Key ?? Name}`.  
 DB: reads `ExerciseEntity`; writes `TrainingEntity`, `TrainingExerciseEntity`, `SuperSetEntity`.
 
 ### TrainingExercisesPage

@@ -76,6 +76,7 @@
 	<ItemGroup>
 		<None Remove="Platforms\Android\Resources\values\styles.xml" />
 		<None Remove="Resources\Images\main.png" />
+		<None Remove="Resources\Images\prepared\active_age.png" />
 		<None Remove="Resources\Images\prepared\arms.png" />
 		<None Remove="Resources\Images\prepared\back.png" />
 		<None Remove="Resources\Images\prepared\begin.png" />
@@ -95,6 +96,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+    <EmbeddedResource Include="Resources\Images\prepared\active_age.png" />
 		<EmbeddedResource Include="Resources\Images\prepared\arms.png" />
 		<EmbeddedResource Include="Resources\Images\prepared\back.png" />
 		<EmbeddedResource Include="Resources\Images\prepared\begin.png" />

@@ -64,8 +64,14 @@ public sealed class PreparedTrainingsPageViewModel : BaseViewModel
 
     private async Task ItemSelected(PreparedTrainingViewModel selectedTraining)
     {
+        if (selectedTraining.SafetyNote is not null)
+        {
+            await MessageManager.DisplayAlert(AppResources.ActiveAgeSafetyTitle, selectedTraining.SafetyNote, AppResources.GotItString);
+        }
+
         selectedTraining.CreateTraining.Invoke();
         SaveNewTrainingViewModelToDatabase(selectedTraining.Training, selectedTraining.SuperSets);
+        LoggingService.TrackEvent($"{GetType().Name}: Prepared training added {selectedTraining.Key ?? selectedTraining.Name}");
         await Shell.Current.GoToAsync("..");
     }
 
@@ -107,6 +113,14 @@ public sealed class PreparedTrainingsPageViewModel : BaseViewModel
             };
         };
         PreparedTrainingsCollection.Add(preparedTrainingForBeginners);
+
+        PreparedTrainingsCollection.Add(CreatePreparedTraining(
+            exerciseBase,
+            AppResources.PreparedActiveAge,
+            "TrainingDay.Maui.Resources.Images.prepared.active_age.png",
+            (baseExercises) => GetExercisesByTemplate(baseExercises, PreparedTemplates.ActiveAge),
+            key: PreparedTemplates.ActiveAgeKey,
+            safetyNote: AppResources.ActiveAgeSafetyNote));
 
         var preparedTrainingForMorning = new PreparedTrainingViewModel()
         {
@@ -305,13 +319,17 @@ public sealed class PreparedTrainingsPageViewModel : BaseViewModel
         string name,
         string imagePath,
         Func<List<ExerciseEntity>, ObservableCollection<TrainingExerciseViewModel>> buildExercises,
-        List<PreparedSuperSet>? superSets = null)
+        List<PreparedSuperSet>? superSets = null,
+        string? key = null,
+        string? safetyNote = null)
     {
         var viewModel = new PreparedTrainingViewModel
         {
             Name = name,
             TrainingImageUrl = ImageSource.FromResource(imagePath),
-            SuperSets = superSets
+            SuperSets = superSets,
+            Key = key,
+            SafetyNote = safetyNote,
         };
 
         viewModel.CreateTraining = () =>
@@ -352,6 +370,27 @@ public sealed class PreparedTrainingsPageViewModel : BaseViewModel
             catch (Exception e)
             {
                 Console.WriteLine(e);
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>Template exercises in template order with their starting values; CodeNums missing from the DB are skipped.</summary>
+    private static ObservableCollection<TrainingExerciseViewModel> GetExercisesByTemplate(List<ExerciseEntity> baseExercises,
+        IReadOnlyList<PreparedExercise> template)
+    {
+        var byCodeNum = baseExercises
+            .Where(item => item.CodeNum != 0)
+            .GroupBy(item => item.CodeNum)
+            .ToDictionary(group => group.Key, group => group.First());
+
+        var result = new ObservableCollection<TrainingExerciseViewModel>();
+        foreach (var prepared in template)
+        {
+            if (byCodeNum.TryGetValue(prepared.CodeNum, out var exercise))
+            {
+                result.Add(TrainingExerciseViewModel.Create(exercise, prepared));
             }
         }
 

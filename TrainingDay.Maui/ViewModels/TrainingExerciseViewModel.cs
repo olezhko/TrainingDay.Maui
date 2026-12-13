@@ -4,6 +4,7 @@ using TrainingDay.Common.Extensions;
 using TrainingDay.Common.Models;
 using TrainingDay.Maui.Extensions;
 using TrainingDay.Maui.Mappers;
+using TrainingDay.Maui.Models;
 using TrainingDay.Maui.Services;
 using ExerciseEntity = TrainingDay.Maui.Models.Database.ExerciseEntity;
 using TrainingExerciseEntity = TrainingDay.Maui.Models.Database.TrainingExerciseEntity;
@@ -169,6 +170,30 @@ public class TrainingExerciseViewModel : ExerciseViewModel
         {
             WeightAndRepsString = GetDefaultWeightAndRepsString(exercise.TagsValue)
         });
+    }
+
+    /// <summary>
+    /// Creates the exercise with a template's starting values. Falls back to the generic defaults
+    /// when the values don't match the exercise type, so a broken WeightAndRepsString is never saved.
+    /// </summary>
+    public static TrainingExerciseViewModel Create(ExerciseEntity exercise, PreparedExercise defaults)
+    {
+        var item = Create(exercise);
+        if (defaults.Time is { } time)
+        {
+            if (item.Tags.Contains(ExerciseTags.ExerciseByTime))
+            {
+                item.Time = time;
+            }
+        }
+        else if (defaults.Sets > 0 && defaults.Repetitions > 0
+            && (item.Tags.Contains(ExerciseTags.ExerciseByReps) || item.Tags.Contains(ExerciseTags.ExerciseByRepsAndWeight)))
+        {
+            item.WeightAndRepsItems = new ObservableCollection<WeightAndRepsViewModel>(Enumerable.Range(0, defaults.Sets)
+                .Select(_ => new WeightAndRepsViewModel(WeightAndRepsViewModel.DefaultWeight, defaults.Repetitions)));
+        }
+
+        return item;
     }
 
     private static string GetDefaultWeightAndRepsString(int tagsValue)

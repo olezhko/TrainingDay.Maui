@@ -966,4 +966,16 @@
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} von {1}</value>
   </data>
+  <data name="PreparedActiveAge" xml:space="preserve">
+    <value>Aktiv ab 60</value>
+  </data>
+  <data name="ActiveAgeSafetyTitle" xml:space="preserve">
+    <value>Bevor Sie beginnen</value>
+  </data>
+  <data name="ActiveAgeSafetyNote" xml:space="preserve">
+    <value>• Sprechen Sie mit Ihrem Arzt, bevor Sie mit einem neuen Trainingsprogramm beginnen.
+• Halten Sie einen stabilen Stuhl oder eine Wand in Reichweite.
+• Bewegen Sie sich langsam und atmen Sie normal; halten Sie nicht den Atem an.
+• Hören Sie auf und ruhen Sie sich aus, wenn Ihnen schwindelig wird, Sie außer Atem sind oder Brustschmerzen haben.</value>
+  </data>
 </root>

@@ -978,4 +978,16 @@
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} из {1}</value>
   </data>
+  <data name="PreparedActiveAge" xml:space="preserve">
+    <value>Активное долголетие 60+</value>
+  </data>
+  <data name="ActiveAgeSafetyTitle" xml:space="preserve">
+    <value>Перед началом</value>
+  </data>
+  <data name="ActiveAgeSafetyNote" xml:space="preserve">
+    <value>• Посоветуйтесь с врачом, прежде чем начинать новую программу упражнений.
+• Держите рядом устойчивый стул или стену для опоры.
+• Двигайтесь медленно и дышите ровно, не задерживайте дыхание.
+• Остановитесь и отдохните, если почувствуете головокружение, одышку или боль в груди.</value>
+  </data>
 </root>

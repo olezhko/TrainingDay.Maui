@@ -490,6 +490,33 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Active Age 60+.
+        /// </summary>
+        internal static string PreparedActiveAge {
+            get {
+                return ResourceManager.GetString("PreparedActiveAge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Before you start.
+        /// </summary>
+        internal static string ActiveAgeSafetyTitle {
+            get {
+                return ResourceManager.GetString("ActiveAgeSafetyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check with your doctor before starting a new exercise program....
+        /// </summary>
+        internal static string ActiveAgeSafetyNote {
+            get {
+                return ResourceManager.GetString("ActiveAgeSafetyNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Default.
         /// </summary>
         internal static string GroupingDefaultName {

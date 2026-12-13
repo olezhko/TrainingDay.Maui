@@ -978,4 +978,16 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} de {1}</value>
   </data>
+  <data name="PreparedActiveAge" xml:space="preserve">
+    <value>Activo 60+</value>
+  </data>
+  <data name="ActiveAgeSafetyTitle" xml:space="preserve">
+    <value>Antes de empezar</value>
+  </data>
+  <data name="ActiveAgeSafetyNote" xml:space="preserve">
+    <value>• Consulta a tu médico antes de empezar un nuevo programa de ejercicios.
+• Ten una silla firme o una pared al alcance de la mano.
+• Muévete despacio y respira con normalidad; no contengas la respiración.
+• Para y descansa si sientes mareo, falta de aire o dolor en el pecho.</value>
+  </data>
 </root>

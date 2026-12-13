@@ -605,6 +605,30 @@ namespace TrainingDay.Maui.Resources.Strings {
             }
         }
 
+        internal static string PreparedActiveAge
+        {
+            get
+            {
+                return ResourceManager.GetString("PreparedActiveAge", resourceCulture);
+            }
+        }
+
+        internal static string ActiveAgeSafetyTitle
+        {
+            get
+            {
+                return ResourceManager.GetString("ActiveAgeSafetyTitle", resourceCulture);
+            }
+        }
+
+        internal static string ActiveAgeSafetyNote
+        {
+            get
+            {
+                return ResourceManager.GetString("ActiveAgeSafetyNote", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Без Группы.
         /// </summary>
