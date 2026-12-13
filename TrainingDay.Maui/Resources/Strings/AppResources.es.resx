@@ -978,4 +978,16 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} de {1}</value>
   </data>
+  <data name="ImportMergeWarning" xml:space="preserve">
+    <value>Los datos del archivo se añaden a los que ya hay en la aplicación. No se reemplaza nada, así que importar el mismo archivo dos veces crea duplicados.</value>
+  </data>
+  <data name="ImportFailedString" xml:space="preserve">
+    <value>Error al importar: el archivo está dañado o no es una copia de seguridad de TrainingDay. No se ha cambiado nada.</value>
+  </data>
+  <data name="ImportSucceededString" xml:space="preserve">
+    <value>Datos importados</value>
+  </data>
+  <data name="BackupShareTitle" xml:space="preserve">
+    <value>Copia de seguridad de TrainingDay</value>
+  </data>
 </root>

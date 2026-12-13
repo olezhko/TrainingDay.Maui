@@ -24,7 +24,7 @@ Progress (`ProgressService.cs:94-109`) also groups them under `code:-1`, and bac
 **Fix:** make library exercises read-only (offer "Duplicate as custom"), or store user overrides separately.
 *Fixed:* the audit overstated the edit part. `ExerciseItemPage` already showed library exercises read-only (name, muscles, difficulty, type, instructions and the photo button are hidden or locked); only Favourite can change, and `AddorUpdateExercise` keeps it. The real gap was Delete: it is now hidden for library exercises (and `Remove_clicked` refuses them). Also, `ExerciseImageService.GetImageKey` now treats the legacy `-1` as custom (`new_{id}`), not as image key `"-1"`. Not done: "Duplicate as custom".
 
-### 🔴 W-04 — Import says "Saved" even when it failed
+### ✅ W-04 — Import says "Saved" even when it failed
 `DataManageViewModel.ImportData` calls `ApplyImportJson` (:56), which catches every exception (:75), then always shows the "Saved" toast. If the file is wrong or broken, the user is told it worked. `IsBusy` also stays `true` if `File.ReadAllText` throws.
 Also:
 - Import **merges** and never replaces, so restoring the same backup twice duplicates every workout, measurement and history entry. Nothing warns the user.
@@ -32,6 +32,8 @@ Also:
 - Single training-exercise rows that fail to map are swallowed (:164).
 - No transaction: a failure halfway leaves a partial import.
 - Export shows "Saved" from a `ContinueWith` on a background thread (:211), even if the user cancels the share sheet. The share sheet title is "Share workout", which is confusing for a full backup.
+
+*Fixed:* `ApplyImportJson` now returns `bool` and runs in one transaction (`IRepository.RunInTransaction`), so a broken file changes nothing and the user sees "Import failed… Nothing was changed" instead of "Saved". `ImportData`/`ExportData` reset `IsBusy` in `finally`. Before picking the file, a dialog warns that import adds data and a second import duplicates it (merge itself is unchanged). History of deleted trainings is kept with `TrainingId = 0`, the same as "Start Again" already handles. Training-exercise rows use `TryGetValue` instead of an empty `catch`; a row whose superset is missing keeps the exercise, without the superset. Missing collections in old backups are treated as empty. Export no longer shows "Saved", and the share title is now "TrainingDay backup". The failure log no longer uploads the whole backup file to analytics.
 
 ### 🔴 W-05 — iOS swipe-back during a workout silently discards it
 `TrainingImplementPage.OnNavigatedFrom` (:257) clears the unfinished-workout state on any Pop, and its comment names "iOS swipe back". The nav bar is hidden, but the iOS edge swipe still pops the page with no confirmation, and the workout is gone. Android back is fully blocked (:290) with no feedback, which is the other extreme.

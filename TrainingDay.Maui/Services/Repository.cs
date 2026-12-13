@@ -34,6 +34,9 @@ public interface IRepository
 
     IEnumerable<WeightNoteEntity> GetWeightNotesItems();
     int SaveItem(object item, int id = 0);
+
+    /// <summary>Runs the action in one transaction: if it throws, every change it made is rolled back.</summary>
+    void RunInTransaction(Action action);
 }
 
 public class Repository : IRepository

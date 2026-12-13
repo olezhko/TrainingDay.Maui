@@ -966,4 +966,16 @@
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} von {1}</value>
   </data>
+  <data name="ImportMergeWarning" xml:space="preserve">
+    <value>Die Daten aus der Datei werden zu den vorhandenen Daten hinzugefügt. Nichts wird ersetzt, daher entstehen beim erneuten Import derselben Datei Duplikate.</value>
+  </data>
+  <data name="ImportFailedString" xml:space="preserve">
+    <value>Import fehlgeschlagen: Die Datei ist beschädigt oder keine TrainingDay-Sicherung. Es wurde nichts geändert.</value>
+  </data>
+  <data name="ImportSucceededString" xml:space="preserve">
+    <value>Daten importiert</value>
+  </data>
+  <data name="BackupShareTitle" xml:space="preserve">
+    <value>TrainingDay-Sicherung</value>
+  </data>
 </root>

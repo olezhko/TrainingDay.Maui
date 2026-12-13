@@ -96,4 +96,44 @@ internal class FakeRepository : IRepository
 
         return 0;
     }
+
+    /// <summary>Restores every list if the action throws, like a rolled-back SQLite transaction.</summary>
+    public void RunInTransaction(Action action)
+    {
+        var snapshot = new Snapshot(
+            Exercises.ToList(), Trainings.ToList(), TrainingGroups.ToList(), SuperSets.ToList(),
+            TrainingExercises.ToList(), LastTrainings.ToList(), LastTrainingExercises.ToList(), WeightNotes.ToList());
+        try
+        {
+            action();
+        }
+        catch
+        {
+            Restore(Exercises, snapshot.Exercises);
+            Restore(Trainings, snapshot.Trainings);
+            Restore(TrainingGroups, snapshot.TrainingGroups);
+            Restore(SuperSets, snapshot.SuperSets);
+            Restore(TrainingExercises, snapshot.TrainingExercises);
+            Restore(LastTrainings, snapshot.LastTrainings);
+            Restore(LastTrainingExercises, snapshot.LastTrainingExercises);
+            Restore(WeightNotes, snapshot.WeightNotes);
+            throw;
+        }
+    }
+
+    private static void Restore<T>(List<T> target, List<T> saved)
+    {
+        target.Clear();
+        target.AddRange(saved);
+    }
+
+    private sealed record Snapshot(
+        List<ExerciseEntity> Exercises,
+        List<TrainingEntity> Trainings,
+        List<TrainingUnionEntity> TrainingGroups,
+        List<SuperSetEntity> SuperSets,
+        List<TrainingExerciseEntity> TrainingExercises,
+        List<LastTrainingEntity> LastTrainings,
+        List<LastTrainingExerciseEntity> LastTrainingExercises,
+        List<WeightNoteEntity> WeightNotes);
 }

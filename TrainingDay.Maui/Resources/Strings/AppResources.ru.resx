@@ -978,4 +978,16 @@
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} из {1}</value>
   </data>
+  <data name="ImportMergeWarning" xml:space="preserve">
+    <value>Данные из файла добавляются к тому, что уже есть в приложении. Ничего не заменяется, поэтому повторный импорт того же файла создаст дубликаты.</value>
+  </data>
+  <data name="ImportFailedString" xml:space="preserve">
+    <value>Не удалось импортировать: файл повреждён или не является резервной копией TrainingDay. Ничего не изменено.</value>
+  </data>
+  <data name="ImportSucceededString" xml:space="preserve">
+    <value>Данные импортированы</value>
+  </data>
+  <data name="BackupShareTitle" xml:space="preserve">
+    <value>Резервная копия TrainingDay</value>
+  </data>
 </root>

@@ -1646,6 +1646,42 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Data from the file is added to what is already in the app. Nothing is replaced, so importing the same file twice creates duplicates..
+        /// </summary>
+        internal static string ImportMergeWarning {
+            get {
+                return ResourceManager.GetString("ImportMergeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import failed: the file is damaged or is not a TrainingDay backup. Nothing was changed..
+        /// </summary>
+        internal static string ImportFailedString {
+            get {
+                return ResourceManager.GetString("ImportFailedString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data imported.
+        /// </summary>
+        internal static string ImportSucceededString {
+            get {
+                return ResourceManager.GetString("ImportSucceededString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TrainingDay backup.
+        /// </summary>
+        internal static string BackupShareTitle {
+            get {
+                return ResourceManager.GetString("BackupShareTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} of {1}.
         /// </summary>
         internal static string MuscleGroupSelectedFormat {

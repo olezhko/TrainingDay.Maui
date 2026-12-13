@@ -978,4 +978,16 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} de {1}</value>
   </data>
+  <data name="ImportMergeWarning" xml:space="preserve">
+    <value>Os dados do arquivo são adicionados aos que já estão no aplicativo. Nada é substituído, então importar o mesmo arquivo duas vezes cria duplicatas.</value>
+  </data>
+  <data name="ImportFailedString" xml:space="preserve">
+    <value>Falha na importação: o arquivo está danificado ou não é um backup do TrainingDay. Nada foi alterado.</value>
+  </data>
+  <data name="ImportSucceededString" xml:space="preserve">
+    <value>Dados importados</value>
+  </data>
+  <data name="BackupShareTitle" xml:space="preserve">
+    <value>Backup do TrainingDay</value>
+  </data>
 </root>

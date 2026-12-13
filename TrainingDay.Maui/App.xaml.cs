@@ -141,7 +141,7 @@ namespace TrainingDay.Maui
                 var vm = DataManageViewModel.LoadFromData(data);
                 if (vm != null)
                 {
-                    IncomingTraining(vm);
+                    new DataManageViewModel().ImportTraining(vm);
                     notificationService.Show(new PushMessage()
                     {
                         Id = PushMessagesExtensions.WorkoutAddedId,
@@ -171,76 +171,6 @@ namespace TrainingDay.Maui
                 IsUpdateCurrent = false,
                 Data = null
             });
-        }
-
-        // ToDo: move this to right place
-        private static void IncomingTraining(TrainingSerialize vm)
-        {
-            var exercises = Database.GetExerciseItems().ToList();
-            var superSets = new List<Models.Database.SuperSetEntity>();
-
-            var id = Database.SaveTrainingItem(new Models.Database.TrainingEntity() { Title = vm.Title });
-
-            foreach (var item in vm.Items)
-            {
-                // only library exercises are matched; files from older versions may carry -1 for custom ones
-                var exercise = item.IsBaseExercise() ? exercises.FirstOrDefault(a => a.CodeNum == item.CodeNum) : null;
-                int exerciseId;
-                if (exercise != null)
-                {
-                    exerciseId = exercise.Id;
-                }
-                else
-                {
-                    var newItem = new Models.Database.ExerciseEntity()
-                    {
-                        Description = item.Description,
-                        Name = item.Name,
-                        MusclesString = item.Muscles,
-                        TagsValue = item.TagsValue,
-                    }.MarkAsCustomExercise();
-                    exerciseId = Database.SaveExerciseItem(newItem);
-
-                    newItem.Id = exerciseId;
-                    exercises.Add(newItem);
-                }
-
-                int superSetId;
-                if (item.SuperSetId == 0)
-                {
-                    superSetId = 0;
-                }
-                else
-                {
-                    var superSet = superSets.FirstOrDefault(a => a.Count == item.SuperSetId);
-
-                    if (superSet != null)
-                    {
-                        superSetId = superSet.Id;
-                    }
-                    else
-                    {
-                        var newItem = new Models.Database.SuperSetEntity()
-                        {
-                            TrainingId = id,
-                        };
-                        superSetId = Database.SaveSuperSetItem(newItem);
-
-                        newItem.Count = item.SuperSetId;
-                        newItem.Id = superSetId;
-                        superSets.Add(newItem);
-                    }
-                }
-
-                Database.SaveTrainingExerciseItem(new Models.Database.TrainingExerciseEntity()
-                {
-                    OrderNumber = item.OrderNumber,
-                    TrainingId = id,
-                    SuperSetId = superSetId,
-                    ExerciseId = exerciseId,
-                    WeightAndRepsString = item.WeightAndRepsString,
-                });
-            }
         }
 
         private static string GetMeasureOfWeight()

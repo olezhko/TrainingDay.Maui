@@ -1,5 +1,6 @@
 using System.Globalization;
 using TrainingDay.Maui.Models.Database;
+using TrainingDay.Maui.Models.Serialize;
 using TrainingDay.Maui.ViewModels;
 
 namespace TrainingDay.Maui.Tests.ViewModels;
@@ -144,7 +145,7 @@ public class DataManageViewModelTests
     }
 
     [Test]
-    public void ApplyImportJson_SkipsOrphanedSuperSetAndLastTraining_InsteadOfThrowing()
+    public void ApplyImportJson_SkipsOrphanedSuperSet_AndKeepsHistoryOfDeletedTraining()
     {
         // Reproduces a real exported file where a SuperSet and several LastTrainings
         // referenced a TrainingId whose Training row no longer existed (deleted on the
@@ -170,12 +171,67 @@ public class DataManageViewModelTests
         var targetRepository = new FakeRepository();
         var importViewModel = new DataManageViewModel(targetRepository);
 
-        Assert.DoesNotThrow(() => importViewModel.ApplyImportJson(json));
+        Assert.That(importViewModel.ApplyImportJson(json), Is.True);
 
         Assert.That(targetRepository.Trainings, Has.Count.EqualTo(1));
         Assert.That(targetRepository.SuperSets, Is.Empty);
-        Assert.That(targetRepository.LastTrainings, Has.Count.EqualTo(1));
-        Assert.That(targetRepository.LastTrainings[0].Title, Is.EqualTo("Leg day"));
+        // history of a deleted training is kept, unlinked (TrainingId 0), so Statistics and Progress keep it
+        Assert.That(targetRepository.LastTrainings, Has.Count.EqualTo(2));
+        Assert.That(targetRepository.LastTrainings[0].TrainingId, Is.EqualTo(targetRepository.Trainings[0].Id));
+        var orphan = targetRepository.LastTrainings.Single(item => item.Title == "Deleted training");
+        Assert.That(orphan.TrainingId, Is.Zero);
+    }
+
+    [TestCase("not json")]
+    [TestCase("null")]
+    public void ApplyImportJson_ReturnsFalse_ForBrokenFile(string content)
+    {
+        var targetRepository = new FakeRepository();
+        var importViewModel = new DataManageViewModel(targetRepository);
+
+        Assert.That(importViewModel.ApplyImportJson(content), Is.False);
+    }
+
+    [Test]
+    public void ApplyImportJson_RollsBackEverything_WhenItFailsHalfway()
+    {
+        // weight notes are saved first; the group's broken training list then throws
+        var data = new RepositoryData
+        {
+            WeightNotes = new[] { new WeightNoteEntity { Weight = 80, Date = DateTime.UtcNow, Type = 1 } },
+            Trainings = new[] { new TrainingEntity { Id = 1, Title = "Leg day" } },
+            Groups = new[] { new TrainingUnionEntity { Id = 1, TrainingIDsString = "{broken" } },
+        };
+        var json = System.Text.Json.JsonSerializer.Serialize(data);
+
+        var targetRepository = new FakeRepository();
+        var importViewModel = new DataManageViewModel(targetRepository);
+
+        Assert.That(importViewModel.ApplyImportJson(json), Is.False);
+        Assert.That(targetRepository.WeightNotes, Is.Empty);
+        Assert.That(targetRepository.Trainings, Is.Empty);
+    }
+
+    [Test]
+    public void ApplyImportJson_KeepsExercise_WhenItsSuperSetIsMissing()
+    {
+        var data = new RepositoryData
+        {
+            Trainings = new[] { new TrainingEntity { Id = 1, Title = "Leg day" } },
+            Exercises = new[] { new ExerciseEntity { Id = 1, Name = "Side plank" } },
+            TrainingExercises = new[]
+            {
+                new TrainingExerciseEntity { Id = 1, TrainingId = 1, ExerciseId = 1, SuperSetId = 99, WeightAndRepsString = "[]" },
+            },
+        };
+        var json = System.Text.Json.JsonSerializer.Serialize(data);
+
+        var targetRepository = new FakeRepository();
+        var importViewModel = new DataManageViewModel(targetRepository);
+
+        Assert.That(importViewModel.ApplyImportJson(json), Is.True);
+        Assert.That(targetRepository.TrainingExercises, Has.Count.EqualTo(1));
+        Assert.That(targetRepository.TrainingExercises[0].SuperSetId, Is.Zero);
     }
 
     [Test]
@@ -224,7 +280,7 @@ public class DataManageViewModelTests
 
         var importViewModel = new DataManageViewModel(targetRepository);
 
-        Assert.DoesNotThrow(() => importViewModel.ApplyImportJson(json));
+        Assert.That(importViewModel.ApplyImportJson(json), Is.True);
 
         Assert.That(targetRepository.Trainings, Has.Count.EqualTo(1));
         Assert.That(targetRepository.TrainingExercises, Has.Count.EqualTo(1));
@@ -284,5 +340,32 @@ public class DataManageViewModelTests
         Assert.That(targetRepository.Exercises.Select(item => item.CodeNum), Is.All.EqualTo(0));
         Assert.That(targetRepository.TrainingExercises.Select(item => item.ExerciseId).Distinct().Count(), Is.EqualTo(2));
         Assert.That(targetRepository.LastTrainingExercises.Single().CodeNum, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void ImportTraining_MatchesLibraryExercises_AddsCustomOnes_AndCountsSuperSets()
+    {
+        var targetRepository = new FakeRepository();
+        var squat = new ExerciseEntity { Name = "Squat", CodeNum = 42 };
+        targetRepository.SaveExerciseItem(squat);
+
+        var training = new TrainingSerialize { Title = "Shared" };
+        training.Items.Add(new TrainingExerciseSerialize { CodeNum = 42, Name = "Squat", OrderNumber = 0, SuperSetId = 1, WeightAndRepsString = "[]" });
+        training.Items.Add(new TrainingExerciseSerialize { CodeNum = -1, Name = "Side plank", OrderNumber = 1, SuperSetId = 1, WeightAndRepsString = "[]" });
+        training.Items.Add(new TrainingExerciseSerialize { CodeNum = 0, Name = "Wall sit", OrderNumber = 2, WeightAndRepsString = "[]" });
+
+        var trainingId = new DataManageViewModel(targetRepository).ImportTraining(training);
+
+        Assert.That(targetRepository.Trainings.Single().Id, Is.EqualTo(trainingId));
+        Assert.That(targetRepository.Exercises, Has.Count.EqualTo(3)); // squat reused, two custom added
+        Assert.That(targetRepository.Exercises.Where(item => item.Name != "Squat").Select(item => item.CodeNum), Is.All.EqualTo(0));
+
+        var superSet = targetRepository.SuperSets.Single();
+        Assert.That(superSet.Count, Is.EqualTo(2));
+        Assert.That(superSet.TrainingId, Is.EqualTo(trainingId));
+
+        var rows = targetRepository.TrainingExercises.OrderBy(item => item.OrderNumber).ToList();
+        Assert.That(rows[0].ExerciseId, Is.EqualTo(squat.Id));
+        Assert.That(rows.Select(item => item.SuperSetId), Is.EqualTo(new[] { superSet.Id, superSet.Id, 0 }));
     }
 }

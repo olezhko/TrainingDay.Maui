@@ -165,7 +165,7 @@ DB: writes `BlogEntity`. API: `GetBlogAsync`.
 
 ### SettingsPage
 **ViewModel:** `DataManageViewModel` (for import/export)  
-App configuration: language (en/ru/de/es/pt, triggers app restart), weight unit (kg/lbs), keep-screen-on toggle, show-exercise-advice toggle. Also exposes data export and import. Toolbar button navigates to `StatisticsPage`. Android-only donate link.  
+App configuration: language (en/ru/de/es/pt, triggers app restart), weight unit (kg/lbs), keep-screen-on toggle, show-exercise-advice toggle. Also exposes data export and import (`DataManageViewModel`): import first warns that it adds to existing data (importing twice duplicates it), then applies the whole file in one transaction and reports "Data imported" or "Import failed… nothing was changed". History of trainings deleted before the export is kept, unlinked (`TrainingId = 0`). Toolbar button navigates to `StatisticsPage`. Android-only donate link.  
 Calls: `UpdateExerciseNameAndDescription()` on language change.
 
 ### WorkoutQuestinariumPage

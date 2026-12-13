@@ -993,4 +993,16 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="MuscleGroupSelectedFormat" xml:space="preserve">
     <value>{0} of {1}</value>
   </data>
+  <data name="ImportMergeWarning" xml:space="preserve">
+    <value>Data from the file is added to what is already in the app. Nothing is replaced, so importing the same file twice creates duplicates.</value>
+  </data>
+  <data name="ImportFailedString" xml:space="preserve">
+    <value>Import failed: the file is damaged or is not a TrainingDay backup. Nothing was changed.</value>
+  </data>
+  <data name="ImportSucceededString" xml:space="preserve">
+    <value>Data imported</value>
+  </data>
+  <data name="BackupShareTitle" xml:space="preserve">
+    <value>TrainingDay backup</value>
+  </data>
 </root>
