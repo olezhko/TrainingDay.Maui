@@ -44,15 +44,15 @@ public partial class FilterPage : ContentPage
             SkiaView.InvalidateSurface();
     }
 
-    private sealed record FilterTip(string Text, string Image);
+    private sealed record FilterTip(string Text, string Image, string DarkImage);
 
     List<FilterTip> newFilterButtonMessages = new List<FilterTip>();
     int popupIndex = 0;
     private async Task ShowPopups()
     {
-        newFilterButtonMessages.Add(new FilterTip(AppResources.WithoutEquipment, "no_equipment.png"));
-        newFilterButtonMessages.Add(new FilterTip(AppResources.WithBarbell, "barbell.png"));
-        newFilterButtonMessages.Add(new FilterTip(AppResources.WithDumbbell, "dumbbell.png"));
+        newFilterButtonMessages.Add(new FilterTip(AppResources.WithoutEquipment, "no_equipment.png", "no_equipment_dark.png"));
+        newFilterButtonMessages.Add(new FilterTip(AppResources.WithBarbell, "barbell.png", "barbell_dark.png"));
+        newFilterButtonMessages.Add(new FilterTip(AppResources.WithDumbbell, "dumbbell.png", "dumbbell_dark.png"));
 
         await ShowPopup();
     }
@@ -63,12 +63,13 @@ public partial class FilterPage : ContentPage
 
         var style = App.Current.Resources["PopupLayout"] as Style;
         var view = new VerticalStackLayout() { Spacing = 5, Style = style };
-        view.Children.Add(new Image()
+        var image = new Image()
         {
             HeightRequest = 100,
             WidthRequest = 100,
-            Source = tip.Image
-        });
+        };
+        image.SetAppTheme<ImageSource>(Image.SourceProperty, tip.Image, tip.DarkImage);
+        view.Children.Add(image);
         view.Children.Add(new Label()
         {
             Text = tip.Text,

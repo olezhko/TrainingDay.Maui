@@ -79,6 +79,33 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Added to workouts: {0}.
+        /// </summary>
+        internal static string AddedToWorkoutsCountFormat {
+            get {
+                return ResourceManager.GetString("AddedToWorkoutsCountFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added to workouts.
+        /// </summary>
+        internal static string AddedToWorkoutsString {
+            get {
+                return ResourceManager.GetString("AddedToWorkoutsString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add exercises.
+        /// </summary>
+        internal static string AddExercisesString {
+            get {
+                return ResourceManager.GetString("AddExercisesString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add image.
         /// </summary>
         internal static string AddImage {
@@ -161,6 +188,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AI plan.
+        /// </summary>
+        internal static string AiPlanString {
+            get {
+                return ResourceManager.GetString("AiPlanString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply filter.
+        /// </summary>
+        internal static string ApplyFilterString {
+            get {
+                return ResourceManager.GetString("ApplyFilterString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Back.
         /// </summary>
         internal static string Back {
@@ -175,6 +220,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string BackToWorkouts {
             get {
                 return ResourceManager.GetString("BackToWorkouts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TrainingDay backup.
+        /// </summary>
+        internal static string BackupShareTitle {
+            get {
+                return ResourceManager.GetString("BackupShareTitle", resourceCulture);
             }
         }
         
@@ -211,6 +265,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string ChooseLanguage {
             get {
                 return ResourceManager.GetString("ChooseLanguage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose one.
+        /// </summary>
+        internal static string ChooseOneAnswer {
+            get {
+                return ResourceManager.GetString("ChooseOneAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose one or more.
+        /// </summary>
+        internal static string ChooseOneOrMoreAnswers {
+            get {
+                return ResourceManager.GetString("ChooseOneOrMoreAnswers", resourceCulture);
             }
         }
         
@@ -278,6 +350,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create my own.
+        /// </summary>
+        internal static string CreateOwnTrainingString {
+            get {
+                return ResourceManager.GetString("CreateOwnTrainingString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create SuperSet.
         /// </summary>
         internal static string CreateSuperSetString {
@@ -337,6 +418,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string DeleteExerciseFromSuperSetQuestion {
             get {
                 return ResourceManager.GetString("DeleteExerciseFromSuperSetQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Workouts from &quot;{0}&quot; will move to &quot;{1}&quot;..
+        /// </summary>
+        internal static string DeleteGroupQuestionFormat {
+            get {
+                return ResourceManager.GetString("DeleteGroupQuestionFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete group.
+        /// </summary>
+        internal static string DeleteGroupString {
+            get {
+                return ResourceManager.GetString("DeleteGroupString", resourceCulture);
             }
         }
         
@@ -422,6 +521,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Discard.
+        /// </summary>
+        internal static string DiscardString {
+            get {
+                return ResourceManager.GetString("DiscardString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discard the unfinished workout?.
+        /// </summary>
+        internal static string DiscardUnfinishedTrainingQuestion {
+            get {
+                return ResourceManager.GetString("DiscardUnfinishedTrainingQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Don&apos;t have an account? Sign up.
         /// </summary>
         internal static string DontHaveAccountString {
@@ -449,6 +566,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Elapsed {0}.
+        /// </summary>
+        internal static string ElapsedTimeFormat {
+            get {
+                return ResourceManager.GetString("ElapsedTimeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Time: {0:hh\:mm\:ss}.
         /// </summary>
         internal static string ElapsedTimeString {
@@ -467,6 +593,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This group is empty. Tap ⋮ on a workout to move it here..
+        /// </summary>
+        internal static string EmptyGroupHint {
+            get {
+                return ResourceManager.GetString("EmptyGroupHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter workout name and press OK.
         /// </summary>
         internal static string EnterTrainingName {
@@ -476,11 +611,47 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Equipment.
+        /// </summary>
+        internal static string EquipmentString {
+            get {
+                return ResourceManager.GetString("EquipmentString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Execution.
         /// </summary>
         internal static string Execution {
             get {
                 return ResourceManager.GetString("Execution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} exercises.
+        /// </summary>
+        internal static string ExerciseCountFew {
+            get {
+                return ResourceManager.GetString("ExerciseCountFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} exercises.
+        /// </summary>
+        internal static string ExerciseCountMany {
+            get {
+                return ResourceManager.GetString("ExerciseCountMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} exercise.
+        /// </summary>
+        internal static string ExerciseCountOne {
+            get {
+                return ResourceManager.GetString("ExerciseCountOne", resourceCulture);
             }
         }
         
@@ -512,6 +683,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Exercises: {0}.
+        /// </summary>
+        internal static string ExercisesShortCountFormat {
+            get {
+                return ResourceManager.GetString("ExercisesShortCountFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exercises.
         /// </summary>
         internal static string ExercisesString {
@@ -526,6 +706,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string ExportData {
             get {
                 return ResourceManager.GetString("ExportData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Favourite.
+        /// </summary>
+        internal static string FavouriteString {
+            get {
+                return ResourceManager.GetString("FavouriteString", resourceCulture);
             }
         }
         
@@ -557,20 +746,20 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Resistance band.
-        /// </summary>
-        internal static string FilterResistanceBand {
-            get {
-                return ResourceManager.GetString("FilterResistanceBand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No equipment.
         /// </summary>
         internal static string FilterNoEquipment {
             get {
                 return ResourceManager.GetString("FilterNoEquipment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resistance band.
+        /// </summary>
+        internal static string FilterResistanceBand {
+            get {
+                return ResourceManager.GetString("FilterResistanceBand", resourceCulture);
             }
         }
         
@@ -625,6 +814,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string GenericErrorString {
             get {
                 return ResourceManager.GetString("GenericErrorString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Goal reached!.
+        /// </summary>
+        internal static string GoalReachedString {
+            get {
+                return ResourceManager.GetString("GoalReachedString", resourceCulture);
             }
         }
         
@@ -728,6 +926,33 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Import failed: the file is damaged or is not a TrainingDay backup. Nothing was changed..
+        /// </summary>
+        internal static string ImportFailedString {
+            get {
+                return ResourceManager.GetString("ImportFailedString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data from the file is added to what is already in the app. Nothing is replaced, so importing the same file twice creates duplicates..
+        /// </summary>
+        internal static string ImportMergeWarning {
+            get {
+                return ResourceManager.GetString("ImportMergeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data imported.
+        /// </summary>
+        internal static string ImportSucceededString {
+            get {
+                return ResourceManager.GetString("ImportSucceededString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to kg .
         /// </summary>
         internal static string KilogramsString {
@@ -762,34 +987,7 @@ namespace TrainingDay.Maui.Resources.Strings {
                 return ResourceManager.GetString("LetsBuildYourWorkout", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Step {0} of {1}.
-        /// </summary>
-        internal static string StepOfFormat {
-            get {
-                return ResourceManager.GetString("StepOfFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose one.
-        /// </summary>
-        internal static string ChooseOneAnswer {
-            get {
-                return ResourceManager.GetString("ChooseOneAnswer", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose one or more.
-        /// </summary>
-        internal static string ChooseOneOrMoreAnswers {
-            get {
-                return ResourceManager.GetString("ChooseOneOrMoreAnswers", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Likes.
         /// </summary>
@@ -814,6 +1012,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string LoginString {
             get {
                 return ResourceManager.GetString("LoginString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log in to like workouts and support their authors..
+        /// </summary>
+        internal static string LoginToLikeString {
+            get {
+                return ResourceManager.GetString("LoginToLikeString", resourceCulture);
             }
         }
         
@@ -881,6 +1088,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to More actions.
+        /// </summary>
+        internal static string MoreActionsString {
+            get {
+                return ResourceManager.GetString("MoreActionsString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to More than year.
         /// </summary>
         internal static string MoreThanYearString {
@@ -917,6 +1133,87 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Abs.
+        /// </summary>
+        internal static string MuscleGroupAbs {
+            get {
+                return ResourceManager.GetString("MuscleGroupAbs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arms.
+        /// </summary>
+        internal static string MuscleGroupArms {
+            get {
+                return ResourceManager.GetString("MuscleGroupArms", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back.
+        /// </summary>
+        internal static string MuscleGroupBack {
+            get {
+                return ResourceManager.GetString("MuscleGroupBack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chest.
+        /// </summary>
+        internal static string MuscleGroupChest {
+            get {
+                return ResourceManager.GetString("MuscleGroupChest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Legs.
+        /// </summary>
+        internal static string MuscleGroupLegs {
+            get {
+                return ResourceManager.GetString("MuscleGroupLegs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other.
+        /// </summary>
+        internal static string MuscleGroupOther {
+            get {
+                return ResourceManager.GetString("MuscleGroupOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        internal static string MuscleGroupSelectedFormat {
+            get {
+                return ResourceManager.GetString("MuscleGroupSelectedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shoulders.
+        /// </summary>
+        internal static string MuscleGroupShoulders {
+            get {
+                return ResourceManager.GetString("MuscleGroupShoulders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to My workouts.
+        /// </summary>
+        internal static string MyWorkoutsTitle {
+            get {
+                return ResourceManager.GetString("MyWorkoutsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name: {0}.
         /// </summary>
         internal static string NameFormatString {
@@ -935,6 +1232,33 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New group.
+        /// </summary>
+        internal static string NewGroupString {
+            get {
+                return ResourceManager.GetString("NewGroupString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Previous best: {0}.
+        /// </summary>
+        internal static string NewRecordPreviousFormat {
+            get {
+                return ResourceManager.GetString("NewRecordPreviousFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New personal records!.
+        /// </summary>
+        internal static string NewRecordsTitle {
+            get {
+                return ResourceManager.GetString("NewRecordsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to News.
         /// </summary>
         internal static string NewsString {
@@ -949,6 +1273,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string Next {
             get {
                 return ResourceManager.GetString("Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next up.
+        /// </summary>
+        internal static string NextUpString {
+            get {
+                return ResourceManager.GetString("NextUpString", resourceCulture);
             }
         }
         
@@ -998,6 +1331,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter your current value above to start tracking your progress..
+        /// </summary>
+        internal static string NoMeasurementsHint {
+            get {
+                return ResourceManager.GetString("NoMeasurementsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No measurements yet.
+        /// </summary>
+        internal static string NoMeasurementsTitle {
+            get {
+                return ResourceManager.GetString("NoMeasurementsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No shared workouts yet.
         /// </summary>
         internal static string NoSocialWorkoutsString {
@@ -1030,6 +1381,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string NoTrainingsNeedAddNewString {
             get {
                 return ResourceManager.GetString("NoTrainingsNeedAddNewString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a ready-made plan or build your own..
+        /// </summary>
+        internal static string NoTrainingsYetSubtitle {
+            get {
+                return ResourceManager.GetString("NoTrainingsYetSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No workouts yet.
+        /// </summary>
+        internal static string NoTrainingsYetTitle {
+            get {
+                return ResourceManager.GetString("NoTrainingsYetTitle", resourceCulture);
             }
         }
         
@@ -1075,6 +1444,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string PasswordString {
             get {
                 return ResourceManager.GetString("PasswordString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} for the period.
+        /// </summary>
+        internal static string PeriodChangeFormat {
+            get {
+                return ResourceManager.GetString("PeriodChangeFormat", resourceCulture);
             }
         }
         
@@ -1205,11 +1583,245 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        internal static string ProgressAllTime {
+            get {
+                return ResourceManager.GetString("ProgressAllTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How your weights and reps grow.
+        /// </summary>
+        internal static string ProgressCardHint {
+            get {
+                return ResourceManager.GetString("ProgressCardHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change.
+        /// </summary>
+        internal static string ProgressChange {
+            get {
+                return ResourceManager.GetString("ProgressChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do the same exercise in at least two workouts in this period to see your progress..
+        /// </summary>
+        internal static string ProgressEmptyHint {
+            get {
+                return ResourceManager.GetString("ProgressEmptyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not enough data yet.
+        /// </summary>
+        internal static string ProgressEmptyTitle {
+            get {
+                return ResourceManager.GetString("ProgressEmptyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First.
+        /// </summary>
+        internal static string ProgressFirst {
+            get {
+                return ResourceManager.GetString("ProgressFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Latest.
+        /// </summary>
+        internal static string ProgressLatest {
+            get {
+                return ResourceManager.GetString("ProgressLatest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max reps.
+        /// </summary>
+        internal static string ProgressMetricMaxReps {
+            get {
+                return ResourceManager.GetString("ProgressMetricMaxReps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max weight.
+        /// </summary>
+        internal static string ProgressMetricMaxWeight {
+            get {
+                return ResourceManager.GetString("ProgressMetricMaxWeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Est. 1RM.
+        /// </summary>
+        internal static string ProgressMetricOneRepMax {
+            get {
+                return ResourceManager.GetString("ProgressMetricOneRepMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best time.
+        /// </summary>
+        internal static string ProgressMetricTime {
+            get {
+                return ResourceManager.GetString("ProgressMetricTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total reps.
+        /// </summary>
+        internal static string ProgressMetricTotalReps {
+            get {
+                return ResourceManager.GetString("ProgressMetricTotalReps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volume.
+        /// </summary>
+        internal static string ProgressMetricVolume {
+            get {
+                return ResourceManager.GetString("ProgressMetricVolume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No workouts with this exercise in this period.
+        /// </summary>
+        internal static string ProgressNoDataInPeriod {
+            get {
+                return ResourceManager.GetString("ProgressNoDataInPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Personal records.
+        /// </summary>
+        internal static string ProgressRecordsTitle {
+            get {
+                return ResourceManager.GetString("ProgressRecordsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Workouts: {0}.
+        /// </summary>
+        internal static string ProgressSessionsFormat {
+            get {
+                return ResourceManager.GetString("ProgressSessionsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress.
+        /// </summary>
+        internal static string ProgressTitle {
+            get {
+                return ResourceManager.GetString("ProgressTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready-made plans.
+        /// </summary>
+        internal static string ReadyMadePlansString {
+            get {
+                return ResourceManager.GetString("ReadyMadePlansString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create Account.
         /// </summary>
         internal static string RegisterString {
             get {
                 return ResourceManager.GetString("RegisterString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} days ago.
+        /// </summary>
+        internal static string RelativeDaysAgoFew {
+            get {
+                return ResourceManager.GetString("RelativeDaysAgoFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} days ago.
+        /// </summary>
+        internal static string RelativeDaysAgoMany {
+            get {
+                return ResourceManager.GetString("RelativeDaysAgoMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} day ago.
+        /// </summary>
+        internal static string RelativeDaysAgoOne {
+            get {
+                return ResourceManager.GetString("RelativeDaysAgoOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Today.
+        /// </summary>
+        internal static string RelativeToday {
+            get {
+                return ResourceManager.GetString("RelativeToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} weeks ago.
+        /// </summary>
+        internal static string RelativeWeeksAgoFew {
+            get {
+                return ResourceManager.GetString("RelativeWeeksAgoFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} weeks ago.
+        /// </summary>
+        internal static string RelativeWeeksAgoMany {
+            get {
+                return ResourceManager.GetString("RelativeWeeksAgoMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} week ago.
+        /// </summary>
+        internal static string RelativeWeeksAgoOne {
+            get {
+                return ResourceManager.GetString("RelativeWeeksAgoOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yesterday.
+        /// </summary>
+        internal static string RelativeYesterday {
+            get {
+                return ResourceManager.GetString("RelativeYesterday", resourceCulture);
             }
         }
         
@@ -1237,6 +1849,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string RemoveString {
             get {
                 return ResourceManager.GetString("RemoveString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename.
+        /// </summary>
+        internal static string RenameString {
+            get {
+                return ResourceManager.GetString("RenameString", resourceCulture);
             }
         }
         
@@ -1295,6 +1916,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Resume.
+        /// </summary>
+        internal static string ResumeString {
+            get {
+                return ResourceManager.GetString("ResumeString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You have not implemented a workout for a long time. Maybe today is that day?.
         /// </summary>
         internal static string ReturnToTrainingMessage {
@@ -1309,6 +1939,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string SavedString {
             get {
                 return ResourceManager.GetString("SavedString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        internal static string SaveString {
+            get {
+                return ResourceManager.GetString("SaveString", resourceCulture);
             }
         }
         
@@ -1466,11 +2105,92 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Start again.
+        /// </summary>
+        internal static string StartAgainString {
+            get {
+                return ResourceManager.GetString("StartAgainString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Starting Position.
         /// </summary>
         internal static string StartPosition {
             get {
                 return ResourceManager.GetString("StartPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start workout {0}.
+        /// </summary>
+        internal static string StartTrainingFormat {
+            get {
+                return ResourceManager.GetString("StartTrainingFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exercises done.
+        /// </summary>
+        internal static string StatExercisesCaption {
+            get {
+                return ResourceManager.GetString("StatExercisesCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Favourite day.
+        /// </summary>
+        internal static string StatFavoriteDayCaption {
+            get {
+                return ResourceManager.GetString("StatFavoriteDayCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time spent.
+        /// </summary>
+        internal static string StatTimeCaption {
+            get {
+                return ResourceManager.GetString("StatTimeCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exercise variety.
+        /// </summary>
+        internal static string StatVarietyCaption {
+            get {
+                return ResourceManager.GetString("StatVarietyCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best streak, weeks.
+        /// </summary>
+        internal static string StatWeekStreakCaption {
+            get {
+                return ResourceManager.GetString("StatWeekStreakCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Workouts.
+        /// </summary>
+        internal static string StatWorkoutsCaption {
+            get {
+                return ResourceManager.GetString("StatWorkoutsCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Step {0} of {1}.
+        /// </summary>
+        internal static string StepOfFormat {
+            get {
+                return ResourceManager.GetString("StepOfFormat", resourceCulture);
             }
         }
         
@@ -1493,6 +2213,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All sets done.
+        /// </summary>
+        internal static string SuperSetAllSetsDone {
+            get {
+                return ResourceManager.GetString("SuperSetAllSetsDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SuperSet Control.
         /// </summary>
         internal static string SuperSetControl {
@@ -1511,11 +2240,47 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Superset · {0} exercises.
+        /// </summary>
+        internal static string SuperSetExercisesCount {
+            get {
+                return ResourceManager.GetString("SuperSetExercisesCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select at least 2 exercises to create a superset.
         /// </summary>
         internal static string SupersetInvalidMessage {
             get {
                 return ResourceManager.GetString("SupersetInvalidMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next up: {0}, set {1}.
+        /// </summary>
+        internal static string SuperSetNextUp {
+            get {
+                return ResourceManager.GetString("SuperSetNextUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Round {0} of {1}.
+        /// </summary>
+        internal static string SuperSetRound {
+            get {
+                return ResourceManager.GetString("SuperSetRound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Round done · rest, then {0}, set {1}.
+        /// </summary>
+        internal static string SuperSetRoundDone {
+            get {
+                return ResourceManager.GetString("SuperSetRoundDone", resourceCulture);
             }
         }
         
@@ -1527,51 +2292,6 @@ namespace TrainingDay.Maui.Resources.Strings {
                 return ResourceManager.GetString("SuperSetString", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Superset · {0} exercises.
-        /// </summary>
-        internal static string SuperSetExercisesCount {
-            get {
-                return ResourceManager.GetString("SuperSetExercisesCount", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Round {0} of {1}.
-        /// </summary>
-        internal static string SuperSetRound {
-            get {
-                return ResourceManager.GetString("SuperSetRound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Next up: {0}, set {1}.
-        /// </summary>
-        internal static string SuperSetNextUp {
-            get {
-                return ResourceManager.GetString("SuperSetNextUp", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Round done · rest, then {0}, set {1}.
-        /// </summary>
-        internal static string SuperSetRoundDone {
-            get {
-                return ResourceManager.GetString("SuperSetRoundDone", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to All sets done.
-        /// </summary>
-        internal static string SuperSetAllSetsDone {
-            get {
-                return ResourceManager.GetString("SuperSetAllSetsDone", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///   Looks up a localized string similar to Target Muscles.
@@ -1579,114 +2299,6 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string TargetMuscles {
             get {
                 return ResourceManager.GetString("TargetMuscles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chest.
-        /// </summary>
-        internal static string MuscleGroupChest {
-            get {
-                return ResourceManager.GetString("MuscleGroupChest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Back.
-        /// </summary>
-        internal static string MuscleGroupBack {
-            get {
-                return ResourceManager.GetString("MuscleGroupBack", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Shoulders.
-        /// </summary>
-        internal static string MuscleGroupShoulders {
-            get {
-                return ResourceManager.GetString("MuscleGroupShoulders", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Arms.
-        /// </summary>
-        internal static string MuscleGroupArms {
-            get {
-                return ResourceManager.GetString("MuscleGroupArms", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Abs.
-        /// </summary>
-        internal static string MuscleGroupAbs {
-            get {
-                return ResourceManager.GetString("MuscleGroupAbs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Legs.
-        /// </summary>
-        internal static string MuscleGroupLegs {
-            get {
-                return ResourceManager.GetString("MuscleGroupLegs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Other.
-        /// </summary>
-        internal static string MuscleGroupOther {
-            get {
-                return ResourceManager.GetString("MuscleGroupOther", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Data from the file is added to what is already in the app. Nothing is replaced, so importing the same file twice creates duplicates..
-        /// </summary>
-        internal static string ImportMergeWarning {
-            get {
-                return ResourceManager.GetString("ImportMergeWarning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Import failed: the file is damaged or is not a TrainingDay backup. Nothing was changed..
-        /// </summary>
-        internal static string ImportFailedString {
-            get {
-                return ResourceManager.GetString("ImportFailedString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Data imported.
-        /// </summary>
-        internal static string ImportSucceededString {
-            get {
-                return ResourceManager.GetString("ImportSucceededString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to TrainingDay backup.
-        /// </summary>
-        internal static string BackupShareTitle {
-            get {
-                return ResourceManager.GetString("BackupShareTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} of {1}.
-        /// </summary>
-        internal static string MuscleGroupSelectedFormat {
-            get {
-                return ResourceManager.GetString("MuscleGroupSelectedFormat", resourceCulture);
             }
         }
         
@@ -1714,6 +2326,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string TipsImportantNotes {
             get {
                 return ResourceManager.GetString("TipsImportantNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} to goal.
+        /// </summary>
+        internal static string ToGoalFormat {
+            get {
+                return ResourceManager.GetString("ToGoalFormat", resourceCulture);
             }
         }
         
@@ -1817,6 +2438,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; deleted.
+        /// </summary>
+        internal static string TrainingDeletedFormat {
+            get {
+                return ResourceManager.GetString("TrainingDeletedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Workouts.
         /// </summary>
         internal static string TrainingsBaseString {
@@ -1849,6 +2479,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string TrainingUnGroupString {
             get {
                 return ResourceManager.GetString("TrainingUnGroupString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo.
+        /// </summary>
+        internal static string UndoString {
+            get {
+                return ResourceManager.GetString("UndoString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unfinished: {0}.
+        /// </summary>
+        internal static string UnfinishedTrainingFormat {
+            get {
+                return ResourceManager.GetString("UnfinishedTrainingFormat", resourceCulture);
             }
         }
         
@@ -1979,6 +2627,15 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This week: {0}.
+        /// </summary>
+        internal static string WorkoutsThisWeekFormat {
+            get {
+                return ResourceManager.GetString("WorkoutsThisWeekFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Year.
         /// </summary>
         internal static string YearString {
@@ -1993,658 +2650,6 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string YesString {
             get {
                 return ResourceManager.GetString("YesString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Today.
-        /// </summary>
-        internal static string RelativeToday {
-            get {
-                return ResourceManager.GetString("RelativeToday", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Yesterday.
-        /// </summary>
-        internal static string RelativeYesterday {
-            get {
-                return ResourceManager.GetString("RelativeYesterday", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Exercises: {0}.
-        /// </summary>
-        internal static string ExercisesShortCountFormat {
-            get {
-                return ResourceManager.GetString("ExercisesShortCountFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Next up.
-        /// </summary>
-        internal static string NextUpString {
-            get {
-                return ResourceManager.GetString("NextUpString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Start workout {0}.
-        /// </summary>
-        internal static string StartTrainingFormat {
-            get {
-                return ResourceManager.GetString("StartTrainingFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to More actions.
-        /// </summary>
-        internal static string MoreActionsString {
-            get {
-                return ResourceManager.GetString("MoreActionsString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Undo.
-        /// </summary>
-        internal static string UndoString {
-            get {
-                return ResourceManager.GetString("UndoString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to "{0}" deleted.
-        /// </summary>
-        internal static string TrainingDeletedFormat {
-            get {
-                return ResourceManager.GetString("TrainingDeletedFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Rename.
-        /// </summary>
-        internal static string RenameString {
-            get {
-                return ResourceManager.GetString("RenameString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete group.
-        /// </summary>
-        internal static string DeleteGroupString {
-            get {
-                return ResourceManager.GetString("DeleteGroupString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Workouts from "{0}" will move to "{1}"..
-        /// </summary>
-        internal static string DeleteGroupQuestionFormat {
-            get {
-                return ResourceManager.GetString("DeleteGroupQuestionFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to New group.
-        /// </summary>
-        internal static string NewGroupString {
-            get {
-                return ResourceManager.GetString("NewGroupString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This group is empty. Tap ⋮ on a workout to move it here..
-        /// </summary>
-        internal static string EmptyGroupHint {
-            get {
-                return ResourceManager.GetString("EmptyGroupHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to My workouts.
-        /// </summary>
-        internal static string MyWorkoutsTitle {
-            get {
-                return ResourceManager.GetString("MyWorkoutsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This week: {0}.
-        /// </summary>
-        internal static string WorkoutsThisWeekFormat {
-            get {
-                return ResourceManager.GetString("WorkoutsThisWeekFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No workouts yet.
-        /// </summary>
-        internal static string NoTrainingsYetTitle {
-            get {
-                return ResourceManager.GetString("NoTrainingsYetTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pick a ready-made plan or build your own..
-        /// </summary>
-        internal static string NoTrainingsYetSubtitle {
-            get {
-                return ResourceManager.GetString("NoTrainingsYetSubtitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ready-made plans.
-        /// </summary>
-        internal static string ReadyMadePlansString {
-            get {
-                return ResourceManager.GetString("ReadyMadePlansString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Create my own.
-        /// </summary>
-        internal static string CreateOwnTrainingString {
-            get {
-                return ResourceManager.GetString("CreateOwnTrainingString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to AI plan.
-        /// </summary>
-        internal static string AiPlanString {
-            get {
-                return ResourceManager.GetString("AiPlanString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Unfinished: {0}.
-        /// </summary>
-        internal static string UnfinishedTrainingFormat {
-            get {
-                return ResourceManager.GetString("UnfinishedTrainingFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Elapsed {0}.
-        /// </summary>
-        internal static string ElapsedTimeFormat {
-            get {
-                return ResourceManager.GetString("ElapsedTimeFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resume.
-        /// </summary>
-        internal static string ResumeString {
-            get {
-                return ResourceManager.GetString("ResumeString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Discard.
-        /// </summary>
-        internal static string DiscardString {
-            get {
-                return ResourceManager.GetString("DiscardString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Discard the unfinished workout?.
-        /// </summary>
-        internal static string DiscardUnfinishedTrainingQuestion {
-            get {
-                return ResourceManager.GetString("DiscardUnfinishedTrainingQuestion", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to No measurements yet.
-        /// </summary>
-        internal static string NoMeasurementsTitle {
-            get {
-                return ResourceManager.GetString("NoMeasurementsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter your current value above to start tracking your progress..
-        /// </summary>
-        internal static string NoMeasurementsHint {
-            get {
-                return ResourceManager.GetString("NoMeasurementsHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} for the period.
-        /// </summary>
-        internal static string PeriodChangeFormat {
-            get {
-                return ResourceManager.GetString("PeriodChangeFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} to goal.
-        /// </summary>
-        internal static string ToGoalFormat {
-            get {
-                return ResourceManager.GetString("ToGoalFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Goal reached!.
-        /// </summary>
-        internal static string GoalReachedString {
-            get {
-                return ResourceManager.GetString("GoalReachedString", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to Log in to like workouts and support their authors..
-        /// </summary>
-        internal static string LoginToLikeString {
-            get {
-                return ResourceManager.GetString("LoginToLikeString", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} exercise.
-        /// </summary>
-        internal static string ExerciseCountOne {
-            get {
-                return ResourceManager.GetString("ExerciseCountOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} exercises.
-        /// </summary>
-        internal static string ExerciseCountFew {
-            get {
-                return ResourceManager.GetString("ExerciseCountFew", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} exercises.
-        /// </summary>
-        internal static string ExerciseCountMany {
-            get {
-                return ResourceManager.GetString("ExerciseCountMany", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} day ago.
-        /// </summary>
-        internal static string RelativeDaysAgoOne {
-            get {
-                return ResourceManager.GetString("RelativeDaysAgoOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} days ago.
-        /// </summary>
-        internal static string RelativeDaysAgoFew {
-            get {
-                return ResourceManager.GetString("RelativeDaysAgoFew", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} days ago.
-        /// </summary>
-        internal static string RelativeDaysAgoMany {
-            get {
-                return ResourceManager.GetString("RelativeDaysAgoMany", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} week ago.
-        /// </summary>
-        internal static string RelativeWeeksAgoOne {
-            get {
-                return ResourceManager.GetString("RelativeWeeksAgoOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} weeks ago.
-        /// </summary>
-        internal static string RelativeWeeksAgoFew {
-            get {
-                return ResourceManager.GetString("RelativeWeeksAgoFew", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} weeks ago.
-        /// </summary>
-        internal static string RelativeWeeksAgoMany {
-            get {
-                return ResourceManager.GetString("RelativeWeeksAgoMany", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to Save.
-        /// </summary>
-        internal static string SaveString {
-            get {
-                return ResourceManager.GetString("SaveString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Apply filter.
-        /// </summary>
-        internal static string ApplyFilterString {
-            get {
-                return ResourceManager.GetString("ApplyFilterString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Workouts.
-        /// </summary>
-        internal static string StatWorkoutsCaption {
-            get {
-                return ResourceManager.GetString("StatWorkoutsCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Exercises done.
-        /// </summary>
-        internal static string StatExercisesCaption {
-            get {
-                return ResourceManager.GetString("StatExercisesCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Time spent.
-        /// </summary>
-        internal static string StatTimeCaption {
-            get {
-                return ResourceManager.GetString("StatTimeCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Exercise variety.
-        /// </summary>
-        internal static string StatVarietyCaption {
-            get {
-                return ResourceManager.GetString("StatVarietyCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Best streak, weeks.
-        /// </summary>
-        internal static string StatWeekStreakCaption {
-            get {
-                return ResourceManager.GetString("StatWeekStreakCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Favourite day.
-        /// </summary>
-        internal static string StatFavoriteDayCaption {
-            get {
-                return ResourceManager.GetString("StatFavoriteDayCaption", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Favourite.
-        /// </summary>
-        internal static string FavouriteString {
-            get {
-                return ResourceManager.GetString("FavouriteString", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Equipment.
-        /// </summary>
-        internal static string EquipmentString {
-            get {
-                return ResourceManager.GetString("EquipmentString", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Start again.
-        /// </summary>
-        internal static string StartAgainString {
-            get {
-                return ResourceManager.GetString("StartAgainString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add exercises.
-        /// </summary>
-        internal static string AddExercisesString {
-            get {
-                return ResourceManager.GetString("AddExercisesString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Added to workouts.
-        /// </summary>
-        internal static string AddedToWorkoutsString {
-            get {
-                return ResourceManager.GetString("AddedToWorkoutsString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Added to workouts: {0}.
-        /// </summary>
-        internal static string AddedToWorkoutsCountFormat {
-            get {
-                return ResourceManager.GetString("AddedToWorkoutsCountFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Progress.
-        /// </summary>
-        internal static string ProgressTitle {
-            get {
-                return ResourceManager.GetString("ProgressTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to How your weights and reps grow.
-        /// </summary>
-        internal static string ProgressCardHint {
-            get {
-                return ResourceManager.GetString("ProgressCardHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Not enough data yet.
-        /// </summary>
-        internal static string ProgressEmptyTitle {
-            get {
-                return ResourceManager.GetString("ProgressEmptyTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Do the same exercise in at least two workouts in this period to see your progress..
-        /// </summary>
-        internal static string ProgressEmptyHint {
-            get {
-                return ResourceManager.GetString("ProgressEmptyHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to All.
-        /// </summary>
-        internal static string ProgressAllTime {
-            get {
-                return ResourceManager.GetString("ProgressAllTime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Max weight.
-        /// </summary>
-        internal static string ProgressMetricMaxWeight {
-            get {
-                return ResourceManager.GetString("ProgressMetricMaxWeight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Est. 1RM.
-        /// </summary>
-        internal static string ProgressMetricOneRepMax {
-            get {
-                return ResourceManager.GetString("ProgressMetricOneRepMax", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Volume.
-        /// </summary>
-        internal static string ProgressMetricVolume {
-            get {
-                return ResourceManager.GetString("ProgressMetricVolume", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Max reps.
-        /// </summary>
-        internal static string ProgressMetricMaxReps {
-            get {
-                return ResourceManager.GetString("ProgressMetricMaxReps", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Total reps.
-        /// </summary>
-        internal static string ProgressMetricTotalReps {
-            get {
-                return ResourceManager.GetString("ProgressMetricTotalReps", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Best time.
-        /// </summary>
-        internal static string ProgressMetricTime {
-            get {
-                return ResourceManager.GetString("ProgressMetricTime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Personal records.
-        /// </summary>
-        internal static string ProgressRecordsTitle {
-            get {
-                return ResourceManager.GetString("ProgressRecordsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to First.
-        /// </summary>
-        internal static string ProgressFirst {
-            get {
-                return ResourceManager.GetString("ProgressFirst", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Latest.
-        /// </summary>
-        internal static string ProgressLatest {
-            get {
-                return ResourceManager.GetString("ProgressLatest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Change.
-        /// </summary>
-        internal static string ProgressChange {
-            get {
-                return ResourceManager.GetString("ProgressChange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Workouts: {0}.
-        /// </summary>
-        internal static string ProgressSessionsFormat {
-            get {
-                return ResourceManager.GetString("ProgressSessionsFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No workouts with this exercise in this period.
-        /// </summary>
-        internal static string ProgressNoDataInPeriod {
-            get {
-                return ResourceManager.GetString("ProgressNoDataInPeriod", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to New personal records!.
-        /// </summary>
-        internal static string NewRecordsTitle {
-            get {
-                return ResourceManager.GetString("NewRecordsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Previous best: {0}.
-        /// </summary>
-        internal static string NewRecordPreviousFormat {
-            get {
-                return ResourceManager.GetString("NewRecordPreviousFormat", resourceCulture);
             }
         }
     }

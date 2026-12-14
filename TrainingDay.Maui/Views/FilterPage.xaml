@@ -56,7 +56,7 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.NoEquipment}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="no_equipment.png" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="{AppThemeBinding Light=no_equipment.png, Dark=no_equipment_dark.png}" HeightRequest="40" Aspect="AspectFit" />
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterNoEquipment}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsNoEquipmentFilter}"
@@ -69,7 +69,7 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.Barbell}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="barbell.png" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="{AppThemeBinding Light=barbell.png, Dark=barbell_dark.png}" HeightRequest="40" Aspect="AspectFit" />
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterBarbell}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsBarbellExists}"
@@ -82,7 +82,7 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.Dumbbell}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="dumbbell.png" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="{AppThemeBinding Light=dumbbell.png, Dark=dumbbell_dark.png}" HeightRequest="40" Aspect="AspectFit" />
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterDumbbell}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsDumbbellExists}"
@@ -95,7 +95,7 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.ResistanceBand}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="resistance_band.png" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="{AppThemeBinding Light=resistance_band.png, Dark=resistance_band_dark.png}" HeightRequest="40" Aspect="AspectFit" />
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterResistanceBand}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsResistanceBandExists}"
