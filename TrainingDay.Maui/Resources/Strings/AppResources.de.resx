@@ -978,4 +978,43 @@
   <data name="BackupShareTitle" xml:space="preserve">
     <value>TrainingDay-Sicherung</value>
   </data>
+  <data name="FinishRest" xml:space="preserve">
+    <value>Pause beenden</value>
+  </data>
+  <data name="RestNextSetFormat" xml:space="preserve">
+    <value>Als Nächstes: {0}, Satz {1}</value>
+  </data>
+  <data name="RestNextExerciseFormat" xml:space="preserve">
+    <value>Als Nächstes: {0}</value>
+  </data>
+  <data name="RestAddSecondsFormat" xml:space="preserve">
+    <value>+{0} s</value>
+  </data>
+  <data name="RestSubtractSecondsFormat" xml:space="preserve">
+    <value>−{0} s</value>
+  </data>
+  <data name="RestAddSecondsDescription" xml:space="preserve">
+    <value>{0} Sekunden hinzufügen</value>
+  </data>
+  <data name="RestSubtractSecondsDescription" xml:space="preserve">
+    <value>{0} Sekunden abziehen</value>
+  </data>
+  <data name="RestFinishedAnnouncement" xml:space="preserve">
+    <value>Die Pause ist vorbei</value>
+  </data>
+  <data name="RestNotificationFormat" xml:space="preserve">
+    <value>Pause {0}</value>
+  </data>
+  <data name="AutoRest" xml:space="preserve">
+    <value>Pause automatisch starten</value>
+  </data>
+  <data name="AutoRestTip" xml:space="preserve">
+    <value>Öffnet den Pausentimer, wenn du einen Satz beendest</value>
+  </data>
+  <data name="ToolTipRest" xml:space="preserve">
+    <value>Hake einen Satz ab und die Pause startet automatisch (im Supersatz nach der ganzen Runde). Der Timer zeigt die Restzeit und was als Nächstes kommt. Mit „Pause beenden“ machst du früher weiter, mit dieser Taste startest du jederzeit eine Pause. Pausendauer und automatische Pause änderst du in den Einstellungen.</value>
+  </data>
+  <data name="RestDuration" xml:space="preserve">
+    <value>Pausendauer</value>
+  </data>
 </root>

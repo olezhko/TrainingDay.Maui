@@ -180,17 +180,15 @@ public partial class SuperSetControl : ContentView
         if (!AutoAdvance || !IsSuperSet || !ReferenceEquals(sender, current))
             return;
 
-        var currentIndex = items.IndexOf(current);
-        var next = FindNextWithUnfinishedSets(items, currentIndex);
+        var next = SuperSetNavigator.FindNext(items, current);
         if (next == null)
         {
             StatusMessage = AppResources.SuperSetAllSetsDone;
             return;
         }
 
-        var nextIndex = items.IndexOf(next);
-        var format = nextIndex <= currentIndex ? AppResources.SuperSetRoundDone : AppResources.SuperSetNextUp;
-        var message = string.Format(format, next.SuperSetLetter, next.FirstUnfinishedSetNumber);
+        var format = next.IsNewRound ? AppResources.SuperSetRoundDone : AppResources.SuperSetNextUp;
+        var message = string.Format(format, next.Exercise.SuperSetLetter, next.Exercise.FirstUnfinishedSetNumber);
 
         // Short delay so the user sees the set turn green before the card switches.
         Dispatcher.DispatchDelayed(AutoAdvanceDelay, () =>
@@ -199,20 +197,8 @@ public partial class SuperSetControl : ContentView
                 return;
 
             StatusMessage = message;
-            Select(next);
+            Select(next.Exercise);
         });
-    }
-
-    private static ImplementTrainingExerciseViewModel FindNextWithUnfinishedSets(IList<ImplementTrainingExerciseViewModel> items, int currentIndex)
-    {
-        for (int offset = 1; offset <= items.Count; offset++)
-        {
-            var candidate = items[(currentIndex + offset) % items.Count];
-            if (candidate.HasUnfinishedSets)
-                return candidate;
-        }
-
-        return null;
     }
 
     private void Select(ImplementTrainingExerciseViewModel item)

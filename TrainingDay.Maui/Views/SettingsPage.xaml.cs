@@ -22,6 +22,9 @@ public partial class SettingsPage : ContentPage
 
         ShowAdvicesOnImplementingSwitch.IsToggled = Settings.IsShowAdvicesOnImplementing;
         ScreenOnImplementedSwitch.IsToggled = Settings.IsDisplayOnImplement;
+        AutoRestSwitch.IsToggled = Settings.IsAutoRestEnabled;
+        RestPicker.Value = TimeSpan.FromSeconds(Settings.RestSeconds);
+        RestPicker.PropertyChanged += RestPicker_PropertyChanged;
         NicknameEntry.Text = Settings.Nickname;
         ShareCompletedWorkoutsSwitch.IsToggled = Settings.ShareCompletedWorkouts;
 
@@ -79,6 +82,19 @@ public partial class SettingsPage : ContentPage
 	private void ScreenOnImplementedSwitch_OnToggled(object sender, ToggledEventArgs e)
     {
         Settings.IsDisplayOnImplement = ScreenOnImplementedSwitch.IsToggled;
+    }
+
+    private void AutoRestSwitch_OnToggled(object sender, ToggledEventArgs e)
+    {
+        Settings.IsAutoRestEnabled = e.Value;
+    }
+
+    private void RestPicker_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(RestPicker.Value))
+        {
+            Settings.RestSeconds = (int)RestPicker.Value.TotalSeconds;
+        }
     }
 
     private async void Donate_Click(object sender, EventArgs e)

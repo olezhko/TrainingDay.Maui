@@ -990,4 +990,43 @@
   <data name="BackupShareTitle" xml:space="preserve">
     <value>Резервная копия TrainingDay</value>
   </data>
+  <data name="FinishRest" xml:space="preserve">
+    <value>Закончить перерыв</value>
+  </data>
+  <data name="RestNextSetFormat" xml:space="preserve">
+    <value>Далее: {0}, подход {1}</value>
+  </data>
+  <data name="RestNextExerciseFormat" xml:space="preserve">
+    <value>Далее: {0}</value>
+  </data>
+  <data name="RestAddSecondsFormat" xml:space="preserve">
+    <value>+{0} с</value>
+  </data>
+  <data name="RestSubtractSecondsFormat" xml:space="preserve">
+    <value>−{0} с</value>
+  </data>
+  <data name="RestAddSecondsDescription" xml:space="preserve">
+    <value>Добавить {0} секунд</value>
+  </data>
+  <data name="RestSubtractSecondsDescription" xml:space="preserve">
+    <value>Убавить {0} секунд</value>
+  </data>
+  <data name="RestFinishedAnnouncement" xml:space="preserve">
+    <value>Перерыв окончен</value>
+  </data>
+  <data name="RestNotificationFormat" xml:space="preserve">
+    <value>Перерыв {0}</value>
+  </data>
+  <data name="AutoRest" xml:space="preserve">
+    <value>Начинать перерыв автоматически</value>
+  </data>
+  <data name="AutoRestTip" xml:space="preserve">
+    <value>Открывает таймер перерыва после завершения подхода</value>
+  </data>
+  <data name="ToolTipRest" xml:space="preserve">
+    <value>Отметьте подход — и перерыв начнётся автоматически (в суперсете — после полного круга). Таймер покажет оставшееся время и что дальше. Нажмите «Закончить перерыв», чтобы продолжить раньше, или этой кнопкой начните перерыв в любой момент. Время перерыва и автоматический запуск меняются в настройках.</value>
+  </data>
+  <data name="RestDuration" xml:space="preserve">
+    <value>Время перерыва</value>
+  </data>
 </root>

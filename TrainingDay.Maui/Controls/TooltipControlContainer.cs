@@ -8,6 +8,9 @@ public class TooltipControlContainer : Grid
     private readonly Dictionary<VisualElement, HiddenChildState> hiddenChildren = new Dictionary<VisualElement, HiddenChildState>();
     private int currentToolTip;
 
+    /// <summary>True until the last tooltip is closed.</summary>
+    public bool IsShowingToolTips { get; private set; }
+
     public TooltipControlContainer()
     {
         BackgroundColor = Color.FromArgb("#CC000000");
@@ -38,6 +41,7 @@ public class TooltipControlContainer : Grid
             }
             else
             {
+                IsShowingToolTips = true;
                 SetChildVisible(nextToolTipControls.First().AttachedControl, true);
             }
         }
@@ -56,6 +60,7 @@ public class TooltipControlContainer : Grid
             }
             else
             {
+                IsShowingToolTips = false;
                 BackgroundColor = Colors.Transparent;
                 VisibleAllChild(true);
             }

@@ -25,11 +25,16 @@ public partial class TrainingImplementPage : ContentPage
     // the real save happens when the app goes to background; this is only a fallback in case the app crashes
     private const int SaveEveryTicks = 15;
 
+    // lets the user see the set turn green before the rest covers the page
+    private static readonly TimeSpan RestStartDelay = TimeSpan.FromMilliseconds(350);
+
     private readonly TimeSpan _previousElapsedTime;
     private readonly DateTime _startTrainingDateTime;
     private Window? watchedWindow;
     private int ticksSinceSave;
     private bool enabledTimer;
+    private bool isPageVisible;
+    private int restRequestId;
     private readonly IDispatcherTimer _timer;
     private IPushNotification notificator;
     private IDataService dataService;
@@ -50,8 +55,6 @@ public partial class TrainingImplementPage : ContentPage
         _timer = Shell.Current.Dispatcher.CreateTimer();
         _timer.Tick += Timer_Tick;
         _timer.Interval = TimeSpan.FromSeconds(1);
-
-        RestPicker.TextColor = App.Current.RequestedTheme == AppTheme.Light ? Colors.Black : Colors.White;
 
         if (!TimeSpan.TryParse(Settings.IsTrainingNotFinishedTime, out var startTime))
         {
@@ -89,6 +92,7 @@ public partial class TrainingImplementPage : ContentPage
     private void TrackExercise(ImplementTrainingExerciseViewModel exercise)
     {
         exercise.PropertyChanged += OnExercisePropertyChanged;
+        exercise.SetFinished += OnSetFinished;
     }
 
     /// <summary>
@@ -107,14 +111,10 @@ public partial class TrainingImplementPage : ContentPage
         UpdateActionButtons();
     }
 
-    private static bool HasPendingExercise(SuperSetViewModel<ImplementTrainingExerciseViewModel> superSet)
-    {
-        return superSet.Any(item => item.IsNotFinished && !item.IsSkipped);
-    }
-
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        isPageVisible = true;
 
         HandlerChanged += OnHandlerChanged;
 
@@ -159,7 +159,10 @@ public partial class TrainingImplementPage : ContentPage
 
         WatchWindow();
 
-        await ToolTipCancelImplementingTraining.Show();
+        if (isFirstAppearing)
+        {
+            await ToolTipCancelImplementingTraining.Show();
+        }
 
         _timer.Start();
 
@@ -178,12 +181,14 @@ public partial class TrainingImplementPage : ContentPage
 
     private void WatchWindow()
     {
-        if (watchedWindow != null || Window == null)
+        // the page's own Window is still null while it appears, the Shell already has it
+        var window = Window ?? Shell.Current?.Window;
+        if (watchedWindow != null || window == null)
         {
             return;
         }
 
-        watchedWindow = Window;
+        watchedWindow = window;
         watchedWindow.Stopped += OnWindowStopped;
         watchedWindow.Destroying += OnWindowStopped; // Android back button can skip Stopped
     }
@@ -245,6 +250,7 @@ public partial class TrainingImplementPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+        isPageVisible = false;
         HandlerChanged -= OnHandlerChanged;
     }
 
@@ -257,6 +263,7 @@ public partial class TrainingImplementPage : ContentPage
         if (args.NavigationType is NavigationType.Pop or NavigationType.PopToRoot or NavigationType.Remove)
         {
             enabledTimer = false;
+            StopRest();
             StopWatchingWindow();
             ClearNotFinishedTraining();
         }
@@ -295,25 +302,6 @@ public partial class TrainingImplementPage : ContentPage
         CurrentTime = GetElapsedTime().ToString(@"hh\:mm\:ss");
         OnPropertyChanged(nameof(CurrentTime));
 
-        if (isStartRest && RestPicker.Value > TimeSpan.FromSeconds(0))
-        {
-            RestPicker.Value = RestPicker.Value - TimeSpan.FromSeconds(1);
-            if (RestPicker.Value < TimeSpan.FromSeconds(10))
-            {
-                RestPicker.TextColor = Colors.Red;
-                PlaySound();
-            }
-            else
-            {
-                RestPicker.TextColor = App.Current.RequestedTheme == AppTheme.Light ? Colors.Black : Colors.White;
-            }
-        }
-        else
-        {
-            RestOrDoSwitch.IsToggled = false;
-            isStartRest = false;
-        }
-
         UpdateExerciseTime();
         // save to restore if not finish; the first tick saves too, so the file exists before the restore check can see IsTrainingNotFinished
         if (enabledTimer && ticksSinceSave++ % SaveEveryTicks == 0)
@@ -332,16 +320,6 @@ public partial class TrainingImplementPage : ContentPage
     private TimeSpan GetElapsedTime()
     {
         return DateTime.Now - _startTrainingDateTime + _previousElapsedTime;
-    }
-
-    private void PlaySound()
-    {
-#if ANDROID
-            var instance = Microsoft.Maui.ApplicationModel.Platform.CurrentActivity;
-            Android.Net.Uri uri = Android.Media.RingtoneManager.GetDefaultUri(Android.Media.RingtoneType.Notification);
-            Android.Media.Ringtone rt = Android.Media.RingtoneManager.GetRingtone(instance.ApplicationContext, uri);
-            rt.Play();
-#endif
     }
 
     private void SaveNotFinishedTraining(TrainingViewModel trainingViewModel)
@@ -363,7 +341,9 @@ public partial class TrainingImplementPage : ContentPage
                 {
                     Id = PushMessagesExtensions.TrainingImplementTimeId,
                     Title = name,
-                    Message = CurrentTime,
+                    Message = RestOverlayControl.IsRunning
+                        ? string.Format(AppResources.RestNotificationFormat, RestOverlayControl.RemainingText)
+                        : CurrentTime,
                     IsDisableSwipe = false,
                     IsSilent = true,
                     IsUpdateCurrent = true,
@@ -403,10 +383,11 @@ public partial class TrainingImplementPage : ContentPage
 
         try
         {
-            Items[StepProgressBarControl.StepSelected].ForEach(item => item.IsNotFinished = false);
-            Items[StepProgressBarControl.StepSelected].ForEach(item => item.IsSkipped = false);
+            var finishedStep = StepProgressBarControl.StepSelected;
+            Items[finishedStep].ForEach(item => item.IsNotFinished = false);
+            Items[finishedStep].ForEach(item => item.IsSkipped = false);
 
-            if (!Items.Any(HasPendingExercise) && enabledTimer)
+            if (!Items.Any(RestRules.IsPending) && enabledTimer)
             {
                 await FinishAndSave();
                 LoggingService.TrackEvent($"{GetType().Name}: Training Implementing Finished");
@@ -415,11 +396,13 @@ public partial class TrainingImplementPage : ContentPage
             {
                 StepProgressBarControl.DeselectElement();
                 StepProgressBarControl.NextElement(FirstIndexIsNotFinished());
+                StartAutoRest(RestRules.AfterExerciseFinished(Items, finishedStep));
             }
         }
         catch (Exception ex)
         {
             LoggingService.TrackError(ex);
+            StopRest();
             StopWatchingWindow();
             ClearNotFinishedTraining();
             await Shell.Current.GoToAsync("..");
@@ -428,23 +411,14 @@ public partial class TrainingImplementPage : ContentPage
 
     private int FirstIndexIsNotFinished()
     {
-        int index = 0;
-        foreach (var trainingExerciseViewModel in Items)
-        {
-            if (HasPendingExercise(trainingExerciseViewModel))
-            {
-                return index;
-            }
-
-            index++;
-        }
-
-        return index;
+        var index = RestRules.FindFirstPendingStep(Items);
+        return index < 0 ? Items.Count : index;
     }
 
     private async Task FinishAndSave()
     {
         enabledTimer = false;
+        StopRest();
         StopWatchingWindow();
         notificator.Cancel(PushMessagesExtensions.TrainingImplementTimeId);
         ClearNotFinishedTraining();
@@ -525,8 +499,8 @@ public partial class TrainingImplementPage : ContentPage
             RepeatMode = SKLottieRepeatMode.Restart,
             IsAnimationEnabled = true,
         };
-        Grid.SetRowSpan(confetti, 4);
-        Grid.SetColumnSpan(confetti, 3);
+        Grid.SetRowSpan(confetti, 3);
+        Grid.SetColumnSpan(confetti, 4);
         MainGrid.Add(confetti);
 
         await Task.Delay(1500);
@@ -685,6 +659,7 @@ public partial class TrainingImplementPage : ContentPage
         if (result)
         {
             enabledTimer = false;
+            StopRest();
             StopWatchingWindow();
             notificator.Cancel(PushMessagesExtensions.TrainingImplementTimeId);
             ClearNotFinishedTraining();
@@ -696,6 +671,7 @@ public partial class TrainingImplementPage : ContentPage
 
     private async void SkipButtonClicked(object sender, TappedEventArgs e)
     {
+        CancelRequestedRest();
         Items[StepProgressBarControl.StepSelected].ForEach(item => item.IsSkipped = !item.IsSkipped); // reverse skipped in exercise
 
         // if ex or superset not skipped
@@ -703,7 +679,7 @@ public partial class TrainingImplementPage : ContentPage
         {
             StepProgressBarControl.SkipElement(); // make it skipped in step
             StepProgressBarControl.NextElement(FirstIndexIsNotFinished());
-            if (!Items.Any(HasPendingExercise) && enabledTimer)
+            if (!Items.Any(RestRules.IsPending) && enabledTimer)
             {
                 await FinishAndSave();
             }
@@ -714,28 +690,94 @@ public partial class TrainingImplementPage : ContentPage
         }
     }
 
-    double restSeconds = 120;
-    bool isStartRest = false;
-    private void RestOrDoSwitch_Toggled(object sender, ToggledEventArgs e)
+    #region Rest
+    private void OnSetFinished(object? sender, WeightAndRepsViewModel set)
     {
-        if (e.Value)
+        var stepIndex = StepProgressBarControl.StepSelected;
+        if (!Settings.IsAutoRestEnabled
+            || sender is not ImplementTrainingExerciseViewModel exercise
+            || !Items[stepIndex].Contains(exercise))
         {
-            RestLabel.TextColor = Colors.Orange;
-            DoLabel.TextColor = Colors.Gray;
-            RestPicker.IsTimerDisabled = true;
-            restSeconds = RestPicker.Value.TotalSeconds;
-        }
-        else
-        {
-            RestLabel.TextColor = Colors.Gray;
-            DoLabel.TextColor = Colors.Orange;
-            RestPicker.IsTimerDisabled = false;
-            RestPicker.Value = TimeSpan.FromSeconds(restSeconds);
+            return;
         }
 
-        isStartRest = e.Value;
-        RestPicker.TextColor = App.Current.RequestedTheme == AppTheme.Light ? Colors.Black : Colors.White;
+        var nextUp = RestRules.AfterSetFinished(Items, stepIndex, exercise);
+        if (nextUp == null)
+        {
+            return;
+        }
+
+        var requestId = ++restRequestId;
+        Dispatcher.DispatchDelayed(RestStartDelay, () =>
+        {
+            if (requestId == restRequestId && set.IsFinished)
+            {
+                StartAutoRest(nextUp);
+            }
+        });
     }
+
+    private void RestButtonClicked(object? sender, TappedEventArgs e)
+    {
+        StartRest(RestRules.ForManualRest(Items, StepProgressBarControl.StepSelected));
+    }
+
+    private void StartAutoRest(RestNextUp? nextUp)
+    {
+        if (Settings.IsAutoRestEnabled && nextUp != null)
+        {
+            StartRest(nextUp);
+        }
+    }
+
+    private void StartRest(RestNextUp? nextUp)
+    {
+        CancelRequestedRest();
+        if (!enabledTimer || !isPageVisible || MainGrid.IsShowingToolTips)
+        {
+            return;
+        }
+
+        if (RestOverlayControl.Start(TimeSpan.FromSeconds(Settings.RestSeconds), GetNextUpText(nextUp)))
+        {
+            SetWorkoutAccessible(false);
+        }
+    }
+
+    private static string GetNextUpText(RestNextUp? nextUp)
+    {
+        if (nextUp == null)
+        {
+            return string.Empty;
+        }
+
+        return nextUp.SetNumber == null
+            ? string.Format(AppResources.RestNextExerciseFormat, nextUp.ExerciseName)
+            : string.Format(AppResources.RestNextSetFormat, nextUp.ExerciseName, nextUp.SetNumber);
+    }
+
+    private void RestOverlayControl_RestEnded(object? sender, EventArgs e)
+    {
+        SetWorkoutAccessible(true);
+    }
+
+    /// <summary>Drops a rest that waits for <see cref="RestStartDelay"/>.</summary>
+    private void CancelRequestedRest() => restRequestId++;
+
+    private void StopRest()
+    {
+        CancelRequestedRest();
+        RestOverlayControl.Stop();
+        SetWorkoutAccessible(true);
+    }
+
+    /// <summary>The page behind the rest timer takes no taps and isn't read by the screen reader.</summary>
+    private void SetWorkoutAccessible(bool isAccessible)
+    {
+        MainGrid.InputTransparent = !isAccessible;
+        AutomationProperties.SetExcludedWithChildren(MainGrid, !isAccessible);
+    }
+    #endregion
 
     #region Properties
     public ICommand AddExercisesCommand => field ??= new AsyncRelayCommand(AddExercisesRequest);

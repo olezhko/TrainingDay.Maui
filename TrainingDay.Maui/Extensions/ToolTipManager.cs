@@ -3,6 +3,7 @@ using TrainingDay.Maui.Services;
 
 namespace TrainingDay.Maui.Extensions;
 
+// The values are bit positions in Settings.ToolTipsState: add new ones only at the end
 public enum Tooltips
 {
     ToolTipAddTrainingButton,
@@ -15,7 +16,8 @@ public enum Tooltips
     ToolTipWorkingReady,
     ToolTipHoldImageExercises,
     ToolTipStartWorkout,
-    ToolTipLetsBuildYourWorkout
+    ToolTipLetsBuildYourWorkout,
+    ToolTipWorkingRest
 }
 
 public class ToolTipManager
@@ -36,6 +38,12 @@ public class ToolTipManager
     {
         get => Convert(Tooltips.ToolTipWorkingReady);
         set => ConvertBack(Tooltips.ToolTipWorkingReady, value);
+    }
+
+    public bool ToolTipWorkingRest
+    {
+        get => Convert(Tooltips.ToolTipWorkingRest);
+        set => ConvertBack(Tooltips.ToolTipWorkingRest, value);
     }
 
     public bool ToolTipAddTrainingButton

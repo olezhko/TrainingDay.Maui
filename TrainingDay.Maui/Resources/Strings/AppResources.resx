@@ -1005,4 +1005,43 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="BackupShareTitle" xml:space="preserve">
     <value>TrainingDay backup</value>
   </data>
+  <data name="FinishRest" xml:space="preserve">
+    <value>Finish rest</value>
+  </data>
+  <data name="RestNextSetFormat" xml:space="preserve">
+    <value>Next: {0}, set {1}</value>
+  </data>
+  <data name="RestNextExerciseFormat" xml:space="preserve">
+    <value>Next: {0}</value>
+  </data>
+  <data name="RestAddSecondsFormat" xml:space="preserve">
+    <value>+{0} s</value>
+  </data>
+  <data name="RestSubtractSecondsFormat" xml:space="preserve">
+    <value>−{0} s</value>
+  </data>
+  <data name="RestAddSecondsDescription" xml:space="preserve">
+    <value>Add {0} seconds</value>
+  </data>
+  <data name="RestSubtractSecondsDescription" xml:space="preserve">
+    <value>Remove {0} seconds</value>
+  </data>
+  <data name="RestFinishedAnnouncement" xml:space="preserve">
+    <value>Rest is over</value>
+  </data>
+  <data name="RestNotificationFormat" xml:space="preserve">
+    <value>Rest {0}</value>
+  </data>
+  <data name="AutoRest" xml:space="preserve">
+    <value>Start rest automatically</value>
+  </data>
+  <data name="AutoRestTip" xml:space="preserve">
+    <value>Opens the rest timer when you finish a set</value>
+  </data>
+  <data name="ToolTipRest" xml:space="preserve">
+    <value>Tick a set and your rest starts automatically (in a superset, after the full round). The timer shows the time left and what's next. Tap Finish rest to continue sooner, or use this button to rest at any time. Change the rest time or turn off automatic rest in Settings.</value>
+  </data>
+  <data name="RestDuration" xml:space="preserve">
+    <value>Rest time</value>
+  </data>
 </root>

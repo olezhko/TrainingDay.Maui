@@ -8,7 +8,6 @@ public partial class TimerPicker : ContentView
 {
     private Picker dataPicker;
     private PickerMode mode;
-    private TimeSpan value;
     public TimerPicker()
 	{
 		InitializeComponent();
@@ -52,16 +51,12 @@ public partial class TimerPicker : ContentView
 
     private void DataPickerOnSelectedIndexChanged(object sender, EventArgs e)
     {
-        if (IsTimerDisabled)
+        if (!dataPicker.IsVisible || dataPicker.SelectedIndex < 0)
         {
             return;
         }
 
-        if (!dataPicker.IsVisible)
-        {
-            return;
-        }
-
+        var value = Value;
         switch (mode)
         {
             case PickerMode.Hour:
@@ -96,12 +91,6 @@ public partial class TimerPicker : ContentView
         set { SetValue(ValueTypeProperty, value); }
     }
 
-    public bool IsTimerDisabled
-    {
-        get { return (bool)GetValue(IsTimerDisabledProperty); }
-        set { SetValue(IsTimerDisabledProperty, value); }
-    }
-
     public Color TextColor
     {
         get { return (Color)GetValue(TextColorProperty); }
@@ -109,7 +98,6 @@ public partial class TimerPicker : ContentView
     }
 
     public static readonly BindableProperty TextColorProperty = BindableProperty.Create(nameof(TextColor), typeof(Color), typeof(TimerPicker), Colors.White, defaultBindingMode: BindingMode.TwoWay);
-    public static readonly BindableProperty IsTimerDisabledProperty = BindableProperty.Create(nameof(IsTimerDisabled), typeof(bool), typeof(TimerPicker), false, defaultBindingMode: BindingMode.TwoWay);
     public static readonly BindableProperty ValueProperty = BindableProperty.Create(nameof(Value), typeof(TimeSpan), typeof(TimerPicker), TimeSpan.FromMinutes(2), defaultBindingMode: BindingMode.TwoWay, propertyChanged: ValuePropertyChanged);
     public static readonly BindableProperty ValueTypeProperty = BindableProperty.Create(nameof(ValueType), typeof(TimePickerValueType), typeof(TimerPicker), TimePickerValueType.MinSec, defaultBindingMode: BindingMode.TwoWay, propertyChanged: ValueTypePropertyChanged);
 

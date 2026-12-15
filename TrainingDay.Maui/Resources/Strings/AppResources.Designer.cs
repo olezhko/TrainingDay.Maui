@@ -2645,6 +2645,123 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Finish rest.
+        /// </summary>
+        internal static string FinishRest {
+            get {
+                return ResourceManager.GetString("FinishRest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next: {0}, set {1}.
+        /// </summary>
+        internal static string RestNextSetFormat {
+            get {
+                return ResourceManager.GetString("RestNextSetFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next: {0}.
+        /// </summary>
+        internal static string RestNextExerciseFormat {
+            get {
+                return ResourceManager.GetString("RestNextExerciseFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to +{0} s.
+        /// </summary>
+        internal static string RestAddSecondsFormat {
+            get {
+                return ResourceManager.GetString("RestAddSecondsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to −{0} s.
+        /// </summary>
+        internal static string RestSubtractSecondsFormat {
+            get {
+                return ResourceManager.GetString("RestSubtractSecondsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add {0} seconds.
+        /// </summary>
+        internal static string RestAddSecondsDescription {
+            get {
+                return ResourceManager.GetString("RestAddSecondsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove {0} seconds.
+        /// </summary>
+        internal static string RestSubtractSecondsDescription {
+            get {
+                return ResourceManager.GetString("RestSubtractSecondsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rest is over.
+        /// </summary>
+        internal static string RestFinishedAnnouncement {
+            get {
+                return ResourceManager.GetString("RestFinishedAnnouncement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rest {0}.
+        /// </summary>
+        internal static string RestNotificationFormat {
+            get {
+                return ResourceManager.GetString("RestNotificationFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start rest automatically.
+        /// </summary>
+        internal static string AutoRest {
+            get {
+                return ResourceManager.GetString("AutoRest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opens the rest timer when you finish a set.
+        /// </summary>
+        internal static string AutoRestTip {
+            get {
+                return ResourceManager.GetString("AutoRestTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tick a set and your rest starts automatically (in a superset, after the full round). The timer shows the time left and what's next. Tap Finish rest to continue sooner, or use this button to rest at any time. Change the rest time or turn off automatic rest in Settings.
+        /// </summary>
+        internal static string ToolTipRest {
+            get {
+                return ResourceManager.GetString("ToolTipRest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rest time.
+        /// </summary>
+        internal static string RestDuration {
+            get {
+                return ResourceManager.GetString("RestDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
         internal static string YesString {

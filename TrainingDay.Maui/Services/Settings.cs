@@ -29,6 +29,20 @@ public static class Settings
         set => Preferences.Set(nameof(IsDisplayOnImplement), value);
     }
 
+    /// <summary>Rest between sets; chosen on the settings page.</summary>
+    public static int RestSeconds
+    {
+        get => Preferences.Get(nameof(RestSeconds), 120);
+        set => Preferences.Set(nameof(RestSeconds), value);
+    }
+
+    /// <summary>Start the rest when a set is finished, without an extra tap.</summary>
+    public static bool IsAutoRestEnabled
+    {
+        get => Preferences.Get(nameof(IsAutoRestEnabled), true);
+        set => Preferences.Set(nameof(IsAutoRestEnabled), value);
+    }
+
     public static bool IsTrainingNotFinished
     {
         get => Preferences.Get(nameof(IsTrainingNotFinished), false);

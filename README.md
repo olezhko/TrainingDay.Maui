@@ -20,6 +20,9 @@ Configure sets, reps, and weights for each exercise.
 Advanced Search & Filtering
 Quickly find exercises and filter them by muscle, difficulty and equipment (no equipment, barbell, dumbbell, resistance band). Muscles are grouped by body area (chest, back, shoulders, arms, abs, legs, other); tap a group name to select or clear the whole group.
 
+Rest Timer
+Tick a set and the rest starts by itself: a large countdown shows the time left and what comes next, with ±15 s and a Finish rest button. In a superset the rest starts after the full round. Prefer to do it yourself? Turn automatic rest off in the settings and use the Rest button. The rest time is set there too.
+
 Progress Tracking
 Log completed workouts and track your performance over time.
 
@@ -60,3 +63,4 @@ v1.3.5
 - 📈 Exercise Progress — a new Progress screen (open it from Statistics) lists every exercise you've trained at least twice, with its latest result, the change over the selected period (Month / 3 Months / Year / All) and a sparkline. Search by name, and tap an exercise for a full chart.
 - 📊 Detailed Exercise Charts — switch between max weight, estimated 1RM, volume and max reps (or total reps / best time, depending on the exercise type), compare first vs. latest results, and see your all-time personal records.
 - 🏆 New Personal Records — after finishing a workout, a popup celebrates any exercise where you beat your previous best.
+- ⏱️ New Rest Timer — finish a set and a large rest countdown opens automatically, showing what's next. Add or remove 15 seconds, finish early, or turn automatic rest off in Settings. Set your rest time there too — it's now remembered.

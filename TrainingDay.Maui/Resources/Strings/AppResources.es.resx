@@ -990,4 +990,43 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="BackupShareTitle" xml:space="preserve">
     <value>Copia de seguridad de TrainingDay</value>
   </data>
+  <data name="FinishRest" xml:space="preserve">
+    <value>Terminar descanso</value>
+  </data>
+  <data name="RestNextSetFormat" xml:space="preserve">
+    <value>Siguiente: {0}, serie {1}</value>
+  </data>
+  <data name="RestNextExerciseFormat" xml:space="preserve">
+    <value>Siguiente: {0}</value>
+  </data>
+  <data name="RestAddSecondsFormat" xml:space="preserve">
+    <value>+{0} s</value>
+  </data>
+  <data name="RestSubtractSecondsFormat" xml:space="preserve">
+    <value>−{0} s</value>
+  </data>
+  <data name="RestAddSecondsDescription" xml:space="preserve">
+    <value>Añadir {0} segundos</value>
+  </data>
+  <data name="RestSubtractSecondsDescription" xml:space="preserve">
+    <value>Quitar {0} segundos</value>
+  </data>
+  <data name="RestFinishedAnnouncement" xml:space="preserve">
+    <value>El descanso ha terminado</value>
+  </data>
+  <data name="RestNotificationFormat" xml:space="preserve">
+    <value>Descanso {0}</value>
+  </data>
+  <data name="AutoRest" xml:space="preserve">
+    <value>Iniciar el descanso automáticamente</value>
+  </data>
+  <data name="AutoRestTip" xml:space="preserve">
+    <value>Abre el temporizador de descanso al terminar una serie</value>
+  </data>
+  <data name="ToolTipRest" xml:space="preserve">
+    <value>Marca una serie y el descanso empieza automáticamente (en una superserie, tras la ronda completa). El temporizador muestra el tiempo restante y lo que sigue. Toca «Terminar descanso» para continuar antes, o usa este botón para descansar cuando quieras. Cambia el tiempo de descanso o desactiva el descanso automático en Configuración.</value>
+  </data>
+  <data name="RestDuration" xml:space="preserve">
+    <value>Tiempo de descanso</value>
+  </data>
 </root>

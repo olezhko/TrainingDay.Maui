@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
+             x:Class="TrainingDay.Maui.Controls.RestOverlay"
+             IsVisible="False" BackgroundColor="#CC000000">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <Border VerticalOptions="Center" Margin="16" StrokeShape="RoundRectangle 20" Stroke="Transparent"
+                MaximumWidthRequest="360"
+                BackgroundColor="{AppThemeBinding Light={StaticResource ContentPageBackgroundColorLight}, Dark={StaticResource ContentPageBackgroundColor}}">
+            <VerticalStackLayout Spacing="16" Padding="20">
+                <Label Text="{x:Static resx:AppResources.Rest}" FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center"
+                       SemanticProperties.HeadingLevel="Level1"/>
+
+                <Grid x:Name="RingContainer" HorizontalOptions="Center" WidthRequest="280" HeightRequest="280">
+                    <GraphicsView x:Name="Ring" InputTransparent="True" AutomationProperties.IsInAccessibleTree="False"/>
+                    <!-- Already the largest text on screen: system font scaling would push it out of the ring -->
+                    <Label x:Name="TimeLabel" FontSize="80" FontAutoScalingEnabled="False" FontAttributes="Bold" MaxLines="1"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Grid>
+
+                <Label x:Name="NextUpLabel" FontSize="18" HorizontalTextAlignment="Center" MaxLines="2" LineBreakMode="TailTruncation"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button x:Name="SubtractButton" Style="{StaticResource SecondActionButton}" FontSize="18" MinimumHeightRequest="48" Clicked="SubtractButton_Clicked"/>
+                    <Button x:Name="AddButton" Grid.Column="1" Style="{StaticResource SecondActionButton}" FontSize="18" MinimumHeightRequest="48" Clicked="AddButton_Clicked"/>
+                </Grid>
+
+                <Button Text="{x:Static resx:AppResources.FinishRest}" Style="{StaticResource ActionButton}" FontSize="20" FontAttributes="Bold"
+                        MinimumHeightRequest="60" Clicked="FinishButton_Clicked"/>
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentView>
