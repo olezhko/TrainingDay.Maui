@@ -66,3 +66,4 @@ v1.3.5
 - ⏱️ New Rest Timer — finish a set and a large rest countdown opens automatically, showing what's next. Add or remove 15 seconds, finish early, or turn automatic rest off in Settings. Set your rest time there too — it's now remembered.
 - 🧭 Cleaner Workout Screen — cancel (✕) and Finish now sit in the top bar around the timer. Finish ends the workout at any moment and skips everything that isn't done yet. Starting position, execution and advice moved off the exercise card: tap "How to do it" under the picture to open them.
 - 🎨 New Icons — one consistent, workout-themed icon set across all screens, with bigger buttons on the workout screen.
+- 🟠 One Accent Colour — buttons and selections are orange everywhere instead of a purple and orange mix, with better contrast, and the status bar is readable in the light theme.

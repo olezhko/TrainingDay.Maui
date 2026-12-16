@@ -52,7 +52,7 @@
         </Grid>
 
         <ActivityIndicator Grid.Row="1" IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center"
-                           Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"/>
+                           Color="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
 
         <CollectionView x:Name="ExercisesListView" Grid.Row="1" BackgroundColor="Transparent" IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
                         ItemsSource="{Binding Items}" ItemsUpdatingScrollMode="KeepScrollOffset" SelectionMode="None" VerticalScrollBarVisibility="Never">
@@ -85,7 +85,7 @@
                     <Border Style="{StaticResource BorderCellStyle}" StrokeThickness="2" Padding="8">
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" />
                             </DataTrigger>
                         </Border.Triggers>
                         <Border.GestureRecognizers>
@@ -147,7 +147,7 @@
                                 </Label>
 
                                 <CheckBox Grid.Row="1" IsChecked="{Binding IsSelected}" HorizontalOptions="Center" VerticalOptions="Center"
-                                          Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"/>
+                                          Color="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
                             </Grid>
                         </Grid>
                     </Border>

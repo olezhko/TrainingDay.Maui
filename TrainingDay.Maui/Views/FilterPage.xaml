@@ -40,7 +40,7 @@
 
             <!-- Clears every criterion at once; disabled when nothing is set -->
             <Button Grid.Column="1" Text="{x:Static resx:AppResources.Reset}" Command="{Binding ResetAllCommand}"
-                    BackgroundColor="Transparent" TextColor="{StaticResource Primary}" Padding="10,0" MinimumHeightRequest="44"
+                    BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" Padding="10,0" MinimumHeightRequest="44"
                     VerticalOptions="Center" IsEnabled="{Binding HasActiveFilters}"/>
         </Grid>
     </Shell.TitleView>
@@ -206,9 +206,9 @@
                                             </Border.Triggers>
                                             <Grid>
                                                 <Path Data="M2,7 L6,11 L14,3" Aspect="Uniform" StrokeThickness="2.5"
-                                                      StrokeLineCap="Round" StrokeLineJoin="Round" Stroke="White"
+                                                      StrokeLineCap="Round" StrokeLineJoin="Round" Stroke="Black"
                                                       IsVisible="{Binding IsAllSelected}" />
-                                                <BoxView HeightRequest="2.5" CornerRadius="1" Color="White" VerticalOptions="Center"
+                                                <BoxView HeightRequest="2.5" CornerRadius="1" Color="Black" VerticalOptions="Center"
                                                          IsVisible="{Binding IsPartiallySelected}" />
                                             </Grid>
                                         </Border>
@@ -246,7 +246,7 @@
                                                             TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}">
                                                             <Label.Triggers>
                                                                 <DataTrigger Binding="{Binding IsChecked}" TargetType="Label" Value="True">
-                                                                    <Setter Property="TextColor" Value="White" />
+                                                                    <Setter Property="TextColor" Value="Black" />
                                                                     <Setter Property="FontAttributes" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Label.Triggers>

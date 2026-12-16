@@ -220,8 +220,8 @@
                                         VerticalOptions="Center"/>
                                     <Button Grid.Column="2" Command="{Binding StartCalculatingTimeCommand}" CornerRadius="10"
                                         VerticalOptions="Start" Padding="10"
-                                        BackgroundColor="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"
-                                        TextColor="{AppThemeBinding Dark=White, Light=White}" FontAttributes="Bold">
+                                        BackgroundColor="{StaticResource Main}"
+                                        TextColor="Black" FontAttributes="Bold">
                                         <Button.Style>
                                             <Style TargetType="Button">
                                                 <Setter Property="Text" Value="{x:Static resx:AppResources.MakeTrainingString}" />

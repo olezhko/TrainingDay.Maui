@@ -45,7 +45,7 @@
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod}" Value="{x:Static viewModels:ChartWeightPeriod.Week}">
                             <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                            <Setter Property="TextColor" Value="{StaticResource White}"/>
+                            <Setter Property="TextColor" Value="Black"/>
                             <Setter Property="FontAttributes" Value="Bold"/>
                         </DataTrigger>
                     </Button.Triggers>
@@ -55,7 +55,7 @@
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod}" Value="{x:Static viewModels:ChartWeightPeriod.Month}">
                             <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                            <Setter Property="TextColor" Value="{StaticResource White}"/>
+                            <Setter Property="TextColor" Value="Black"/>
                             <Setter Property="FontAttributes" Value="Bold"/>
                         </DataTrigger>
                     </Button.Triggers>
@@ -65,7 +65,7 @@
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod}" Value="{x:Static viewModels:ChartWeightPeriod.ThreeMonth}">
                             <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                            <Setter Property="TextColor" Value="{StaticResource White}"/>
+                            <Setter Property="TextColor" Value="Black"/>
                             <Setter Property="FontAttributes" Value="Bold"/>
                         </DataTrigger>
                     </Button.Triggers>
@@ -75,7 +75,7 @@
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod}" Value="{x:Static viewModels:ChartWeightPeriod.HalfYear}">
                             <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                            <Setter Property="TextColor" Value="{StaticResource White}"/>
+                            <Setter Property="TextColor" Value="Black"/>
                             <Setter Property="FontAttributes" Value="Bold"/>
                         </DataTrigger>
                     </Button.Triggers>
@@ -85,7 +85,7 @@
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod}" Value="{x:Static viewModels:ChartWeightPeriod.Year}">
                             <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                            <Setter Property="TextColor" Value="{StaticResource White}"/>
+                            <Setter Property="TextColor" Value="Black"/>
                             <Setter Property="FontAttributes" Value="Bold"/>
                         </DataTrigger>
                     </Button.Triggers>
@@ -112,7 +112,7 @@
                                TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
-                                    <Setter Property="TextColor" Value="{StaticResource White}"/>
+                                    <Setter Property="TextColor" Value="Black"/>
                                     <Setter Property="FontAttributes" Value="Bold"/>
                                 </DataTrigger>
                             </Label.Triggers>

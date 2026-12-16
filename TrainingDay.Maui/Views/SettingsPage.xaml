@@ -32,10 +32,10 @@
 
                     <StackLayout x:Name="LoggedOutButtons" Orientation="Horizontal" Spacing="10" HorizontalOptions="Center">
                         <Button Text="{x:Static resx:AppResources.LoginString}" Clicked="LoginButton_Click" Style="{StaticResource ActionButton}" CornerRadius="20"/>
-                        <Button Text="{x:Static resx:AppResources.RegisterString}" Clicked="RegisterButton_Click" Style="{StaticResource ActionButton}" CornerRadius="20"/>
+                        <Button Text="{x:Static resx:AppResources.RegisterString}" Clicked="RegisterButton_Click" Style="{StaticResource SecondActionButton}" CornerRadius="20"/>
                     </StackLayout>
 
-                    <Button x:Name="LogoutButton" Text="{x:Static resx:AppResources.LogoutString}" Clicked="LogoutButton_Click" Style="{StaticResource ActionButton}" CornerRadius="20" BackgroundColor="Gray"/>
+                    <Button x:Name="LogoutButton" Text="{x:Static resx:AppResources.LogoutString}" Clicked="LogoutButton_Click" Style="{StaticResource ActionButton}" CornerRadius="20" BackgroundColor="{StaticResource Gray300}"/>
                 </StackLayout>
 
                 <Border x:Name="NickBorder" Style="{StaticResource MaterialBorder}">
@@ -103,19 +103,19 @@
                 </VerticalStackLayout.BindingContext>
                 <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center"/>
                 
-                <Button Text="{x:Static resx:AppResources.ExportData}" Command="{Binding ExportDataCommand}" ImageSource="data_export.png" CornerRadius="20">
+                <Button Text="{x:Static resx:AppResources.ExportData}" Command="{Binding ExportDataCommand}" ImageSource="data_export.png" Style="{StaticResource SecondActionButton}" CornerRadius="20">
                     <Button.Behaviors>
-                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=White, Dark=Black}" />
+                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" />
                     </Button.Behaviors>
                 </Button>
-                <Button Text="{x:Static resx:AppResources.ImportData}" Command="{Binding ImportDataCommand}" ImageSource="data_import.png" CornerRadius="20">
+                <Button Text="{x:Static resx:AppResources.ImportData}" Command="{Binding ImportDataCommand}" ImageSource="data_import.png" Style="{StaticResource SecondActionButton}" CornerRadius="20">
                     <Button.Behaviors>
-                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=White, Dark=Black}" />
+                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" />
                     </Button.Behaviors>
                 </Button>
             </VerticalStackLayout>
             
-            <Button x:Name="DonateButton" Style="{StaticResource ActionButton}" Text="Donate" Clicked="Donate_Click" BackgroundColor="Orange" CornerRadius="20">
+            <Button x:Name="DonateButton" Style="{StaticResource ActionButton}" Text="Donate" Clicked="Donate_Click" CornerRadius="20">
                 <Button.IsVisible>
                     <OnPlatform x:TypeArguments="x:Boolean">
                         <On Platform="iOS" Value="False" />

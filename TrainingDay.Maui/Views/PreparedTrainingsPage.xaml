@@ -24,7 +24,7 @@
                 <TapGestureRecognizer Command="{Binding NavigateToQuestionsCommnd}" />
             </ContentView.GestureRecognizers>
 
-            <Border StrokeShape="RoundRectangle 20" Padding="0" Margin="0" BackgroundColor="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}">
+            <Border StrokeShape="RoundRectangle 20" Padding="0" Margin="0" BackgroundColor="{StaticResource Main}">
                 <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="40">
                     <Image Source="sparkles.png" 
                             HorizontalOptions="Start" 
@@ -33,12 +33,12 @@
                             HeightRequest="24" 
                             WidthRequest="24">
                         <Image.Behaviors>
-                            <toolkit:IconTintColorBehavior TintColor="White" />
+                            <toolkit:IconTintColorBehavior TintColor="Black" />
                         </Image.Behaviors>
                     </Image>
                     <Label Text="{x:Static resx:AppResources.LetsBuildYourWorkout}" 
                             VerticalOptions="Center" 
-                            TextColor="White"/>
+                            TextColor="Black"/>
                 </HorizontalStackLayout>
             </Border>
         </ContentView>

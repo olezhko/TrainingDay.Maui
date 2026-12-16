@@ -2,5 +2,7 @@
 <resources>
     <color name="colorPrimary">#1b1b1b</color>
     <color name="colorPrimaryDark">#1b1b1b</color>
+    <!-- same as ContentPageBackgroundColorLight; the dark one is in values-night -->
+    <color name="pageBackground">#f0f0f0</color>
     <color name="colorAccent">#FF4081</color>
 </resources>

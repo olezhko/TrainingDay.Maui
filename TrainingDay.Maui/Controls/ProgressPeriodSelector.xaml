@@ -26,7 +26,7 @@
                 <Button.Triggers>
                     <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod, Source={x:Reference Root}, x:DataType=controls:ProgressPeriodSelector}" Value="{x:Static models:ProgressPeriod.Month}">
                         <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                        <Setter Property="TextColor" Value="{StaticResource White}"/>
+                        <Setter Property="TextColor" Value="Black"/>
                         <Setter Property="FontAttributes" Value="Bold"/>
                     </DataTrigger>
                 </Button.Triggers>
@@ -36,7 +36,7 @@
                 <Button.Triggers>
                     <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod, Source={x:Reference Root}, x:DataType=controls:ProgressPeriodSelector}" Value="{x:Static models:ProgressPeriod.ThreeMonths}">
                         <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                        <Setter Property="TextColor" Value="{StaticResource White}"/>
+                        <Setter Property="TextColor" Value="Black"/>
                         <Setter Property="FontAttributes" Value="Bold"/>
                     </DataTrigger>
                 </Button.Triggers>
@@ -46,7 +46,7 @@
                 <Button.Triggers>
                     <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod, Source={x:Reference Root}, x:DataType=controls:ProgressPeriodSelector}" Value="{x:Static models:ProgressPeriod.Year}">
                         <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                        <Setter Property="TextColor" Value="{StaticResource White}"/>
+                        <Setter Property="TextColor" Value="Black"/>
                         <Setter Property="FontAttributes" Value="Bold"/>
                     </DataTrigger>
                 </Button.Triggers>
@@ -56,7 +56,7 @@
                 <Button.Triggers>
                     <DataTrigger TargetType="Button" Binding="{Binding SelectedPeriod, Source={x:Reference Root}, x:DataType=controls:ProgressPeriodSelector}" Value="{x:Static models:ProgressPeriod.All}">
                         <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
-                        <Setter Property="TextColor" Value="{StaticResource White}"/>
+                        <Setter Property="TextColor" Value="Black"/>
                         <Setter Property="FontAttributes" Value="Bold"/>
                     </DataTrigger>
                 </Button.Triggers>

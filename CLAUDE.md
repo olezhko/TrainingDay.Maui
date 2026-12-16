@@ -65,6 +65,10 @@ Cross-ViewModel communication uses `WeakReferenceMessenger` from `CommunityToolk
 
 UI icons are single-colour SVGs in `/Resources/Images/`: 24×24 viewBox, 2 px round stroke, `#3D4754`, no baked-in circles or `_dark` copies (exceptions: `circle_*`). Tint them with `IconTintColorBehavior`. `width` / `height` set the rasterized size: 24 for tab bar and `Button.ImageSource` icons, which are shown at their own size, 48 or 96 for the rest. Most come from Tabler Icons (MIT, notice in `/Resources/Raw/tabler-icons-license.txt`); take new ones from there too. Name files by meaning (`check`, `history`).
 
+### Colours
+
+One accent, orange (`Colors.xaml`). Fills use `Main` with **black** text or icons (white on it is unreadable). Accent text and outlines use `{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}`. `ActionButton` (filled) is for a screen's main action, `SecondActionButton` (outlined) for the others; green means done, red destructive. On Android, `MainActivity.UpdateSystemBars` paints the status bar area (`pageBackground` in `values` / `values-night`, keep it equal to `ContentPageBackgroundColor*`) and picks the bar icon colour, also when the theme changes at runtime.
+
 ### Localization
 
 `LocalizationResourceManager` (`/Extensions/`) is a singleton that drives runtime culture switching. String resources are `.resx` files under `/Resources/Strings/` (English, Russian, German, Spanish, Portuguese); `AppResources.Designer.cs` is maintained by hand.

@@ -58,7 +58,7 @@
                                            TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
-                                                <Setter Property="TextColor" Value="{StaticResource White}"/>
+                                                <Setter Property="TextColor" Value="Black"/>
                                                 <Setter Property="FontAttributes" Value="Bold"/>
                                             </DataTrigger>
                                         </Label.Triggers>
