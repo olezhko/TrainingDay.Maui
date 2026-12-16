@@ -113,6 +113,25 @@
                             <controls:ImageCache HeightRequest="160" WidthRequest="160" CodeNum="{Binding CodeNum}" />
                         </Border>
 
+                        <Border HorizontalOptions="Center" Padding="14,0" MinimumHeightRequest="44" StrokeShape="RoundRectangle 22" Stroke="Transparent"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource ListItemBackgroundColorLight}, Dark={StaticResource ListItemBackgroundColor}}"
+                                IsVisible="{Binding Description.HasInstructions, FallbackValue=False}"
+                                SemanticProperties.Description="{x:Static resx:AppResources.HowToDoIt}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHowToDoItTapped"/>
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                <!-- the icon is drawn as "!", upside down it is an "i" -->
+                                <Image Source="info.png" Rotation="180" HeightRequest="22" WidthRequest="22" VerticalOptions="Center">
+                                    <Image.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{StaticResource Main}" />
+                                    </Image.Behaviors>
+                                </Image>
+                                <Label Text="{x:Static resx:AppResources.HowToDoIt}" FontSize="15" VerticalOptions="Center"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                            </HorizontalStackLayout>
+                        </Border>
+
                         <StackLayout Spacing="0">
                             <!-- Sets: reps, plus weight when the exercise is tracked by reps and weight -->
                             <Border StrokeShape="RoundRectangle 20" Padding="10" HorizontalOptions="Center" IsVisible="{Binding IsTrackedBySets}"
@@ -217,24 +236,6 @@
                                     </Button>
                                 </Grid>
                             </Border>
-                        </StackLayout>
-
-                        <StackLayout x:Name="DescriptionGrid" Margin="10,0">
-                            <Label FontSize="Medium" HorizontalTextAlignment="Center" Text="{x:Static resx:AppResources.StartPosition}" TextColor="DodgerBlue" VerticalTextAlignment="Center"
-                                IsVisible="{Binding Description.StartPosition, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
-                            <Label FontSize="Small" Text="{Binding Description.StartPosition}"
-                                IsVisible="{Binding Description.StartPosition, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
-
-                            <Label FontSize="Medium" HorizontalTextAlignment="Center" Text="{x:Static resx:AppResources.Execution}" TextColor="LimeGreen" VerticalTextAlignment="Center"
-                                IsVisible="{Binding Description.Execution, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
-                            <controls:InstructionStepsView Text="{Binding Description.Execution}" Tags="{Binding Tags}"
-                                IsVisible="{Binding Description.Execution, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
-
-                            <Label FontSize="Medium" HorizontalTextAlignment="Center" Text="{x:Static resx:AppResources.Advice}" TextColor="Orange" VerticalTextAlignment="Center"
-                                IsVisible="{Binding Description.Advice, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
-
-                            <controls:InstructionStepsView Text="{Binding Description.Advice}" IsBulletList="True" MarkerColor="Orange"
-                                IsVisible="{Binding Description.Advice, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
                         </StackLayout>
                     </VerticalStackLayout>
                 </ScrollView>

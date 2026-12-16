@@ -1029,4 +1029,16 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="RestDuration" xml:space="preserve">
     <value>Tiempo de descanso</value>
   </data>
+  <data name="HowToDoIt" xml:space="preserve">
+    <value>Cómo hacerlo</value>
+  </data>
+  <data name="FinishWorkoutQuestion" xml:space="preserve">
+    <value>¿Terminar el entrenamiento?</value>
+  </data>
+  <data name="FinishWorkoutMessage" xml:space="preserve">
+    <value>Todos los ejercicios sin terminar, incluido el actual, se omitirán y no se guardarán en el historial.</value>
+  </data>
+  <data name="CloseString" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
 </root>

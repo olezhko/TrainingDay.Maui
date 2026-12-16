@@ -1029,4 +1029,16 @@
   <data name="RestDuration" xml:space="preserve">
     <value>Время перерыва</value>
   </data>
+  <data name="HowToDoIt" xml:space="preserve">
+    <value>Как выполнять</value>
+  </data>
+  <data name="FinishWorkoutQuestion" xml:space="preserve">
+    <value>Завершить тренировку?</value>
+  </data>
+  <data name="FinishWorkoutMessage" xml:space="preserve">
+    <value>Все незавершённые упражнения, включая текущее, будут пропущены и не попадут в историю.</value>
+  </data>
+  <data name="CloseString" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
 </root>

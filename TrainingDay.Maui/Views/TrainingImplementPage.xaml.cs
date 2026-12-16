@@ -294,7 +294,11 @@ public partial class TrainingImplementPage : ContentPage
         }
     }
 
-    protected override bool OnBackButtonPressed() => true; // cancel back button
+    protected override bool OnBackButtonPressed()
+    {
+        InstructionsSheetControl.Close();
+        return true; // the workout is left only with its own buttons
+    }
 
     #region Timer
     private void Timer_Tick(object? sender, EventArgs e)
@@ -401,12 +405,44 @@ public partial class TrainingImplementPage : ContentPage
         }
         catch (Exception ex)
         {
-            LoggingService.TrackError(ex);
-            StopRest();
-            StopWatchingWindow();
-            ClearNotFinishedTraining();
-            await Shell.Current.GoToAsync("..");
+            await LeaveAfterFinishErrorAsync(ex);
         }
+    }
+
+    /// <summary>Ends the workout now: everything that isn't finished yet, the current exercise included, is skipped.</summary>
+    private async void FinishWorkoutClicked(object? sender, EventArgs e)
+    {
+        CancelRequestedRest();
+        var isConfirmed = await MessageManager.DisplayAlert(
+            AppResources.FinishWorkoutQuestion, AppResources.FinishWorkoutMessage, AppResources.YesString, AppResources.NoString);
+        if (!isConfirmed || !enabledTimer)
+        {
+            return; // declined, or already finishing (confetti is playing)
+        }
+
+        try
+        {
+            foreach (var exercise in Items.SelectMany(step => step).Where(item => item.IsNotFinished))
+            {
+                exercise.IsSkipped = true;
+            }
+
+            await FinishAndSave();
+            LoggingService.TrackEvent($"{GetType().Name}: Training Implementing Finished Early");
+        }
+        catch (Exception ex)
+        {
+            await LeaveAfterFinishErrorAsync(ex);
+        }
+    }
+
+    private async Task LeaveAfterFinishErrorAsync(Exception ex)
+    {
+        LoggingService.TrackError(ex);
+        StopRest();
+        StopWatchingWindow();
+        ClearNotFinishedTraining();
+        await Shell.Current.GoToAsync("..");
     }
 
     private int FirstIndexIsNotFinished()
@@ -500,7 +536,7 @@ public partial class TrainingImplementPage : ContentPage
             IsAnimationEnabled = true,
         };
         Grid.SetRowSpan(confetti, 3);
-        Grid.SetColumnSpan(confetti, 4);
+        Grid.SetColumnSpan(confetti, 3);
         MainGrid.Add(confetti);
 
         await Task.Delay(1500);
@@ -653,7 +689,7 @@ public partial class TrainingImplementPage : ContentPage
         OnPropertyChanged(nameof(Items));
     }
 
-    private async void CancelTrainingClicked(object sender, TappedEventArgs e)
+    private async void CancelTrainingClicked(object? sender, EventArgs e)
     {
         var result = await MessageManager.DisplayAlert(AppResources.CancelTrainingQuestion, TrainingItem.Title, AppResources.YesString, AppResources.NoString);
         if (result)
@@ -740,7 +776,7 @@ public partial class TrainingImplementPage : ContentPage
 
         if (RestOverlayControl.Start(TimeSpan.FromSeconds(Settings.RestSeconds), GetNextUpText(nextUp)))
         {
-            SetWorkoutAccessible(false);
+            UpdateWorkoutAccessibility();
         }
     }
 
@@ -758,7 +794,7 @@ public partial class TrainingImplementPage : ContentPage
 
     private void RestOverlayControl_RestEnded(object? sender, EventArgs e)
     {
-        SetWorkoutAccessible(true);
+        UpdateWorkoutAccessibility();
     }
 
     /// <summary>Drops a rest that waits for <see cref="RestStartDelay"/>.</summary>
@@ -768,15 +804,26 @@ public partial class TrainingImplementPage : ContentPage
     {
         CancelRequestedRest();
         RestOverlayControl.Stop();
-        SetWorkoutAccessible(true);
+        UpdateWorkoutAccessibility();
     }
 
-    /// <summary>The page behind the rest timer takes no taps and isn't read by the screen reader.</summary>
-    private void SetWorkoutAccessible(bool isAccessible)
+    /// <summary>The page behind the rest timer or the instructions takes no taps and isn't read by the screen reader.</summary>
+    private void UpdateWorkoutAccessibility()
     {
+        var isAccessible = !RestOverlayControl.IsRunning && !InstructionsSheetControl.IsOpen;
         MainGrid.InputTransparent = !isAccessible;
         AutomationProperties.SetExcludedWithChildren(MainGrid, !isAccessible);
     }
+    #endregion
+
+    #region Instructions
+    private void SuperSetControl_InstructionsRequested(object? sender, ImplementTrainingExerciseViewModel exercise)
+    {
+        InstructionsSheetControl.Open(exercise);
+        UpdateWorkoutAccessibility();
+    }
+
+    private void InstructionsSheetControl_Closed(object? sender, EventArgs e) => UpdateWorkoutAccessibility();
     #endregion
 
     #region Properties

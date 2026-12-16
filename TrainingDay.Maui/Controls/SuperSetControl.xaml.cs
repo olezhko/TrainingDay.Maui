@@ -22,6 +22,9 @@ public partial class SuperSetControl : ContentView
         Unloaded += (_, _) => TrackItems(null);
     }
 
+    /// <summary>The user wants to see how the current exercise is done.</summary>
+    public event EventHandler<ImplementTrainingExerciseViewModel>? InstructionsRequested;
+
     #region Properties
 
     public static readonly BindableProperty SuperSetItemsProperty =
@@ -171,6 +174,16 @@ public partial class SuperSetControl : ContentView
             StatusMessage = string.Empty;
             Select(item);
         }
+    }
+
+    private void OnHowToDoItTapped(object sender, TappedEventArgs e)
+    {
+        if (CurrentItem == null)
+            return;
+
+        // a tap doesn't take the focus from a reps / weight field, and its keyboard would cover the instructions
+        this.GetVisualTreeDescendants().OfType<Entry>().FirstOrDefault(entry => entry.IsFocused)?.Unfocus();
+        InstructionsRequested?.Invoke(this, CurrentItem);
     }
 
     private void OnSetFinished(object sender, WeightAndRepsViewModel set)

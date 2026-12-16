@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
+             xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels"
+             x:Class="TrainingDay.Maui.Controls.InstructionsSheet"
+             x:DataType="viewModels:ImplementTrainingExerciseViewModel"
+             IsVisible="False">
+    <Grid SafeAreaEdges="None">
+        <BoxView Color="#99000000" BackgroundColor="Transparent" AutomationProperties.IsInAccessibleTree="False">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Backdrop_Tapped"/>
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border VerticalOptions="End" StrokeShape="RoundRectangle 20,20,0,0" Stroke="Transparent"
+                BackgroundColor="{AppThemeBinding Light={StaticResource ContentPageBackgroundColorLight}, Dark={StaticResource ContentPageBackgroundColor}}">
+            <VerticalStackLayout SafeAreaEdges="Container,None,Container,Container" Padding="16,8,16,16" Spacing="8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" VerticalOptions="Center"
+                           MaxLines="2" LineBreakMode="TailTruncation" SemanticProperties.HeadingLevel="Level1"/>
+                    <ImageButton Grid.Column="1" Source="close.png" WidthRequest="44" HeightRequest="44" Padding="7" BackgroundColor="Transparent"
+                                 Clicked="CloseButton_Clicked" SemanticProperties.Description="{x:Static resx:AppResources.CloseString}">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
+                        </ImageButton.Behaviors>
+                    </ImageButton>
+                </Grid>
+
+                <ScrollView x:Name="ContentScroll">
+                    <VerticalStackLayout Spacing="4">
+                        <Label FontSize="Medium" HorizontalTextAlignment="Center" Text="{x:Static resx:AppResources.StartPosition}" TextColor="DodgerBlue"
+                               IsVisible="{Binding Description.StartPosition, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
+                        <Label FontSize="Small" Text="{Binding Description.StartPosition}"
+                               IsVisible="{Binding Description.StartPosition, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
+
+                        <Label FontSize="Medium" HorizontalTextAlignment="Center" Text="{x:Static resx:AppResources.Execution}" TextColor="LimeGreen"
+                               IsVisible="{Binding Description.Execution, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
+                        <controls:InstructionStepsView Text="{Binding Description.Execution}" Tags="{Binding Tags}"
+                               IsVisible="{Binding Description.Execution, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
+
+                        <Label FontSize="Medium" HorizontalTextAlignment="Center" Text="{x:Static resx:AppResources.Advice}" TextColor="Orange"
+                               IsVisible="{Binding Description.Advice, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
+                        <controls:InstructionStepsView Text="{Binding Description.Advice}" IsBulletList="True" MarkerColor="Orange"
+                               IsVisible="{Binding Description.Advice, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentView>

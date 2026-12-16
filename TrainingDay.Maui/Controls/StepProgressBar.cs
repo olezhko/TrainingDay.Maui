@@ -21,6 +21,7 @@ public class StepProgressBar : Grid
     private const double HeaderSpacing = 2;
 
     private readonly HorizontalStackLayout headersStackLayout;
+    private readonly ScrollView headerScroll;
     private readonly List<Button> stepButtons = [];
     private readonly List<BoxView> separatorLines = [];
     private readonly List<StepState> stepStates = [];
@@ -30,6 +31,7 @@ public class StepProgressBar : Grid
 
     public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create(nameof(ItemsSource), typeof(IEnumerable), typeof(StepProgressBar), null, propertyChanged: ItemsSource_OnPropertyChanged);
     public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create(nameof(ItemTemplate), typeof(DataTemplate), typeof(StepProgressBar), null);
+    public static readonly BindableProperty HeaderTrailingViewProperty = BindableProperty.Create(nameof(HeaderTrailingView), typeof(View), typeof(StepProgressBar), null, propertyChanged: OnHeaderTrailingViewChanged);
     public static readonly BindableProperty StepCountProperty = BindableProperty.Create(nameof(StepCount), typeof(int), typeof(StepProgressBar), 0, propertyChanged: (b, _, _) => ((StepProgressBar)b).RebuildSteps());
     public static readonly BindableProperty StepSelectedProperty = BindableProperty.Create(nameof(StepSelected), typeof(int), typeof(StepProgressBar), 0, defaultBindingMode: BindingMode.TwoWay, propertyChanged: (b, _, _) => ((StepProgressBar)b).OnStepSelectedChanged());
     public static readonly BindableProperty CompletePreviousStepsProperty = BindableProperty.Create(nameof(CompletePreviousSteps), typeof(bool), typeof(StepProgressBar), false, propertyChanged: OnAppearanceChanged);
@@ -59,6 +61,15 @@ public class StepProgressBar : Grid
     {
         get => (DataTemplate)GetValue(ItemTemplateProperty);
         set => SetValue(ItemTemplateProperty, value);
+    }
+
+    /// <summary>
+    /// View at the end of the steps row; it stays in place when the steps scroll.
+    /// </summary>
+    public View? HeaderTrailingView
+    {
+        get => (View?)GetValue(HeaderTrailingViewProperty);
+        set => SetValue(HeaderTrailingViewProperty, value);
     }
 
     /// <summary>
@@ -178,6 +189,11 @@ public class StepProgressBar : Grid
             new RowDefinition() { Height = GridLength.Auto },
             new RowDefinition() { Height = GridLength.Star },
         };
+        ColumnDefinitions = new ColumnDefinitionCollection
+        {
+            new ColumnDefinition() { Width = GridLength.Star },
+            new ColumnDefinition() { Width = GridLength.Auto },
+        };
         RowSpacing = 10;
 
         headersStackLayout = new HorizontalStackLayout
@@ -188,7 +204,7 @@ public class StepProgressBar : Grid
             Spacing = HeaderSpacing
         };
 
-        var headerScroll = new ScrollView
+        headerScroll = new ScrollView
         {
             Orientation = ScrollOrientation.Horizontal,
             HorizontalOptions = LayoutOptions.Fill,
@@ -199,7 +215,7 @@ public class StepProgressBar : Grid
         Children.Add(headerScroll);
         Grid.SetRow(headerScroll, 0);
 
-        SizeChanged += (_, _) => RecalculateSeparatorLineWidth();
+        headerScroll.SizeChanged += (_, _) => RecalculateSeparatorLineWidth();
     }
 
     private IList? Items => ItemsSource as IList;
@@ -335,12 +351,12 @@ public class StepProgressBar : Grid
 
     private void RecalculateSeparatorLineWidth()
     {
-        if (separatorLines.Count == 0 || Width <= 0)
+        if (separatorLines.Count == 0 || headerScroll.Width <= 0)
             return;
 
         // Stretch the lines to fill the row; below the minimum the row scrolls instead
         var gaps = (stepButtons.Count + separatorLines.Count - 1) * HeaderSpacing;
-        var newWidth = (Width - stepButtons.Count * StepSize - gaps) / separatorLines.Count;
+        var newWidth = (headerScroll.Width - stepButtons.Count * StepSize - gaps) / separatorLines.Count;
         newWidth = Math.Max(MinLineWidth, Math.Floor(newWidth));
 
         separatorLines.ForEach(item => item.WidthRequest = newWidth);
@@ -356,6 +372,7 @@ public class StepProgressBar : Grid
         {
             Children.Add(element);
             Grid.SetRow(element, 1);
+            Grid.SetColumnSpan(element, 2);
         }
     }
 
@@ -399,6 +416,20 @@ public class StepProgressBar : Grid
         {
             control.SetTemplateElement();
             control.SelectElement(control.StepSelected);
+        }
+    }
+
+    private static void OnHeaderTrailingViewChanged(BindableObject bindable, object oldValue, object newValue)
+    {
+        var control = (StepProgressBar)bindable;
+
+        if (oldValue is View oldView)
+            control.Children.Remove(oldView);
+
+        if (newValue is View newView)
+        {
+            Grid.SetColumn(newView, 1);
+            control.Children.Add(newView);
         }
     }
 
