@@ -70,7 +70,7 @@
                         </Label.Triggers>
                     </Label>
 
-                    <ImageButton Grid.Column="1" Style="{StaticResource HeaderIconButtonStyle}" Source="add_empty.png" Clicked="AddWeightAndRepsItem_Clicked"
+                    <ImageButton Grid.Column="1" Style="{StaticResource HeaderIconButtonStyle}" Source="add.png" Clicked="AddWeightAndRepsItem_Clicked"
                                  SemanticProperties.Description="{x:Static resx:AppResources.AddSet}"
                                  ToolTipProperties.Text="{x:Static resx:AppResources.AddSet}">
                         <ImageButton.Behaviors>

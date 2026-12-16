@@ -65,3 +65,4 @@ v1.3.5
 - 🏆 New Personal Records — after finishing a workout, a popup celebrates any exercise where you beat your previous best.
 - ⏱️ New Rest Timer — finish a set and a large rest countdown opens automatically, showing what's next. Add or remove 15 seconds, finish early, or turn automatic rest off in Settings. Set your rest time there too — it's now remembered.
 - 🧭 Cleaner Workout Screen — cancel (✕) and Finish now sit in the top bar around the timer. Finish ends the workout at any moment and skips everything that isn't done yet. Starting position, execution and advice moved off the exercise card: tap "How to do it" under the picture to open them.
+- 🎨 New Icons — one consistent, workout-themed icon set across all screens, with bigger buttons on the workout screen.

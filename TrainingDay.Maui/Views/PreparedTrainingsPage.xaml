@@ -26,11 +26,12 @@
 
             <Border StrokeShape="RoundRectangle 20" Padding="0" Margin="0" BackgroundColor="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}">
                 <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="40">
-                    <Image Source="ai.png" 
+                    <Image Source="sparkles.png" 
                             HorizontalOptions="Start" 
                             VerticalOptions="Center" 
-                            HeightRequest="40" 
-                            WidthRequest="40">
+                            Margin="0,0,8,0"
+                            HeightRequest="24" 
+                            WidthRequest="24">
                         <Image.Behaviors>
                             <toolkit:IconTintColorBehavior TintColor="White" />
                         </Image.Behaviors>

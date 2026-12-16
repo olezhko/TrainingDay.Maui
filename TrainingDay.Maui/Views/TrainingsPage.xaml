@@ -24,7 +24,7 @@
                 <Label Text="{Binding WeeklySummary}" Style="{StaticResource SecondaryTextStyle}" FontSize="Caption"/>
             </VerticalStackLayout>
 
-            <ImageButton Grid.Column="1" Style="{StaticResource HeaderIconButtonStyle}" Source="train_hist.png"
+            <ImageButton Grid.Column="1" Style="{StaticResource HeaderIconButtonStyle}" Source="history.png"
                          Command="{Binding ShowHistoryCommand}"
                          SemanticProperties.Description="{x:Static resx:AppResources.HistoryTrainings}"
                          ToolTipProperties.Text="{x:Static resx:AppResources.HistoryTrainings}">
@@ -33,7 +33,7 @@
                 </ImageButton.Behaviors>
             </ImageButton>
             <!-- on Android "add" lives in the floating action button -->
-            <ImageButton Grid.Column="2" Style="{StaticResource HeaderIconButtonStyle}" Source="add_empty.png"
+            <ImageButton Grid.Column="2" Style="{StaticResource HeaderIconButtonStyle}" Source="add.png"
                          IsVisible="{OnPlatform Default=True, Android=False}"
                          Command="{Binding AddNewTrainingCommand}"
                          SemanticProperties.Description="{x:Static resx:AppResources.AddTrainingString}"

@@ -12,7 +12,7 @@
         <Grid Style="{StaticResource PageTitleViewStyle}" ColumnDefinitions="*,auto">
             <Label Style="{StaticResource PageTitleStyle}" Grid.Column="0" Text="{x:Static resx:AppResources.Account}"/>
 
-            <ImageButton Style="{StaticResource HeaderIconButtonStyle}" Grid.Column="1" Source="star.png" Clicked="OpenStatistics_Click"
+            <ImageButton Style="{StaticResource HeaderIconButtonStyle}" Grid.Column="1" Source="statistics.png" Clicked="OpenStatistics_Click"
                          SemanticProperties.Description="{x:Static resx:AppResources.Achievements}"
                          ToolTipProperties.Text="{x:Static resx:AppResources.Achievements}">
                 <ImageButton.Behaviors>

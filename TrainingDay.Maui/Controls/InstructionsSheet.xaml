@@ -21,7 +21,7 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                     <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" VerticalOptions="Center"
                            MaxLines="2" LineBreakMode="TailTruncation" SemanticProperties.HeadingLevel="Level1"/>
-                    <ImageButton Grid.Column="1" Source="close.png" WidthRequest="44" HeightRequest="44" Padding="7" BackgroundColor="Transparent"
+                    <ImageButton Grid.Column="1" Source="close.png" WidthRequest="44" HeightRequest="44" Padding="10" BackgroundColor="Transparent"
                                  Clicked="CloseButton_Clicked" SemanticProperties.Description="{x:Static resx:AppResources.CloseString}">
                         <ImageButton.Behaviors>
                             <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />

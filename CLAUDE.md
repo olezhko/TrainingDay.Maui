@@ -61,6 +61,10 @@ All services are registered in `MauiProgram.cs`. ViewModels are also registered 
 
 Cross-ViewModel communication uses `WeakReferenceMessenger` from `CommunityToolkit.Mvvm.Messaging`. Message types live in `/Models/Messages/`.
 
+### Icons
+
+UI icons are single-colour SVGs in `/Resources/Images/`: 24×24 viewBox, 2 px round stroke, `#3D4754`, no baked-in circles or `_dark` copies (exceptions: `circle_*`). Tint them with `IconTintColorBehavior`. `width` / `height` set the rasterized size: 24 for tab bar and `Button.ImageSource` icons, which are shown at their own size, 48 or 96 for the rest. Most come from Tabler Icons (MIT, notice in `/Resources/Raw/tabler-icons-license.txt`); take new ones from there too. Name files by meaning (`check`, `history`).
+
 ### Localization
 
 `LocalizationResourceManager` (`/Extensions/`) is a singleton that drives runtime culture switching. String resources are `.resx` files under `/Resources/Strings/` (English, Russian, German, Spanish, Portuguese); `AppResources.Designer.cs` is maintained by hand.

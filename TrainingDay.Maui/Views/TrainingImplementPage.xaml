@@ -21,7 +21,7 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
 
         <!-- Top bar; the buttons are direct children of the container, because a tooltip can only reveal those -->
         <Label Grid.ColumnSpan="3" FontSize="Title" Text="{Binding CurrentTime}" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
-        <ImageButton x:Name="CancelButton" WidthRequest="44" HeightRequest="44" Padding="7" HorizontalOptions="Start" VerticalOptions="Center"
+        <ImageButton x:Name="CancelButton" WidthRequest="44" HeightRequest="44" Padding="10" HorizontalOptions="Start" VerticalOptions="Center"
                      Source="close.png" BackgroundColor="Transparent" Clicked="CancelTrainingClicked"
                      SemanticProperties.Description="{x:Static resx:AppResources.CancelString}">
             <ImageButton.Behaviors>
@@ -34,7 +34,7 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
         <controls:StepProgressBar x:Name="StepProgressBarControl" Grid.Row="1" Grid.ColumnSpan="3" Margin="5"
                                   SteppedColor="{StaticResource Main}" >
             <controls:StepProgressBar.HeaderTrailingView>
-                    <ImageButton WidthRequest="44" HeightRequest="44" Margin="5,0,0,0" VerticalOptions="Center" Source="add_empty.png"
+                    <ImageButton WidthRequest="44" HeightRequest="44" Padding="8" Margin="5,0,0,0" VerticalOptions="Center" Source="add.png"
                              Command="{Binding AddExercisesCommand}" BackgroundColor="Transparent"
                              SemanticProperties.Description="{x:Static resx:AppResources.AddExercisesString}">
                     <ImageButton.Behaviors>
@@ -51,28 +51,32 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
 
         <Grid Grid.Row="2" Grid.ColumnSpan="3" BackgroundColor="{AppThemeBinding Light={StaticResource ContentPageBackgroundColorLight}, Dark={StaticResource ContentPageBackgroundColor}}"/>
 
-        <Border x:Name="SkipButton" Grid.Row="2" Grid.Column="0" Stroke="Transparent" StrokeShape="RoundRectangle 20" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="DimGray" HeightRequest="40" WidthRequest="40" Padding="0" Margin="0">
+        <Border x:Name="SkipButton" Grid.Row="2" Grid.Column="0" Stroke="Transparent" StrokeShape="RoundRectangle 26" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="DimGray" HeightRequest="52" WidthRequest="52" Padding="0" Margin="0">
             <Border.GestureRecognizers>
                 <TapGestureRecognizer Tapped="SkipButtonClicked"/>
             </Border.GestureRecognizers>
-            <Image Source="skip.png" HeightRequest="40" WidthRequest="40" />
-        </Border>
-        <Border x:Name="FinishButton" Grid.Row="2" Grid.Column="2" Stroke="Transparent" StrokeShape="RoundRectangle 20" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="Green" HeightRequest="40" WidthRequest="40" Padding="0" Margin="0">
-            <Border.GestureRecognizers>
-                <TapGestureRecognizer Tapped="FinishButtonClicked"/>
-            </Border.GestureRecognizers>
-            <Image Source="save.png" HeightRequest="40" WidthRequest="40" >
+            <Image Source="skip.png" HeightRequest="28" WidthRequest="28">
                 <Image.Behaviors>
                     <toolkit:IconTintColorBehavior TintColor="White" />
                 </Image.Behaviors>
             </Image>
         </Border>
-        <Border x:Name="RestButton" Grid.Row="2" Grid.Column="1" Stroke="Transparent" StrokeShape="RoundRectangle 20" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="{StaticResource Main}" HeightRequest="40" WidthRequest="40" Padding="0" Margin="0"
+        <Border x:Name="FinishButton" Grid.Row="2" Grid.Column="2" Stroke="Transparent" StrokeShape="RoundRectangle 26" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="Green" HeightRequest="52" WidthRequest="52" Padding="0" Margin="0">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="FinishButtonClicked"/>
+            </Border.GestureRecognizers>
+            <Image Source="check.png" HeightRequest="28" WidthRequest="28" >
+                <Image.Behaviors>
+                    <toolkit:IconTintColorBehavior TintColor="White" />
+                </Image.Behaviors>
+            </Image>
+        </Border>
+        <Border x:Name="RestButton" Grid.Row="2" Grid.Column="1" Stroke="Transparent" StrokeShape="RoundRectangle 26" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="{StaticResource Main}" HeightRequest="52" WidthRequest="52" Padding="0" Margin="0"
                 SemanticProperties.Description="{x:Static resx:AppResources.Rest}">
             <Border.GestureRecognizers>
                 <TapGestureRecognizer Tapped="RestButtonClicked"/>
             </Border.GestureRecognizers>
-            <Image Source="rest.png" HeightRequest="40" WidthRequest="40" >
+            <Image Source="rest.png" HeightRequest="28" WidthRequest="28" >
                 <Image.Behaviors>
                     <toolkit:IconTintColorBehavior TintColor="White" />
                 </Image.Behaviors>
@@ -95,7 +99,11 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
                                          AttachedControl="SkipButton" SkipText="{x:Static resx:AppResources.SkipString}" NeverShowText="{x:Static resx:AppResources.GotItString}" Position="TopLeft">
             <controls:ToolTipControl.EmptyView>
                 <Border Stroke="Transparent" StrokeShape="RoundRectangle 15"  VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="DimGray" HeightRequest="30" WidthRequest="30" Padding="0" Margin="0">
-                    <Image Source="skip.png" />
+                    <Image Source="skip.png" HeightRequest="18" WidthRequest="18">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="White" />
+                        </Image.Behaviors>
+                    </Image>
                 </Border>
             </controls:ToolTipControl.EmptyView>
         </controls:ToolTipControl>
@@ -104,7 +112,7 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
                                          AttachedControl="FinishButton" SkipText="{x:Static resx:AppResources.SkipString}" NeverShowText="{x:Static resx:AppResources.GotItString}" Position="TopLeft">
             <controls:ToolTipControl.EmptyView>
                 <Border Stroke="Transparent" StrokeShape="RoundRectangle 15" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="Green" HeightRequest="30" WidthRequest="30" Padding="0" Margin="0">
-                    <Image Source="save.png" >
+                    <Image Source="check.png" HeightRequest="18" WidthRequest="18">
                         <Image.Behaviors>
                             <toolkit:IconTintColorBehavior TintColor="White" />
                         </Image.Behaviors>
@@ -117,7 +125,7 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
                                          AttachedControl="RestButton" SkipText="{x:Static resx:AppResources.SkipString}" NeverShowText="{x:Static resx:AppResources.GotItString}" Position="TopLeft">
             <controls:ToolTipControl.EmptyView>
                 <Border Stroke="Transparent" StrokeShape="RoundRectangle 15" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="{StaticResource Main}" HeightRequest="30" WidthRequest="30" Padding="0" Margin="0,0,5,0">
-                    <Image Source="rest.png" >
+                    <Image Source="rest.png" HeightRequest="18" WidthRequest="18">
                         <Image.Behaviors>
                             <toolkit:IconTintColorBehavior TintColor="White" />
                         </Image.Behaviors>
