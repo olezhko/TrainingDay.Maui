@@ -69,6 +69,7 @@ public static class TrainingExerciseMapper
         {
             serialize.IsNotFinished = implementItem.IsNotFinished;
             serialize.IsSkipped = implementItem.IsSkipped;
+            serialize.FinishedSets = implementItem.WeightAndRepsItems?.Where(set => set.IsFinished).Select(set => set.Number).ToList() ?? [];
         }
 
         return serialize;
@@ -81,19 +82,24 @@ public static class TrainingExerciseMapper
             TrainingExerciseId = serialize.TrainingExerciseId,
             ExerciseId = serialize.ExerciseId,
             TrainingId = serialize.TrainingId,
-            IsNotFinished = serialize.IsNotFinished,
+            IsNotFinished = serialize.FinishedSets == null || serialize.IsNotFinished,
             Muscles = new ObservableCollection<MuscleViewModel>(MuscleViewModelExtensions.ConvertFromStringToList(serialize.Muscles)),
             OrderNumber = serialize.OrderNumber,
             Name = serialize.Name,
             SuperSetId = serialize.SuperSetId,
             SuperSetNum = serialize.SuperSetNum,
-            IsSkipped = serialize.IsSkipped,
+            IsSkipped = serialize.FinishedSets != null && serialize.IsSkipped,
             Tags = ExerciseExtensions.ConvertTagIntToList(serialize.TagsValue).ToList(),
             Description = DescriptionViewModel.ConvertFromJson(serialize.Description),
             CodeNum = serialize.CodeNum,
         };
 
         TrainingExerciseViewModelExtensions.ConvertJsonBack(item, serialize.WeightAndRepsString);
+        foreach (var set in item.WeightAndRepsItems ?? [])
+        {
+            set.IsFinished = serialize.FinishedSets?.Contains(set.Number) == true;
+        }
+
         return item;
     }
 

@@ -68,3 +68,4 @@ v1.3.5
 - 🎨 New Icons — one consistent, workout-themed icon set across all screens, with bigger buttons on the workout screen.
 - 🟠 One Accent Colour — buttons and selections are orange everywhere instead of a purple and orange mix, with better contrast, and the status bar is readable in the light theme.
 - 📋 Clearer Sets — every set has its own line with its number, reps and weight. Tap the pen to change them in a bottom sheet with − / + buttons, delete any set (not just the last one), and mark it as done during a workout. Weights like 102.5 now fit too.
+- 💾 Resume Where You Stopped — if the app closes during a workout, the sets you ticked and the exercises you finished or skipped are kept when you resume.

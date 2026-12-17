@@ -209,7 +209,7 @@ public partial class TrainingImplementPage : ContentPage
     {
         if (enabledTimer)
         {
-            SaveNotFinishedTraining(TrainingItem);
+            SaveNotFinishedTraining();
         }
     }
 
@@ -311,7 +311,7 @@ public partial class TrainingImplementPage : ContentPage
         // save to restore if not finish; the first tick saves too, so the file exists before the restore check can see IsTrainingNotFinished
         if (enabledTimer && ticksSinceSave++ % SaveEveryTicks == 0)
         {
-            SaveNotFinishedTraining(TrainingItem);
+            SaveNotFinishedTraining();
         }
 
         UpdateNotifyTimer();
@@ -327,12 +327,13 @@ public partial class TrainingImplementPage : ContentPage
         return DateTime.Now - _startTrainingDateTime + _previousElapsedTime;
     }
 
-    private void SaveNotFinishedTraining(TrainingViewModel trainingViewModel)
+    private void SaveNotFinishedTraining()
     {
         Settings.IsTrainingNotFinishedTime = CurrentTime;
         var filename = Path.Combine(FileSystem.CacheDirectory, ConstantKeys.NotFinishedTrainingName);
 
-        trainingViewModel.SaveToFile(filename);
+        // the training itself only has the exercises as they were at the start
+        TrainingItem.SaveToFile(filename, Items.SelectMany(step => step));
     }
 
     private void UpdateNotifyTimer()
