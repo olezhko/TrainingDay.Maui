@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
+             xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels"
+             x:Class="TrainingDay.Maui.Controls.SetsView"
+             x:DataType="viewModels:TrainingExerciseViewModel"
+             x:Name="Self">
+    <VerticalStackLayout Spacing="4">
+        <VerticalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding WeightAndRepsItems}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:WeightAndRepsViewModel">
+                    <Border StrokeShape="RoundRectangle 12" Stroke="Transparent" Padding="12,2,4,2"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource ContentPageBackgroundColorLight}, Dark={StaticResource ContentPageBackgroundColor}}">
+                        <Grid ColumnDefinitions="24,*,Auto,Auto" ColumnSpacing="4">
+                            <Label Text="{Binding Number}" FontSize="15" FontAttributes="Bold" TextColor="Gray" VerticalOptions="Center"
+                                   SemanticProperties.Description="{Binding Number, StringFormat={x:Static resx:AppResources.SetNumberFormat}}"/>
+
+                            <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                <Label Text="{Binding Repetitions}" FontSize="18" VerticalOptions="Center"/>
+                                <HorizontalStackLayout Spacing="5" VerticalOptions="Center"
+                                                       IsVisible="{Binding Source={x:Reference Self}, Path=BindingContext.HasWeight, x:DataType={x:Null}}">
+                                    <Label Text="×" FontSize="18"/>
+                                    <Label Text="{Binding WeightString}" FontSize="18"/>
+                                    <Label Text="{x:Static viewModels:ProgressFormatter.WeightUnit}" FontSize="18"/>
+                                </HorizontalStackLayout>
+                                <Label Text="{x:Static resx:AppResources.RepetitionsShort}" FontSize="18" VerticalOptions="Center"
+                                       IsVisible="{Binding Source={x:Reference Self}, Path=BindingContext.HasWeight, Converter={StaticResource InvertedBoolConverter}, x:DataType={x:Null}}"/>
+                                <ImageButton Style="{StaticResource HeaderIconButtonStyle}" Padding="12" Source="edit.png" Clicked="EditButton_Clicked"
+                                             SemanticProperties.Description="{x:Static resx:AppResources.Editing}">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" />
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                            </HorizontalStackLayout>
+
+                            <ImageButton Grid.Column="2" Style="{StaticResource HeaderIconButtonStyle}" Padding="11" Source="remove.png"
+                                         Command="{Binding Source={x:Reference Self}, Path=BindingContext.RemoveSetCommand, x:DataType={x:Null}}" CommandParameter="{Binding .}"
+                                         SemanticProperties.Description="{x:Static resx:AppResources.RemoveSet}">
+                                <ImageButton.Behaviors>
+                                    <toolkit:IconTintColorBehavior TintColor="Gray" />
+                                </ImageButton.Behaviors>
+                            </ImageButton>
+
+                            <ImageButton Grid.Column="3" Margin="4" WidthRequest="44" HeightRequest="44" CornerRadius="22" Padding="4" Source="circle_check.png"
+                                         Command="{Binding ChangeFinishedCommand}" VerticalOptions="Center"
+                                         IsVisible="{Binding Source={x:Reference Self}, Path=CanMarkDone, x:DataType=controls:SetsView}"
+                                         SemanticProperties.Description="{x:Static resx:AppResources.MarkSetDone}">
+                                <ImageButton.Behaviors>
+                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
+                                </ImageButton.Behaviors>
+                                <ImageButton.Triggers>
+                                    <DataTrigger Binding="{Binding IsFinished}" TargetType="ImageButton" Value="False">
+                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsFinished}" TargetType="ImageButton" Value="True">
+                                        <Setter Property="BackgroundColor" Value="Green" />
+                                    </DataTrigger>
+                                </ImageButton.Triggers>
+                            </ImageButton>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+
+        <Button Text="{x:Static resx:AppResources.AddSet}" Style="{StaticResource SecondActionButton}" Margin="0,4,0,0" MinimumHeightRequest="44"
+                Command="{Binding AddSetCommand}"/>
+    </VerticalStackLayout>
+</ContentView>

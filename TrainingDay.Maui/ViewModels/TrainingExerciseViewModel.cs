@@ -1,5 +1,8 @@
-﻿using System.Collections.ObjectModel;
+﻿using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Text.Json;
+using System.Windows.Input;
 using TrainingDay.Common.Extensions;
 using TrainingDay.Common.Models;
 using TrainingDay.Maui.Extensions;
@@ -20,9 +23,10 @@ public class TrainingExerciseViewModel : ExerciseViewModel
 
     public TrainingExerciseViewModel()
     {
+        weightAndRepsItems.CollectionChanged += OnWeightAndRepsItemsChanged;
     }
 
-    public TrainingExerciseViewModel(ExerciseEntity exercise, TrainingExerciseEntity comm)
+    public TrainingExerciseViewModel(ExerciseEntity exercise, TrainingExerciseEntity comm) : this()
     {
         try
         {
@@ -90,8 +94,40 @@ public class TrainingExerciseViewModel : ExerciseViewModel
         get => weightAndRepsItems;
         set
         {
+            if (weightAndRepsItems != null)
+            {
+                weightAndRepsItems.CollectionChanged -= OnWeightAndRepsItemsChanged;
+            }
+
             weightAndRepsItems = value;
+            if (value != null)
+            {
+                value.CollectionChanged += OnWeightAndRepsItemsChanged;
+                UpdateSetNumbers();
+            }
+
             OnPropertyChanged();
+        }
+    }
+
+    public ICommand AddSetCommand => field ??= new RelayCommand(AddSet);
+
+    public ICommand RemoveSetCommand => field ??= new RelayCommand<WeightAndRepsViewModel>(set => WeightAndRepsItems.Remove(set));
+
+    /// <summary>Adds a copy of the last set, or a default one when there are no sets.</summary>
+    protected virtual void AddSet()
+    {
+        var lastItem = WeightAndRepsItems.LastOrDefault() ?? WeightAndRepsViewModel.CreateDefault();
+        WeightAndRepsItems.Add(new WeightAndRepsViewModel(lastItem.Weight, lastItem.Repetitions));
+    }
+
+    private void OnWeightAndRepsItemsChanged(object sender, NotifyCollectionChangedEventArgs e) => UpdateSetNumbers();
+
+    private void UpdateSetNumbers()
+    {
+        for (int i = 0; i < weightAndRepsItems.Count; i++)
+        {
+            weightAndRepsItems[i].Number = i + 1;
         }
     }
 

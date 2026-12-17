@@ -67,3 +67,4 @@ v1.3.5
 - 🧭 Cleaner Workout Screen — cancel (✕) and Finish now sit in the top bar around the timer. Finish ends the workout at any moment and skips everything that isn't done yet. Starting position, execution and advice moved off the exercise card: tap "How to do it" under the picture to open them.
 - 🎨 New Icons — one consistent, workout-themed icon set across all screens, with bigger buttons on the workout screen.
 - 🟠 One Accent Colour — buttons and selections are orange everywhere instead of a purple and orange mix, with better contrast, and the status bar is readable in the light theme.
+- 📋 Clearer Sets — every set has its own line with its number, reps and weight. Tap the pen to change them in a bottom sheet with − / + buttons, delete any set (not just the last one), and mark it as done during a workout. Weights like 102.5 now fit too.

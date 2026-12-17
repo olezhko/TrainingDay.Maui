@@ -132,84 +132,9 @@
                         </Border>
 
                         <StackLayout Spacing="0">
-                            <!-- Sets: reps, plus weight when the exercise is tracked by reps and weight -->
-                            <Border StrokeShape="RoundRectangle 20" Padding="10" HorizontalOptions="Center" IsVisible="{Binding IsTrackedBySets}"
-                                   BackgroundColor="{AppThemeBinding Light={StaticResource ListItemBackgroundColorLight}, Dark={StaticResource ListItemBackgroundColor}}">
-                                <Grid RowDefinitions="auto, auto">
-                                    <Grid ColumnDefinitions="auto, *, auto" ColumnSpacing="10" HorizontalOptions="Center">
-                                        <VerticalStackLayout Grid.Column="0">
-                                            <Grid>
-                                                <Image Source="circle_add.png" BackgroundColor="Transparent" HeightRequest="30" WidthRequest="30" >
-                                                    <Image.Behaviors>
-                                                        <toolkit:IconTintColorBehavior TintColor="LimeGreen" />
-                                                        <toolkit:TouchBehavior PressedScale="1.3" PressedOpacity="0.5" PressedAnimationDuration="250"
-                                                            PressedAnimationEasing="{x:Static Easing.CubicInOut}"/>
-                                                    </Image.Behaviors>
-                                                </Image>
-                                                <Button Command="{Binding AddSetCommand}" BackgroundColor="Transparent" BorderColor="Transparent" HeightRequest="44" WidthRequest="44"/>
-                                            </Grid>
-
-                                            <Label Text="{x:Static resx:AppResources.AddSet}" FontSize="10" HorizontalOptions="Center" />
-                                        </VerticalStackLayout>
-
-                                        <VerticalStackLayout Grid.Column="2">
-                                            <Grid>
-                                                <Image Source="circle_remove.png" BackgroundColor="Transparent" HeightRequest="30" WidthRequest="30" >
-                                                    <Image.Behaviors>
-                                                        <toolkit:IconTintColorBehavior TintColor="Red" />
-                                                        <toolkit:TouchBehavior PressedScale="1.3" PressedOpacity="0.5" PressedAnimationDuration="250"
-                                                            PressedAnimationEasing="{x:Static Easing.CubicInOut}"/>
-                                                    </Image.Behaviors>
-                                                </Image>
-                                                <Button Command="{Binding RemoveSetCommand}" BackgroundColor="Transparent" BorderColor="Transparent" HeightRequest="44" WidthRequest="44"/>
-                                            </Grid>
-
-                                            <Label Text="{x:Static resx:AppResources.RemoveSet}" FontSize="10" HorizontalOptions="Center" />
-                                        </VerticalStackLayout>
-                                    </Grid>
-                                    <CollectionView Grid.Row="1" HorizontalOptions="Center" ItemsSource="{Binding WeightAndRepsItems}" VerticalOptions="Center">
-                                        <CollectionView.Triggers>
-                                            <DataTrigger Binding="{Binding HasWeight}" TargetType="CollectionView" Value="False">
-                                                <Setter Property="HeightRequest" Value="100" />
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding HasWeight}" TargetType="CollectionView" Value="True">
-                                                <Setter Property="HeightRequest" Value="150" />
-                                            </DataTrigger>
-                                        </CollectionView.Triggers>
-                                        <CollectionView.ItemsLayout>
-                                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="5"/>
-                                        </CollectionView.ItemsLayout>
-                                        <CollectionView.ItemTemplate>
-                                            <DataTemplate>
-                                                <Grid RowDefinitions="auto,45,auto" RowSpacing="2" VerticalOptions="Center">
-                                                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource ContentPageBackgroundColorLight}, Dark={StaticResource ContentPageBackgroundColor}}"/>
-                                                    <Entry Margin="0" FontSize="Medium" Keyboard="Numeric" MaxLength="3" Text="{Binding Repetitions}" HorizontalTextAlignment="Center" MinimumWidthRequest="70"/>
-
-                                                    <ImageButton Grid.Row="1" Margin="0" Command="{Binding ChangeFinishedCommand}" HeightRequest="35" WidthRequest="35" CornerRadius="17"
-                                                            HorizontalOptions="Center" VerticalOptions="Center" Source="circle_check.png"
-                                                            IsVisible="{Binding Source={x:Static Application.Current}, Path=IsTrainingNotFinished}">
-                                                        <ImageButton.Behaviors>
-                                                            <toolkit:IconTintColorBehavior TintColor="LightGray" />
-                                                        </ImageButton.Behaviors>
-                                                        <ImageButton.Triggers>
-                                                            <DataTrigger Binding="{Binding IsFinished}" TargetType="ImageButton" Value="False">
-                                                                <Setter Property="BackgroundColor" Value="Transparent" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding IsFinished}" TargetType="ImageButton" Value="True">
-                                                                <Setter Property="BackgroundColor" Value="Green" />
-                                                            </DataTrigger>
-                                                        </ImageButton.Triggers>
-                                                    </ImageButton>
-
-                                                    <Grid Grid.Row="2" IsVisible="{Binding Source={x:Reference ActiveScroll}, Path=BindingContext.HasWeight}">
-                                                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource ContentPageBackgroundColorLight}, Dark={StaticResource ContentPageBackgroundColor}}"/>
-                                                        <Entry Margin="0" FontSize="Medium" Keyboard="Numeric" MaxLength="4" Text="{Binding WeightString}" HorizontalTextAlignment="Center" MinimumWidthRequest="70" />
-                                                    </Grid>
-                                                </Grid>
-                                            </DataTemplate>
-                                        </CollectionView.ItemTemplate>
-                                    </CollectionView>
-                                </Grid>
+                            <!-- Sets: reps, plus weight when the exercise is tracked by reps and weight, one per line -->
+                            <Border Style="{StaticResource BorderCellStyle}" Margin="5,0" IsVisible="{Binding IsTrackedBySets}">
+                                <controls:SetsView CanMarkDone="True" EditRequested="OnSetEditRequested"/>
                             </Border>
 
                             <Border Style="{StaticResource MaterialBorder}"

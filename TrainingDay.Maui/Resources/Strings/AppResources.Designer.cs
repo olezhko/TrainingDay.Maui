@@ -2798,6 +2798,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Set {0}.
+        /// </summary>
+        internal static string SetNumberFormat {
+            get {
+                return ResourceManager.GetString("SetNumberFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mark set as done.
+        /// </summary>
+        internal static string MarkSetDone {
+            get {
+                return ResourceManager.GetString("MarkSetDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
         internal static string YesString {

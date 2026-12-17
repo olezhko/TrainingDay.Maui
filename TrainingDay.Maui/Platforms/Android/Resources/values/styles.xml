@@ -17,5 +17,6 @@
   <!-- Shows the window background (MainActivity) behind the status bar instead of the Material surface colour -->
   <style name="TransparentAppBar" parent="Widget.Material3.AppBarLayout">
     <item name="android:background">@android:color/transparent</item>
+    <item name="liftOnScroll">false</item>
   </style>
 </resources>

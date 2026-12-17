@@ -1041,4 +1041,10 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   <data name="CloseString" xml:space="preserve">
     <value>Fechar</value>
   </data>
+  <data name="SetNumberFormat" xml:space="preserve">
+    <value>Série {0}</value>
+  </data>
+  <data name="MarkSetDone" xml:space="preserve">
+    <value>Marcar a série como concluída</value>
+  </data>
 </root>

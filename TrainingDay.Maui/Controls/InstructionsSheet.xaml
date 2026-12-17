@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<controls:BottomSheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
              xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels"
              x:Class="TrainingDay.Maui.Controls.InstructionsSheet"
-             x:DataType="viewModels:ImplementTrainingExerciseViewModel"
-             IsVisible="False">
+             x:DataType="viewModels:ImplementTrainingExerciseViewModel">
     <Grid SafeAreaEdges="None">
         <BoxView Color="#99000000" BackgroundColor="Transparent" AutomationProperties.IsInAccessibleTree="False">
             <BoxView.GestureRecognizers>
@@ -50,4 +49,4 @@
             </VerticalStackLayout>
         </Border>
     </Grid>
-</ContentView>
+</controls:BottomSheet>

@@ -1029,4 +1029,10 @@
   <data name="CloseString" xml:space="preserve">
     <value>Schließen</value>
   </data>
+  <data name="SetNumberFormat" xml:space="preserve">
+    <value>Satz {0}</value>
+  </data>
+  <data name="MarkSetDone" xml:space="preserve">
+    <value>Satz als erledigt markieren</value>
+  </data>
 </root>

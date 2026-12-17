@@ -6,6 +6,7 @@
              xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
              Shell.TabBarIsVisible="False"
              HideSoftInputOnTapped="True"
+             Padding="0"
              x:Class="TrainingDay.Maui.Views.TrainingExerciseItemPage">
     <Shell.TitleView>
         <Grid Style="{StaticResource PageTitleViewStyle}" ColumnDefinitions="*,auto">
@@ -23,11 +24,12 @@
 
     <Grid>
         <ScrollView Orientation="Vertical">
-            <controls:ExerciseView x:Name="ExerciseView" Margin="5,5,5,15" ImageTappedEvent="ExerciseView_OnImageTappedEvent" />
+            <controls:ExerciseView x:Name="ExerciseView" Margin="10,10,10,20" ImageTappedEvent="ExerciseView_OnImageTappedEvent"
+                                   SetEditRequested="ExerciseView_SetEditRequested" />
         </ScrollView>
 
         <!-- Enlarged image: covers the whole screen (outside the ScrollView), tap anywhere to close -->
-        <Grid x:Name="ImageFrame" IsVisible="False" BackgroundColor="#B3000000" Margin="-5">
+        <Grid x:Name="ImageFrame" IsVisible="False" BackgroundColor="#B3000000">
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Tapped="FullscreenImageTapped"/>
             </Grid.GestureRecognizers>
@@ -37,5 +39,7 @@
                 <Image x:Name="FullscreenImage" Aspect="AspectFit" WidthRequest="320" HeightRequest="320"/>
             </Border>
         </Grid>
+
+        <controls:SetEditSheet x:Name="SetEditSheetControl"/>
     </Grid>
-</ContentPage>
+</ContentPage>

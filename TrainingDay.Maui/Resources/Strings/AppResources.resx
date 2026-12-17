@@ -1056,4 +1056,10 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="CloseString" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="SetNumberFormat" xml:space="preserve">
+    <value>Set {0}</value>
+  </data>
+  <data name="MarkSetDone" xml:space="preserve">
+    <value>Mark set as done</value>
+  </data>
 </root>

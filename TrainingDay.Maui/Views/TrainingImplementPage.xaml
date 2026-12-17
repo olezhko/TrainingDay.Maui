@@ -44,7 +44,8 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
             </controls:StepProgressBar.HeaderTrailingView>
             <controls:StepProgressBar.ItemTemplate>
                 <DataTemplate>
-                    <controls:SuperSetControl SuperSetItems="{Binding SuperSetItems}" InstructionsRequested="SuperSetControl_InstructionsRequested"/>
+                    <controls:SuperSetControl SuperSetItems="{Binding SuperSetItems}" InstructionsRequested="SuperSetControl_InstructionsRequested"
+                                              SetEditRequested="SuperSetControl_SetEditRequested"/>
                 </DataTemplate>
             </controls:StepProgressBar.ItemTemplate>
         </controls:StepProgressBar>
@@ -137,7 +138,8 @@ x:Class="TrainingDay.Maui.Views.TrainingImplementPage"
     </controls:TooltipControlContainer>
 
     <!-- Next to the container, not inside: the container hides and restores all its children for tooltips -->
-    <controls:InstructionsSheet x:Name="InstructionsSheetControl" Closed="InstructionsSheetControl_Closed"/>
+    <controls:InstructionsSheet x:Name="InstructionsSheetControl" Closed="Sheet_Closed"/>
+    <controls:SetEditSheet x:Name="SetEditSheetControl" Closed="Sheet_Closed"/>
     <controls:RestOverlay x:Name="RestOverlayControl" RestEnded="RestOverlayControl_RestEnded"/>
     </Grid>
 </ContentPage>

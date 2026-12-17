@@ -297,6 +297,7 @@ public partial class TrainingImplementPage : ContentPage
     protected override bool OnBackButtonPressed()
     {
         InstructionsSheetControl.Close();
+        SetEditSheetControl.Close();
         return true; // the workout is left only with its own buttons
     }
 
@@ -807,23 +808,29 @@ public partial class TrainingImplementPage : ContentPage
         UpdateWorkoutAccessibility();
     }
 
-    /// <summary>The page behind the rest timer or the instructions takes no taps and isn't read by the screen reader.</summary>
+    /// <summary>The page behind the rest timer or a bottom sheet takes no taps and isn't read by the screen reader.</summary>
     private void UpdateWorkoutAccessibility()
     {
-        var isAccessible = !RestOverlayControl.IsRunning && !InstructionsSheetControl.IsOpen;
+        var isAccessible = !RestOverlayControl.IsRunning && !InstructionsSheetControl.IsOpen && !SetEditSheetControl.IsOpen;
         MainGrid.InputTransparent = !isAccessible;
         AutomationProperties.SetExcludedWithChildren(MainGrid, !isAccessible);
     }
     #endregion
 
-    #region Instructions
+    #region Bottom sheets
     private void SuperSetControl_InstructionsRequested(object? sender, ImplementTrainingExerciseViewModel exercise)
     {
         InstructionsSheetControl.Open(exercise);
         UpdateWorkoutAccessibility();
     }
 
-    private void InstructionsSheetControl_Closed(object? sender, EventArgs e) => UpdateWorkoutAccessibility();
+    private void SuperSetControl_SetEditRequested(object? sender, SetEditRequest request)
+    {
+        SetEditSheetControl.Open(request);
+        UpdateWorkoutAccessibility();
+    }
+
+    private void Sheet_Closed(object? sender, EventArgs e) => UpdateWorkoutAccessibility();
     #endregion
 
     #region Properties

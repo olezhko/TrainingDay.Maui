@@ -27,6 +27,17 @@ public partial class TrainingExerciseItemPage : ContentPage
         InitializeComponent();
     }
 
+    protected override bool OnBackButtonPressed()
+    {
+        if (SetEditSheetControl.IsOpen)
+        {
+            SetEditSheetControl.Close();
+            return true;
+        }
+
+        return base.OnBackButtonPressed();
+    }
+
     private async void Save_clicked(object sender, EventArgs e)
     {
         if (!ExerciseView.CurrentExercise.Name.IsNotNullOrEmpty())
@@ -38,6 +49,8 @@ public partial class TrainingExerciseItemPage : ContentPage
 		await Toast.Make(AppResources.SavedString).Show();
 		await Shell.Current.GoToAsync("..");
     }
+
+    private void ExerciseView_SetEditRequested(object sender, SetEditRequest e) => SetEditSheetControl.Open(e);
 
     private void ExerciseView_OnImageTappedEvent(object sender, ImageSource e)
     {

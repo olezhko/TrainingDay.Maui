@@ -1041,4 +1041,10 @@
   <data name="CloseString" xml:space="preserve">
     <value>Закрыть</value>
   </data>
+  <data name="SetNumberFormat" xml:space="preserve">
+    <value>Подход {0}</value>
+  </data>
+  <data name="MarkSetDone" xml:space="preserve">
+    <value>Отметить подход выполненным</value>
+  </data>
 </root>
