@@ -2762,6 +2762,60 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to How to do it.
+        /// </summary>
+        internal static string HowToDoIt {
+            get {
+                return ResourceManager.GetString("HowToDoIt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finish workout?.
+        /// </summary>
+        internal static string FinishWorkoutQuestion {
+            get {
+                return ResourceManager.GetString("FinishWorkoutQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All unfinished exercises, including the current one, will be skipped and won't be saved to history..
+        /// </summary>
+        internal static string FinishWorkoutMessage {
+            get {
+                return ResourceManager.GetString("FinishWorkoutMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        internal static string CloseString {
+            get {
+                return ResourceManager.GetString("CloseString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set {0}.
+        /// </summary>
+        internal static string SetNumberFormat {
+            get {
+                return ResourceManager.GetString("SetNumberFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mark set as done.
+        /// </summary>
+        internal static string MarkSetDone {
+            get {
+                return ResourceManager.GetString("MarkSetDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
         internal static string YesString {

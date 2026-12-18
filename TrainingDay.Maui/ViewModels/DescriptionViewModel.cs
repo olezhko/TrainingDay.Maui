@@ -38,6 +38,8 @@ public class DescriptionViewModel : BaseViewModel
         }
     }
 
+    public bool HasInstructions => StartPosition.IsNotNullOrEmpty() || Execution.IsNotNullOrEmpty() || Advice.IsNotNullOrEmpty();
+
     public static DescriptionViewModel ConvertFromJson(string jsonString)
     {
         DescriptionViewModel model = new DescriptionViewModel();

@@ -1029,4 +1029,22 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   <data name="RestDuration" xml:space="preserve">
     <value>Tempo de descanso</value>
   </data>
+  <data name="HowToDoIt" xml:space="preserve">
+    <value>Como fazer</value>
+  </data>
+  <data name="FinishWorkoutQuestion" xml:space="preserve">
+    <value>Terminar o treino?</value>
+  </data>
+  <data name="FinishWorkoutMessage" xml:space="preserve">
+    <value>Todos os exercícios não concluídos, incluindo o atual, serão pulados e não serão salvos no histórico.</value>
+  </data>
+  <data name="CloseString" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="SetNumberFormat" xml:space="preserve">
+    <value>Série {0}</value>
+  </data>
+  <data name="MarkSetDone" xml:space="preserve">
+    <value>Marcar a série como concluída</value>
+  </data>
 </root>

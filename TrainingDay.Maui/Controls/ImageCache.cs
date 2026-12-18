@@ -64,7 +64,7 @@ public class ImageCache : Image
                 return;
             }
 
-            Source = "workouts.png";
+            Source = "dumbbell.png";
 
             var data = await imageService.GetImageDataAsync(key);
 
@@ -83,7 +83,7 @@ public class ImageCache : Image
     {
         if (data == null)
         {
-            Source = "workouts.png";
+            Source = "dumbbell.png";
             return;
         }
 

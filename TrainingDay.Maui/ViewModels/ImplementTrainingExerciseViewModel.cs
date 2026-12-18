@@ -102,20 +102,11 @@ public class ImplementTrainingExerciseViewModel : TrainingExerciseViewModel
         }
     }
 
-    public ICommand AddSetCommand => field ??= new RelayCommand(() =>
+    protected override void AddSet()
     {
-        var lastItem = WeightAndRepsItems.LastOrDefault() ?? WeightAndRepsViewModel.CreateDefault();
-        WeightAndRepsItems.Add(new WeightAndRepsViewModel(lastItem.Weight, lastItem.Repetitions));
+        base.AddSet();
         IsNotFinished = true;
-    });
-
-    public ICommand RemoveSetCommand => field ??= new RelayCommand(() =>
-    {
-        if (WeightAndRepsItems.Count == 0)
-            return;
-
-        WeightAndRepsItems.RemoveAt(WeightAndRepsItems.Count - 1);
-    });
+    }
 
     public ICommand StartCalculatingTimeCommand => field ??= new RelayCommand(StartCalculateTime);
     private void StartCalculateTime()

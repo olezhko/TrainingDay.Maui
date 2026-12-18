@@ -27,16 +27,16 @@
         <!-- Wizard look: filled circles, earlier steps and their lines in the accent colour, not tappable -->
         <controls:StepProgressBar Grid.Row="0" StepCount="{Binding StepCount}" StepSelected="{Binding CurrentStepIndex, Mode=OneWay}"
                                   CompletePreviousSteps="True" StepCanTouch="False" StepSize="32" LineThickness="2"
-                                  StepColor="Transparent" StepTextColor="White"
-                                  SteppedColor="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"
-                                  FinishedColor="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"
-                                  FinishedLineColor="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"
-                                  UnfinishedColor="{StaticResource Gray500}" LineColor="{StaticResource Gray500}"
+                                  StepColor="Transparent" StepTextColor="Black"
+                                  SteppedColor="{StaticResource Main}"
+                                  FinishedColor="{StaticResource Main}"
+                                  FinishedLineColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"
+                                  UnfinishedColor="{StaticResource Gray300}" LineColor="{StaticResource Gray500}"
                                   HorizontalOptions="Fill" Margin="16,12,16,0"/>
 
         <VerticalStackLayout x:Name="StepHeader" Grid.Row="1" Spacing="4" Padding="16,20,16,12">
             <Label Text="{Binding StepCounterText}" FontSize="13" FontAttributes="Bold"
-                   TextColor="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"/>
+                   TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
             <Label Text="{Binding CurrentStep.Title}" FontSize="24" FontAttributes="Bold" LineBreakMode="WordWrap"/>
             <Label Text="{Binding CurrentStep.Hint}" FontSize="14"
                    TextColor="{AppThemeBinding Dark={StaticResource Gray300}, Light={StaticResource Gray500}}"/>
@@ -64,7 +64,7 @@
                         </Border.GestureRecognizers>
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding IsChecked}" Value="True">
-                                <Setter Property="Stroke" Value="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"/>
+                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
                                 <Setter Property="BackgroundColor" Value="{AppThemeBinding Dark={StaticResource SelectedItemBackgroundColor}, Light={StaticResource SelectedItemBackgroundColorLight}}"/>
                             </DataTrigger>
                         </Border.Triggers>
@@ -81,14 +81,14 @@
                                         <Setter Property="StrokeShape" Value="RoundRectangle 6"/>
                                     </DataTrigger>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsChecked}" Value="True">
-                                        <Setter Property="Stroke" Value="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"/>
-                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"/>
+                                        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <Grid>
                                     <!-- Single choice: inner dot -->
                                     <Ellipse WidthRequest="8" HeightRequest="8" HorizontalOptions="Center" VerticalOptions="Center"
-                                             Fill="{AppThemeBinding Dark={StaticResource Black}, Light={StaticResource White}}">
+                                             Fill="Black">
                                         <Ellipse.IsVisible>
                                             <MultiBinding Converter="{StaticResource AllTrueConverter}">
                                                 <Binding Path="IsChecked"/>
@@ -98,7 +98,7 @@
                                     </Ellipse>
                                     <!-- Multiple choice: check mark -->
                                     <Path Data="M2,7 L6,11 L14,3" Aspect="Uniform" StrokeThickness="2.5" StrokeLineCap="Round" StrokeLineJoin="Round"
-                                          Stroke="{AppThemeBinding Dark={StaticResource Black}, Light={StaticResource White}}">
+                                          Stroke="Black">
                                         <Path.IsVisible>
                                             <MultiBinding Converter="{StaticResource AllTrueConverter}">
                                                 <Binding Path="IsChecked"/>
@@ -150,7 +150,7 @@
         <Grid Grid.RowSpan="4" IsVisible="{Binding IsBusy}" BackgroundColor="#80000000" InputTransparent="False">
             <ActivityIndicator IsRunning="{Binding IsBusy}" VerticalOptions="Center" HorizontalOptions="Center"
                                WidthRequest="64" HeightRequest="64"
-                               Color="{AppThemeBinding Dark={StaticResource PrimaryDark}, Light={StaticResource Primary}}"/>
+                               Color="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
         </Grid>
     </Grid>
 </ContentPage>

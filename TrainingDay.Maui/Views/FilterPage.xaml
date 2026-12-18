@@ -40,7 +40,7 @@
 
             <!-- Clears every criterion at once; disabled when nothing is set -->
             <Button Grid.Column="1" Text="{x:Static resx:AppResources.Reset}" Command="{Binding ResetAllCommand}"
-                    BackgroundColor="Transparent" TextColor="{StaticResource Primary}" Padding="10,0" MinimumHeightRequest="44"
+                    BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" Padding="10,0" MinimumHeightRequest="44"
                     VerticalOptions="Center" IsEnabled="{Binding HasActiveFilters}"/>
         </Grid>
     </Shell.TitleView>
@@ -56,7 +56,11 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.NoEquipment}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="{AppThemeBinding Light=no_equipment.png, Dark=no_equipment_dark.png}" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="no_equipment.png" HeightRequest="32" Aspect="AspectFit">
+                                <Image.Behaviors>
+                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                </Image.Behaviors>
+                            </Image>
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterNoEquipment}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsNoEquipmentFilter}"
@@ -69,7 +73,11 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.Barbell}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="{AppThemeBinding Light=barbell.png, Dark=barbell_dark.png}" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="barbell.png" HeightRequest="32" Aspect="AspectFit">
+                                <Image.Behaviors>
+                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                </Image.Behaviors>
+                            </Image>
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterBarbell}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsBarbellExists}"
@@ -82,7 +90,11 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.Dumbbell}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="{AppThemeBinding Light=dumbbell.png, Dark=dumbbell_dark.png}" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="dumbbell.png" HeightRequest="32" Aspect="AspectFit">
+                                <Image.Behaviors>
+                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                </Image.Behaviors>
+                            </Image>
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterDumbbell}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsDumbbellExists}"
@@ -95,7 +107,11 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ToggleEquipmentCommand}" CommandParameter="{x:Static pages:EquipmentFilterKind.ResistanceBand}" />
                             </Grid.GestureRecognizers>
-                            <Image Grid.Column="0" Source="{AppThemeBinding Light=resistance_band.png, Dark=resistance_band_dark.png}" HeightRequest="40" Aspect="AspectFit" />
+                            <Image Grid.Column="0" Source="resistance_band.png" HeightRequest="32" Aspect="AspectFit">
+                                <Image.Behaviors>
+                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                </Image.Behaviors>
+                            </Image>
                             <Label Grid.Column="1" Text="{x:Static resx:AppResources.FilterResistanceBand}" FontSize="16" VerticalOptions="Center"/>
                             <Switch Grid.Column="2" OnColor="{StaticResource Main}" VerticalOptions="Center"
                                     IsToggled="{Binding Filter.IsResistanceBandExists}"
@@ -190,9 +206,9 @@
                                             </Border.Triggers>
                                             <Grid>
                                                 <Path Data="M2,7 L6,11 L14,3" Aspect="Uniform" StrokeThickness="2.5"
-                                                      StrokeLineCap="Round" StrokeLineJoin="Round" Stroke="White"
+                                                      StrokeLineCap="Round" StrokeLineJoin="Round" Stroke="Black"
                                                       IsVisible="{Binding IsAllSelected}" />
-                                                <BoxView HeightRequest="2.5" CornerRadius="1" Color="White" VerticalOptions="Center"
+                                                <BoxView HeightRequest="2.5" CornerRadius="1" Color="Black" VerticalOptions="Center"
                                                          IsVisible="{Binding IsPartiallySelected}" />
                                             </Grid>
                                         </Border>
@@ -230,7 +246,7 @@
                                                             TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}">
                                                             <Label.Triggers>
                                                                 <DataTrigger Binding="{Binding IsChecked}" TargetType="Label" Value="True">
-                                                                    <Setter Property="TextColor" Value="White" />
+                                                                    <Setter Property="TextColor" Value="Black" />
                                                                     <Setter Property="FontAttributes" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Label.Triggers>

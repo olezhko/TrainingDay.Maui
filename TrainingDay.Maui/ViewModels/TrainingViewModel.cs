@@ -142,14 +142,17 @@ public class TrainingViewModel : BaseViewModel
         return res;
     }
 
-    public void SaveToFile(string filename)
+    public void SaveToFile(string filename) => SaveToFile(filename, Exercises);
+
+    /// <summary>Saves the training with other exercises than its own, e.g. the ones of the running workout.</summary>
+    public void SaveToFile(string filename, IEnumerable<TrainingExerciseViewModel> exercises)
     {
         TrainingSerialize serialize = new()
         {
             Title = Title,
             Id = Id
         };
-        foreach (var trainingExerciseViewModel in Exercises)
+        foreach (var trainingExerciseViewModel in exercises)
         {
             serialize.Items.Add(TrainingExerciseMapper.ToSerialize(trainingExerciseViewModel, Id));
         }

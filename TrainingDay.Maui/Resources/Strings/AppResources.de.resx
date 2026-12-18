@@ -1017,4 +1017,22 @@
   <data name="RestDuration" xml:space="preserve">
     <value>Pausendauer</value>
   </data>
+  <data name="HowToDoIt" xml:space="preserve">
+    <value>So geht's</value>
+  </data>
+  <data name="FinishWorkoutQuestion" xml:space="preserve">
+    <value>Training beenden?</value>
+  </data>
+  <data name="FinishWorkoutMessage" xml:space="preserve">
+    <value>Alle nicht abgeschlossenen Übungen, auch die aktuelle, werden übersprungen und nicht im Verlauf gespeichert.</value>
+  </data>
+  <data name="CloseString" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="SetNumberFormat" xml:space="preserve">
+    <value>Satz {0}</value>
+  </data>
+  <data name="MarkSetDone" xml:space="preserve">
+    <value>Satz als erledigt markieren</value>
+  </data>
 </root>

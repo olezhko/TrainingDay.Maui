@@ -64,3 +64,8 @@ v1.3.5
 - 📊 Detailed Exercise Charts — switch between max weight, estimated 1RM, volume and max reps (or total reps / best time, depending on the exercise type), compare first vs. latest results, and see your all-time personal records.
 - 🏆 New Personal Records — after finishing a workout, a popup celebrates any exercise where you beat your previous best.
 - ⏱️ New Rest Timer — finish a set and a large rest countdown opens automatically, showing what's next. Add or remove 15 seconds, finish early, or turn automatic rest off in Settings. Set your rest time there too — it's now remembered.
+- 🧭 Cleaner Workout Screen — cancel (✕) and Finish now sit in the top bar around the timer. Finish ends the workout at any moment and skips everything that isn't done yet. Starting position, execution and advice moved off the exercise card: tap "How to do it" under the picture to open them.
+- 🎨 New Icons — one consistent, workout-themed icon set across all screens, with bigger buttons on the workout screen.
+- 🟠 One Accent Colour — buttons and selections are orange everywhere instead of a purple and orange mix, with better contrast, and the status bar is readable in the light theme.
+- 📋 Clearer Sets — every set has its own line with its number, reps and weight. Tap the pen to change them in a bottom sheet with − / + buttons, delete any set (not just the last one), and mark it as done during a workout. Weights like 102.5 now fit too.
+- 💾 Resume Where You Stopped — if the app closes during a workout, the sets you ticked and the exercises you finished or skipped are kept when you resume.

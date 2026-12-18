@@ -31,10 +31,21 @@ public class WeightAndRepsViewModel : BaseViewModel
     public ICommand ChangeFinishedCommand => field ??= new RelayCommand(ChangeFinished);
 
     [JsonIgnore]
+    private int number;
+
+    [JsonIgnore]
     private int repetitions;
 
     [JsonIgnore]
     private double weight;
+
+    /// <summary>1-based position in the exercise, kept up to date by <see cref="TrainingExerciseViewModel"/>.</summary>
+    [JsonIgnore]
+    public int Number
+    {
+        get => number;
+        set => SetProperty(ref number, value);
+    }
 
     public int Repetitions
     {
@@ -53,22 +64,12 @@ public class WeightAndRepsViewModel : BaseViewModel
         {
             weight = value;
             OnPropertyChanged(nameof(Weight));
+            OnPropertyChanged(nameof(WeightString));
         }
     }
 
     [JsonIgnore]
-    public string WeightString
-    {
-        get => Weight.ToString(CultureInfo.CurrentCulture);
-        set
-        {
-            var res = double.TryParse(value, NumberStyles.Any, CultureInfo.CurrentCulture, out var weight);
-            if (res)
-            {
-                Weight = weight;
-            }
-        }
-    }
+    public string WeightString => Weight.ToString(CultureInfo.CurrentCulture);
 
     [JsonIgnore]
     public bool IsFinished { get; set; }

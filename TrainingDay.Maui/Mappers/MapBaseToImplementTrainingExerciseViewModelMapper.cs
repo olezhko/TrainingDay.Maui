@@ -6,6 +6,7 @@ namespace TrainingDay.Maui.Mappers
     {
         public static ImplementTrainingExerciseViewModel Map(TrainingExerciseViewModel exerciseItem)
         {
+            var resumedItem = exerciseItem as ImplementTrainingExerciseViewModel; // only a resumed workout has a state to keep
             return new ImplementTrainingExerciseViewModel()
             {
                 CodeNum = exerciseItem.CodeNum,
@@ -24,7 +25,8 @@ namespace TrainingDay.Maui.Mappers
                 WeightAndRepsItems = exerciseItem.WeightAndRepsItems,
                 Id = exerciseItem.Id,
                 ImageData = exerciseItem.ImageData,
-                IsNotFinished = true,
+                IsNotFinished = resumedItem?.IsNotFinished ?? true,
+                IsSkipped = resumedItem?.IsSkipped ?? false,
                 TrainingExerciseId = exerciseItem.TrainingExerciseId,
             };
         }

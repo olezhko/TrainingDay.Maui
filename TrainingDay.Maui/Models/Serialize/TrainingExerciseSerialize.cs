@@ -17,4 +17,10 @@ public class TrainingExerciseSerialize : IExerciseWithCodeNum
     public int TrainingExerciseId { get; set; }
     public int CodeNum { get; set; }
     public bool IsSkipped { get; set; }
+
+    /// <summary>
+    /// 1-based numbers of the sets marked as done in an unfinished workout. Null when the file has no workout state;
+    /// <see cref="IsNotFinished"/> and <see cref="IsSkipped"/> mean nothing then (older versions never filled them in).
+    /// </summary>
+    public List<int>? FinishedSets { get; set; }
 }

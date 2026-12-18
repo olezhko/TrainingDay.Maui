@@ -15,7 +15,7 @@
         <Grid Style="{StaticResource PageTitleViewStyle}" ColumnDefinitions="*, auto">
             <Label Style="{StaticResource PageTitleStyle}" Grid.Column="0" Text="{x:Static resx:AppResources.ExercisesString}"/>
 
-            <ImageButton Style="{StaticResource HeaderIconButtonStyle}" Grid.Column="1" Source="add_empty.png" Command="{Binding AddNewExerciseCommand}"
+            <ImageButton Style="{StaticResource HeaderIconButtonStyle}" Grid.Column="1" Source="add.png" Command="{Binding AddNewExerciseCommand}"
                          SemanticProperties.Description="{x:Static resx:AppResources.AddExercisesString}"
                          ToolTipProperties.Text="{x:Static resx:AppResources.AddExercisesString}">
                 <ImageButton.Behaviors>
@@ -52,7 +52,7 @@
         </Grid>
 
         <ActivityIndicator Grid.Row="1" IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center"
-                           Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"/>
+                           Color="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
 
         <CollectionView x:Name="ExercisesListView" Grid.Row="1" BackgroundColor="Transparent" IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
                         ItemsSource="{Binding Items}" ItemsUpdatingScrollMode="KeepScrollOffset" SelectionMode="None" VerticalScrollBarVisibility="Never">
@@ -85,7 +85,7 @@
                     <Border Style="{StaticResource BorderCellStyle}" StrokeThickness="2" Padding="8">
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" />
                             </DataTrigger>
                         </Border.Triggers>
                         <Border.GestureRecognizers>
@@ -108,7 +108,7 @@
                                 <Border StrokeShape="RoundRectangle 11" Stroke="Transparent" WidthRequest="22" HeightRequest="22" Padding="3" Margin="0"
                                         HorizontalOptions="Start" VerticalOptions="Start" InputTransparent="True" BackgroundColor="Green"
                                         IsVisible="{Binding IsExerciseExistsInWorkout}">
-                                    <Image Source="save.png">
+                                    <Image Source="check.png">
                                         <Image.Behaviors>
                                             <toolkit:IconTintColorBehavior TintColor="White" />
                                         </Image.Behaviors>
@@ -147,7 +147,7 @@
                                 </Label>
 
                                 <CheckBox Grid.Row="1" IsChecked="{Binding IsSelected}" HorizontalOptions="Center" VerticalOptions="Center"
-                                          Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"/>
+                                          Color="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
                             </Grid>
                         </Grid>
                     </Border>

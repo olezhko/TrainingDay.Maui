@@ -1,4 +1,5 @@
 using CommunityToolkit.Maui;
+using CommunityToolkit.Maui.Behaviors;
 using CommunityToolkit.Maui.Extensions;
 using Microsoft.Maui.Controls.Shapes;
 using SkiaSharp;
@@ -44,15 +45,15 @@ public partial class FilterPage : ContentPage
             SkiaView.InvalidateSurface();
     }
 
-    private sealed record FilterTip(string Text, string Image, string DarkImage);
+    private sealed record FilterTip(string Text, string Image);
 
     List<FilterTip> newFilterButtonMessages = new List<FilterTip>();
     int popupIndex = 0;
     private async Task ShowPopups()
     {
-        newFilterButtonMessages.Add(new FilterTip(AppResources.WithoutEquipment, "no_equipment.png", "no_equipment_dark.png"));
-        newFilterButtonMessages.Add(new FilterTip(AppResources.WithBarbell, "barbell.png", "barbell_dark.png"));
-        newFilterButtonMessages.Add(new FilterTip(AppResources.WithDumbbell, "dumbbell.png", "dumbbell_dark.png"));
+        newFilterButtonMessages.Add(new FilterTip(AppResources.WithoutEquipment, "no_equipment.png"));
+        newFilterButtonMessages.Add(new FilterTip(AppResources.WithBarbell, "barbell.png"));
+        newFilterButtonMessages.Add(new FilterTip(AppResources.WithDumbbell, "dumbbell.png"));
 
         await ShowPopup();
     }
@@ -67,8 +68,11 @@ public partial class FilterPage : ContentPage
         {
             HeightRequest = 100,
             WidthRequest = 100,
+            Source = tip.Image,
         };
-        image.SetAppTheme<ImageSource>(Image.SourceProperty, tip.Image, tip.DarkImage);
+        var tint = new IconTintColorBehavior();
+        tint.SetAppThemeColor(IconTintColorBehavior.TintColorProperty, Colors.Black, Colors.White);
+        image.Behaviors.Add(tint);
         view.Children.Add(image);
         view.Children.Add(new Label()
         {

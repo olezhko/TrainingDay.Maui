@@ -4,26 +4,9 @@
              xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels"
              xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
              xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:data="clr-namespace:TrainingDay.Common.Models;assembly=TrainingDay.Common" xmlns:models="clr-namespace:TrainingDay.Maui.Models"
              x:Class="TrainingDay.Maui.Controls.ExerciseView"
              x:Name="View">
-    <ContentView.Resources>
-        <DataTemplate x:Key="RepsItemTemplate" x:DataType="viewModels:WeightAndRepsViewModel">
-            <controls:RepsAndWeightControl Margin="0" IsOnlyReps="True" Padding="0"
-                    DeleteRequestCommand="{Binding Source={x:Reference View}, Path=DeleteRequestCommand, x:DataType=controls:ExerciseView}"
-                    HorizontalOptions="Start" VerticalOptions="Start" Value="{Binding}"
-                    WidthRequest="{Binding Source={RelativeSource AncestorType={x:Type FlexLayout}}, Path=Width, Converter={StaticResource HalfValueConverter}, ConverterParameter=3, x:DataType=FlexLayout}"/>
-        </DataTemplate>
-
-        <DataTemplate x:Key="RepsAndWeightItemTemplate" x:DataType="viewModels:WeightAndRepsViewModel">
-            <controls:RepsAndWeightControl Margin="0" Padding="0"
-                    DeleteRequestCommand="{Binding Source={x:Reference View}, Path=DeleteRequestCommand, x:DataType=controls:ExerciseView}"
-                    HorizontalOptions="Start" VerticalOptions="Start" Value="{Binding}"
-                    WidthRequest="{Binding Source={RelativeSource AncestorType={x:Type FlexLayout}}, Path=Width, Converter={StaticResource HalfValueConverter}, ConverterParameter=2, x:DataType=FlexLayout}"/>
-        </DataTemplate>
-    </ContentView.Resources>
-
     <VerticalStackLayout Spacing="10" x:DataType="viewModels:TrainingExerciseViewModel">
         <!-- Summary card: image, name, target muscles -->
         <Border Style="{StaticResource BorderCellStyle}" Padding="14">
@@ -55,41 +38,21 @@
             </VerticalStackLayout>
         </Border>
 
-        <!-- Sets: reps only (3 per row) or reps + weight (2 per row) -->
+        <!-- Sets: reps only or reps + weight, one per line -->
         <Border Style="{StaticResource BorderCellStyle}" IsVisible="{Binding IsTrackedBySets}">
             <VerticalStackLayout Spacing="6">
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label FontAttributes="Bold" FontSize="17" VerticalTextAlignment="Center" Margin="4,0,0,0">
-                        <Label.Triggers>
-                            <DataTrigger Binding="{Binding HasWeight}" TargetType="Label" Value="False">
-                                <Setter Property="Text" Value="{x:Static resx:AppResources.RepsString}" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding HasWeight}" TargetType="Label" Value="True">
-                                <Setter Property="Text" Value="{x:Static resx:AppResources.RepsAndWeightString}" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-
-                    <ImageButton Grid.Column="1" Style="{StaticResource HeaderIconButtonStyle}" Source="add_empty.png" Clicked="AddWeightAndRepsItem_Clicked"
-                                 SemanticProperties.Description="{x:Static resx:AppResources.AddSet}"
-                                 ToolTipProperties.Text="{x:Static resx:AppResources.AddSet}">
-                        <ImageButton.Behaviors>
-                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
-                        </ImageButton.Behaviors>
-                    </ImageButton>
-                </Grid>
-
-                <FlexLayout AlignContent="Start" AlignItems="Center" BindableLayout.ItemsSource="{Binding WeightAndRepsItems}"
-                        Direction="Row" JustifyContent="Start" VerticalOptions="Start" Wrap="Wrap">
-                    <FlexLayout.Triggers>
-                        <DataTrigger Binding="{Binding HasWeight}" TargetType="FlexLayout" Value="False">
-                            <Setter Property="BindableLayout.ItemTemplate" Value="{StaticResource RepsItemTemplate}" />
+                <Label FontAttributes="Bold" FontSize="17" VerticalTextAlignment="Center" Margin="4,0,0,0">
+                    <Label.Triggers>
+                        <DataTrigger Binding="{Binding HasWeight}" TargetType="Label" Value="False">
+                            <Setter Property="Text" Value="{x:Static resx:AppResources.RepsString}" />
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding HasWeight}" TargetType="FlexLayout" Value="True">
-                            <Setter Property="BindableLayout.ItemTemplate" Value="{StaticResource RepsAndWeightItemTemplate}" />
+                        <DataTrigger Binding="{Binding HasWeight}" TargetType="Label" Value="True">
+                            <Setter Property="Text" Value="{x:Static resx:AppResources.RepsAndWeightString}" />
                         </DataTrigger>
-                    </FlexLayout.Triggers>
-                </FlexLayout>
+                    </Label.Triggers>
+                </Label>
+
+                <controls:SetsView EditRequested="SetsView_EditRequested"/>
             </VerticalStackLayout>
         </Border>
 

@@ -1,6 +1,9 @@
 ﻿using Android.App;
 using Android.Content.PM;
+using Android.Content.Res;
+using Android.Graphics.Drawables;
 using Android.OS;
+using AndroidX.Core.View;
 
 namespace TrainingDay.Maui
 {
@@ -11,6 +14,30 @@ namespace TrainingDay.Maui
         {
             base.OnCreate(savedInstanceState);
             CreateNotificationChannel();
+            UpdateSystemBars(Resources?.Configuration);
+        }
+
+        // the activity isn't recreated when the theme changes (ConfigChanges.UiMode)
+        public override void OnConfigurationChanged(Configuration newConfig)
+        {
+            base.OnConfigurationChanged(newConfig);
+            UpdateSystemBars(newConfig);
+        }
+
+        /// <summary>Page colour behind the system bars, with dark icons in the light theme and light ones in the dark theme.</summary>
+        private void UpdateSystemBars(Configuration? configuration)
+        {
+            if (Window == null || configuration == null)
+            {
+                return;
+            }
+
+            Window.SetBackgroundDrawable(new ColorDrawable(new Android.Graphics.Color(GetColor(Resource.Color.pageBackground))));
+
+            var isLight = (configuration.UiMode & UiMode.NightMask) != UiMode.NightYes;
+            var controller = WindowCompat.GetInsetsController(Window, Window.DecorView);
+            controller.AppearanceLightStatusBars = isLight;
+            controller.AppearanceLightNavigationBars = isLight;
         }
 
         public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)

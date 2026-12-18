@@ -1044,4 +1044,22 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="RestDuration" xml:space="preserve">
     <value>Rest time</value>
   </data>
+  <data name="HowToDoIt" xml:space="preserve">
+    <value>How to do it</value>
+  </data>
+  <data name="FinishWorkoutQuestion" xml:space="preserve">
+    <value>Finish workout?</value>
+  </data>
+  <data name="FinishWorkoutMessage" xml:space="preserve">
+    <value>All unfinished exercises, including the current one, will be skipped and won't be saved to history.</value>
+  </data>
+  <data name="CloseString" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SetNumberFormat" xml:space="preserve">
+    <value>Set {0}</value>
+  </data>
+  <data name="MarkSetDone" xml:space="preserve">
+    <value>Mark set as done</value>
+  </data>
 </root>

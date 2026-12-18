@@ -22,6 +22,12 @@ public partial class SuperSetControl : ContentView
         Unloaded += (_, _) => TrackItems(null);
     }
 
+    /// <summary>The user wants to see how the current exercise is done.</summary>
+    public event EventHandler<ImplementTrainingExerciseViewModel>? InstructionsRequested;
+
+    /// <summary>The user wants to change a set of the current exercise.</summary>
+    public event EventHandler<SetEditRequest>? SetEditRequested;
+
     #region Properties
 
     public static readonly BindableProperty SuperSetItemsProperty =
@@ -172,6 +178,16 @@ public partial class SuperSetControl : ContentView
             Select(item);
         }
     }
+
+    private void OnHowToDoItTapped(object sender, TappedEventArgs e)
+    {
+        if (CurrentItem == null)
+            return;
+
+        InstructionsRequested?.Invoke(this, CurrentItem);
+    }
+
+    private void OnSetEditRequested(object sender, SetEditRequest e) => SetEditRequested?.Invoke(this, e);
 
     private void OnSetFinished(object sender, WeightAndRepsViewModel set)
     {

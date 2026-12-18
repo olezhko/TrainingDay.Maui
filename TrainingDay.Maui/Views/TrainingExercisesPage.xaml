@@ -12,7 +12,7 @@
         <Grid Style="{StaticResource PageTitleViewStyle}" ColumnDefinitions="*,auto, auto">
             <Label Style="{StaticResource PageTitleStyle}" Grid.Column="0" Text="{x:Static resx:AppResources.TrainingString}"/>
 
-            <ImageButton Style="{StaticResource HeaderIconButtonStyle}" Grid.Column="1" Source="add_empty.png" Command="{Binding AddExercisesCommand}"
+            <ImageButton Style="{StaticResource HeaderIconButtonStyle}" Grid.Column="1" Source="add.png" Command="{Binding AddExercisesCommand}"
                          SemanticProperties.Description="{x:Static resx:AppResources.AddExercisesString}"
                          ToolTipProperties.Text="{x:Static resx:AppResources.AddExercisesString}">
                 <ImageButton.Behaviors>
@@ -113,7 +113,7 @@
                                 </FlexLayout>
                             </VerticalStackLayout>
 
-                            <ImageButton Grid.Column="2" WidthRequest="30" HeightRequest="30" Padding="0" HorizontalOptions="Center" VerticalOptions="Center" Source="close.png" 
+                            <ImageButton Grid.Column="2" WidthRequest="44" HeightRequest="44" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Source="close.png" 
                                              Command="{Binding DeleteExerciseCommand, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}" CommandParameter="{Binding }" BackgroundColor="Transparent" 
                                              IsVisible="{Binding IsCheckBoxVisible,Converter={StaticResource InvertedBoolConverter}}">
                                 <ImageButton.Behaviors>
@@ -151,12 +151,12 @@
             </VisualStateManager.VisualStateGroups>
 
             <Button x:Name="MakeTrainingButton" Margin="0,5,0,0" CornerRadius="20" Text="{x:Static resx:AppResources.MakeTrainingString}" Command="{Binding MakeTrainingCommand}" 
-                    TextColor="White" FontSize="Body" />
+                    FontSize="Body" />
 
             <Grid x:Name="ExerciseActionGrid" HorizontalOptions="Fill" ColumnSpacing="5" Margin="5,0" ColumnDefinitions="*,*">
                 <Button Grid.Column="0" CornerRadius="20" Text="{x:Static resx:AppResources.CancelString}" Command="{Binding CancelActionCommand}" HorizontalOptions="Fill"
-                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
-                        BackgroundColor="Transparent" BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" BorderWidth="1"/>
+                        TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"
+                        BackgroundColor="Transparent" BorderColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" BorderWidth="1"/>
                 <Button Grid.Column="1" CornerRadius="20" Text="{Binding ExerciseActionString}" Command="{Binding StartActionCommand}" HorizontalOptions="Fill" Style="{StaticResource ActionButton}"/>
             </Grid>
         </Grid>
