@@ -2823,5 +2823,698 @@ namespace TrainingDay.Maui.Resources.Strings {
                 return ResourceManager.GetString("YesString", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A gentle first full-body workout in the gym, mostly on machines..
+        /// </summary>
+        internal static string PreparedInfoTrainingForBeginners {
+            get {
+                return ResourceManager.GetString("PreparedInfoTrainingForBeginners", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wakes up the whole body in about 15 minutes..
+        /// </summary>
+        internal static string PreparedInfoMorningWorkout {
+            get {
+                return ResourceManager.GetString("PreparedInfoMorningWorkout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bodyweight exercises that challenge the whole body..
+        /// </summary>
+        internal static string PreparedInfoFitness {
+            get {
+                return ResourceManager.GetString("PreparedInfoFitness", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Simple moves that raise your heart rate, no machines needed..
+        /// </summary>
+        internal static string PreparedInfoCardio {
+            get {
+                return ResourceManager.GetString("PreparedInfoCardio", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Focused abs training in the gym..
+        /// </summary>
+        internal static string PreparedInfoNiceStomach {
+            get {
+                return ResourceManager.GetString("PreparedInfoNiceStomach", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The whole body at home, with nothing but some floor space..
+        /// </summary>
+        internal static string PreparedInfoHome {
+            get {
+                return ResourceManager.GetString("PreparedInfoHome", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Presses and raises for all three parts of the shoulders..
+        /// </summary>
+        internal static string PreparedInfoWideShoulders {
+            get {
+                return ResourceManager.GetString("PreparedInfoWideShoulders", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pull-ups and rows for a wide, thick back..
+        /// </summary>
+        internal static string PreparedInfoBackReady {
+            get {
+                return ResourceManager.GetString("PreparedInfoBackReady", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Chest, back, shoulders and arms in one workout..
+        /// </summary>
+        internal static string PreparedInfoMaximumUpperBody {
+            get {
+                return ResourceManager.GetString("PreparedInfoMaximumUpperBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Biceps and triceps in turn, so one rests while the other works..
+        /// </summary>
+        internal static string PreparedInfoArmsStrength {
+            get {
+                return ResourceManager.GetString("PreparedInfoArmsStrength", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Squats, deadlifts and machines for strong legs..
+        /// </summary>
+        internal static string PreparedInfoFootTraining {
+            get {
+                return ResourceManager.GetString("PreparedInfoFootTraining", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Three supersets that pair biceps with triceps..
+        /// </summary>
+        internal static string PreparedInfoBicepsTricepsSuperSet {
+            get {
+                return ResourceManager.GetString("PreparedInfoBicepsTricepsSuperSet", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Barbell strength basics.
+        /// </summary>
+        internal static string PreparedBarbellStrength {
+            get {
+                return ResourceManager.GetString("PreparedBarbellStrength", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Four big barbell lifts, five sets each..
+        /// </summary>
+        internal static string PreparedInfoBarbellStrength {
+            get {
+                return ResourceManager.GetString("PreparedInfoBarbellStrength", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Push day.
+        /// </summary>
+        internal static string PreparedPushDay {
+            get {
+                return ResourceManager.GetString("PreparedPushDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Chest, shoulders and triceps. Combine it with Pull day and a leg workout..
+        /// </summary>
+        internal static string PreparedInfoPushDay {
+            get {
+                return ResourceManager.GetString("PreparedInfoPushDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pull day.
+        /// </summary>
+        internal static string PreparedPullDay {
+            get {
+                return ResourceManager.GetString("PreparedPullDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Back, rear shoulders and biceps. Combine it with Push day and a leg workout..
+        /// </summary>
+        internal static string PreparedInfoPullDay {
+            get {
+                return ResourceManager.GetString("PreparedInfoPullDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Strong chest.
+        /// </summary>
+        internal static string PreparedChest {
+            get {
+                return ResourceManager.GetString("PreparedChest", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Presses and flyes for the whole chest..
+        /// </summary>
+        internal static string PreparedInfoChest {
+            get {
+                return ResourceManager.GetString("PreparedInfoChest", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Glutes in the gym.
+        /// </summary>
+        internal static string PreparedGlutesGym {
+            get {
+                return ResourceManager.GetString("PreparedGlutesGym", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hip thrusts, split squats and deadlifts for the glutes..
+        /// </summary>
+        internal static string PreparedInfoGlutesGym {
+            get {
+                return ResourceManager.GetString("PreparedInfoGlutesGym", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Machines only: full body.
+        /// </summary>
+        internal static string PreparedMachinesFullBody {
+            get {
+                return ResourceManager.GetString("PreparedMachinesFullBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Guided movements for the whole body, easy to learn..
+        /// </summary>
+        internal static string PreparedInfoMachinesFullBody {
+            get {
+                return ResourceManager.GetString("PreparedInfoMachinesFullBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dumbbells: full body.
+        /// </summary>
+        internal static string PreparedDumbbellsFullBody {
+            get {
+                return ResourceManager.GetString("PreparedDumbbellsFullBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The whole body with a pair of dumbbells, no bench needed..
+        /// </summary>
+        internal static string PreparedInfoDumbbellsFullBody {
+            get {
+                return ResourceManager.GetString("PreparedInfoDumbbellsFullBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dumbbells and bench: upper body.
+        /// </summary>
+        internal static string PreparedDumbbellsUpperBody {
+            get {
+                return ResourceManager.GetString("PreparedDumbbellsUpperBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A complete upper-body workout for a home gym..
+        /// </summary>
+        internal static string PreparedInfoDumbbellsUpperBody {
+            get {
+                return ResourceManager.GetString("PreparedInfoDumbbellsUpperBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Band: full body.
+        /// </summary>
+        internal static string PreparedBandFullBody {
+            get {
+                return ResourceManager.GetString("PreparedBandFullBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The whole body with one resistance band, also good for travel..
+        /// </summary>
+        internal static string PreparedInfoBandFullBody {
+            get {
+                return ResourceManager.GetString("PreparedInfoBandFullBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Band: glutes.
+        /// </summary>
+        internal static string PreparedBandGlutes {
+            get {
+                return ResourceManager.GetString("PreparedBandGlutes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Glute exercises with a resistance band..
+        /// </summary>
+        internal static string PreparedInfoBandGlutes {
+            get {
+                return ResourceManager.GetString("PreparedInfoBandGlutes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Glutes and legs at home.
+        /// </summary>
+        internal static string PreparedHomeGlutes {
+            get {
+                return ResourceManager.GetString("PreparedHomeGlutes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lunges, squats and bridges without equipment..
+        /// </summary>
+        internal static string PreparedInfoHomeGlutes {
+            get {
+                return ResourceManager.GetString("PreparedInfoHomeGlutes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abs at home.
+        /// </summary>
+        internal static string PreparedHomeAbs {
+            get {
+                return ResourceManager.GetString("PreparedHomeAbs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Seven exercises for the abs, on the floor and without equipment..
+        /// </summary>
+        internal static string PreparedInfoHomeAbs {
+            get {
+                return ResourceManager.GetString("PreparedInfoHomeAbs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HIIT without equipment.
+        /// </summary>
+        internal static string PreparedHiit {
+            get {
+                return ResourceManager.GetString("PreparedHiit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Short and intense, with many jumps..
+        /// </summary>
+        internal static string PreparedInfoHiit {
+            get {
+                return ResourceManager.GetString("PreparedInfoHiit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Cardio machines.
+        /// </summary>
+        internal static string PreparedCardioMachines {
+            get {
+                return ResourceManager.GetString("PreparedCardioMachines", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bike, elliptical and rowing machine, easy on the joints..
+        /// </summary>
+        internal static string PreparedInfoCardioMachines {
+            get {
+                return ResourceManager.GetString("PreparedInfoCardioMachines", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Street workout.
+        /// </summary>
+        internal static string PreparedStreetWorkout {
+            get {
+                return ResourceManager.GetString("PreparedStreetWorkout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pull-ups, push-ups and leg raises. All you need is a bar..
+        /// </summary>
+        internal static string PreparedInfoStreetWorkout {
+            get {
+                return ResourceManager.GetString("PreparedInfoStreetWorkout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gentle start with a chair.
+        /// </summary>
+        internal static string PreparedGentleStart {
+            get {
+                return ResourceManager.GetString("PreparedGentleStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Easy exercises and balance, with a chair and a wall for support..
+        /// </summary>
+        internal static string PreparedInfoGentleStart {
+            get {
+                return ResourceManager.GetString("PreparedInfoGentleStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stretch and recovery.
+        /// </summary>
+        internal static string PreparedStretch {
+            get {
+                return ResourceManager.GetString("PreparedStretch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Loosens shoulders, back and legs, good on a rest day..
+        /// </summary>
+        internal static string PreparedInfoStretch {
+            get {
+                return ResourceManager.GetString("PreparedInfoStretch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Core and posture.
+        /// </summary>
+        internal static string PreparedCorePosture {
+            get {
+                return ResourceManager.GetString("PreparedCorePosture", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Calm exercises for the deep core and back muscles..
+        /// </summary>
+        internal static string PreparedInfoCorePosture {
+            get {
+                return ResourceManager.GetString("PreparedInfoCorePosture", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        internal static string PreparedGoalAll {
+            get {
+                return ResourceManager.GetString("PreparedGoalAll", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Strength &amp; muscle.
+        /// </summary>
+        internal static string PreparedGoalStrength {
+            get {
+                return ResourceManager.GetString("PreparedGoalStrength", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to General fitness.
+        /// </summary>
+        internal static string PreparedGoalFitness {
+            get {
+                return ResourceManager.GetString("PreparedGoalFitness", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fat loss &amp; cardio.
+        /// </summary>
+        internal static string PreparedGoalCardio {
+            get {
+                return ResourceManager.GetString("PreparedGoalCardio", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mobility &amp; recovery.
+        /// </summary>
+        internal static string PreparedGoalMobility {
+            get {
+                return ResourceManager.GetString("PreparedGoalMobility", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Equipment I have.
+        /// </summary>
+        internal static string EquipmentOwnedString {
+            get {
+                return ResourceManager.GetString("EquipmentOwnedString", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dumbbells.
+        /// </summary>
+        internal static string EquipmentDumbbells {
+            get {
+                return ResourceManager.GetString("EquipmentDumbbells", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bench.
+        /// </summary>
+        internal static string EquipmentBench {
+            get {
+                return ResourceManager.GetString("EquipmentBench", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Machines.
+        /// </summary>
+        internal static string EquipmentMachines {
+            get {
+                return ResourceManager.GetString("EquipmentMachines", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pull-up bar.
+        /// </summary>
+        internal static string EquipmentPullUpBar {
+            get {
+                return ResourceManager.GetString("EquipmentPullUpBar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gym.
+        /// </summary>
+        internal static string EquipmentGym {
+            get {
+                return ResourceManager.GetString("EquipmentGym", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Length.
+        /// </summary>
+        internal static string WorkoutLengthString {
+            get {
+                return ResourceManager.GetString("WorkoutLengthString", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Up to 20 min.
+        /// </summary>
+        internal static string WorkoutLengthShort {
+            get {
+                return ResourceManager.GetString("WorkoutLengthShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 20–45 min.
+        /// </summary>
+        internal static string WorkoutLengthMedium {
+            get {
+                return ResourceManager.GetString("WorkoutLengthMedium", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Over 45 min.
+        /// </summary>
+        internal static string WorkoutLengthLong {
+            get {
+                return ResourceManager.GetString("WorkoutLengthLong", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ~{0} min.
+        /// </summary>
+        internal static string WorkoutMinutesFormat {
+            get {
+                return ResourceManager.GetString("WorkoutMinutesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Level.
+        /// </summary>
+        internal static string WorkoutLevelString {
+            get {
+                return ResourceManager.GetString("WorkoutLevelString", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beginner.
+        /// </summary>
+        internal static string WorkoutLevelBeginner {
+            get {
+                return ResourceManager.GetString("WorkoutLevelBeginner", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Intermediate.
+        /// </summary>
+        internal static string WorkoutLevelIntermediate {
+            get {
+                return ResourceManager.GetString("WorkoutLevelIntermediate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced.
+        /// </summary>
+        internal static string WorkoutLevelAdvanced {
+            get {
+                return ResourceManager.GetString("WorkoutLevelAdvanced", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Full body.
+        /// </summary>
+        internal static string MuscleTargetFullBody {
+            get {
+                return ResourceManager.GetString("MuscleTargetFullBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show {0} workout.
+        /// </summary>
+        internal static string ShowWorkoutsOne {
+            get {
+                return ResourceManager.GetString("ShowWorkoutsOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show {0} workouts.
+        /// </summary>
+        internal static string ShowWorkoutsFew {
+            get {
+                return ResourceManager.GetString("ShowWorkoutsFew", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show {0} workouts.
+        /// </summary>
+        internal static string ShowWorkoutsMany {
+            get {
+                return ResourceManager.GetString("ShowWorkoutsMany", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No workouts match your filters.
+        /// </summary>
+        internal static string NoWorkoutsFound {
+            get {
+                return ResourceManager.GetString("NoWorkoutsFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset filters.
+        /// </summary>
+        internal static string ResetFilters {
+            get {
+                return ResourceManager.GetString("ResetFilters", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Add to my trainings.
+        /// </summary>
+        internal static string AddToMyTrainings {
+            get {
+                return ResourceManager.GetString("AddToMyTrainings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weights are a suggestion. Adjust them to your level..
+        /// </summary>
+        internal static string SuggestedWeightsHint {
+            get {
+                return ResourceManager.GetString("SuggestedWeightsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, selected.
+        /// </summary>
+        internal static string SelectedStateFormat {
+            get {
+                return ResourceManager.GetString("SelectedStateFormat", resourceCulture);
+            }
+        }
     }
 }

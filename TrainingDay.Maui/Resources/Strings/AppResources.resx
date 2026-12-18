@@ -364,7 +364,7 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>Strong arms</value>
   </data>
   <data name="PreparedBackReady" xml:space="preserve">
-    <value>Strong and embossed back</value>
+    <value>Strong back</value>
   </data>
   <data name="PreparedCardioString" xml:space="preserve">
     <value>Cardio</value>
@@ -373,7 +373,7 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>Fitness</value>
   </data>
   <data name="PreparedHomeString" xml:space="preserve">
-    <value>Without Inventory</value>
+    <value>No equipment: full body</value>
   </data>
   <data name="PreparedMaximumUpperBody" xml:space="preserve">
     <value>Maximum Upper Body</value>
@@ -1061,5 +1061,236 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   </data>
   <data name="MarkSetDone" xml:space="preserve">
     <value>Mark set as done</value>
+  </data>
+  <data name="PreparedInfoTrainingForBeginners" xml:space="preserve">
+    <value>A gentle first full-body workout in the gym, mostly on machines.</value>
+  </data>
+  <data name="PreparedInfoMorningWorkout" xml:space="preserve">
+    <value>Wakes up the whole body in about 15 minutes.</value>
+  </data>
+  <data name="PreparedInfoFitness" xml:space="preserve">
+    <value>Bodyweight exercises that challenge the whole body.</value>
+  </data>
+  <data name="PreparedInfoCardio" xml:space="preserve">
+    <value>Simple moves that raise your heart rate, no machines needed.</value>
+  </data>
+  <data name="PreparedInfoNiceStomach" xml:space="preserve">
+    <value>Focused abs training in the gym.</value>
+  </data>
+  <data name="PreparedInfoHome" xml:space="preserve">
+    <value>The whole body at home, with nothing but some floor space.</value>
+  </data>
+  <data name="PreparedInfoWideShoulders" xml:space="preserve">
+    <value>Presses and raises for all three parts of the shoulders.</value>
+  </data>
+  <data name="PreparedInfoBackReady" xml:space="preserve">
+    <value>Pull-ups and rows for a wide, thick back.</value>
+  </data>
+  <data name="PreparedInfoMaximumUpperBody" xml:space="preserve">
+    <value>Chest, back, shoulders and arms in one workout.</value>
+  </data>
+  <data name="PreparedInfoArmsStrength" xml:space="preserve">
+    <value>Biceps and triceps in turn, so one rests while the other works.</value>
+  </data>
+  <data name="PreparedInfoFootTraining" xml:space="preserve">
+    <value>Squats, deadlifts and machines for strong legs.</value>
+  </data>
+  <data name="PreparedInfoBicepsTricepsSuperSet" xml:space="preserve">
+    <value>Three supersets that pair biceps with triceps.</value>
+  </data>
+  <data name="PreparedBarbellStrength" xml:space="preserve">
+    <value>Barbell strength basics</value>
+  </data>
+  <data name="PreparedInfoBarbellStrength" xml:space="preserve">
+    <value>Four big barbell lifts, five sets each.</value>
+  </data>
+  <data name="PreparedPushDay" xml:space="preserve">
+    <value>Push day</value>
+  </data>
+  <data name="PreparedInfoPushDay" xml:space="preserve">
+    <value>Chest, shoulders and triceps. Combine it with Pull day and a leg workout.</value>
+  </data>
+  <data name="PreparedPullDay" xml:space="preserve">
+    <value>Pull day</value>
+  </data>
+  <data name="PreparedInfoPullDay" xml:space="preserve">
+    <value>Back, rear shoulders and biceps. Combine it with Push day and a leg workout.</value>
+  </data>
+  <data name="PreparedChest" xml:space="preserve">
+    <value>Strong chest</value>
+  </data>
+  <data name="PreparedInfoChest" xml:space="preserve">
+    <value>Presses and flyes for the whole chest.</value>
+  </data>
+  <data name="PreparedGlutesGym" xml:space="preserve">
+    <value>Glutes in the gym</value>
+  </data>
+  <data name="PreparedInfoGlutesGym" xml:space="preserve">
+    <value>Hip thrusts, split squats and deadlifts for the glutes.</value>
+  </data>
+  <data name="PreparedMachinesFullBody" xml:space="preserve">
+    <value>Machines only: full body</value>
+  </data>
+  <data name="PreparedInfoMachinesFullBody" xml:space="preserve">
+    <value>Guided movements for the whole body, easy to learn.</value>
+  </data>
+  <data name="PreparedDumbbellsFullBody" xml:space="preserve">
+    <value>Dumbbells: full body</value>
+  </data>
+  <data name="PreparedInfoDumbbellsFullBody" xml:space="preserve">
+    <value>The whole body with a pair of dumbbells, no bench needed.</value>
+  </data>
+  <data name="PreparedDumbbellsUpperBody" xml:space="preserve">
+    <value>Dumbbells and bench: upper body</value>
+  </data>
+  <data name="PreparedInfoDumbbellsUpperBody" xml:space="preserve">
+    <value>A complete upper-body workout for a home gym.</value>
+  </data>
+  <data name="PreparedBandFullBody" xml:space="preserve">
+    <value>Band: full body</value>
+  </data>
+  <data name="PreparedInfoBandFullBody" xml:space="preserve">
+    <value>The whole body with one resistance band, also good for travel.</value>
+  </data>
+  <data name="PreparedBandGlutes" xml:space="preserve">
+    <value>Band: glutes</value>
+  </data>
+  <data name="PreparedInfoBandGlutes" xml:space="preserve">
+    <value>Glute exercises with a resistance band.</value>
+  </data>
+  <data name="PreparedHomeGlutes" xml:space="preserve">
+    <value>Glutes and legs at home</value>
+  </data>
+  <data name="PreparedInfoHomeGlutes" xml:space="preserve">
+    <value>Lunges, squats and bridges without equipment.</value>
+  </data>
+  <data name="PreparedHomeAbs" xml:space="preserve">
+    <value>Abs at home</value>
+  </data>
+  <data name="PreparedInfoHomeAbs" xml:space="preserve">
+    <value>Seven exercises for the abs, on the floor and without equipment.</value>
+  </data>
+  <data name="PreparedHiit" xml:space="preserve">
+    <value>HIIT without equipment</value>
+  </data>
+  <data name="PreparedInfoHiit" xml:space="preserve">
+    <value>Short and intense, with many jumps.</value>
+  </data>
+  <data name="PreparedCardioMachines" xml:space="preserve">
+    <value>Cardio machines</value>
+  </data>
+  <data name="PreparedInfoCardioMachines" xml:space="preserve">
+    <value>Bike, elliptical and rowing machine, easy on the joints.</value>
+  </data>
+  <data name="PreparedStreetWorkout" xml:space="preserve">
+    <value>Street workout</value>
+  </data>
+  <data name="PreparedInfoStreetWorkout" xml:space="preserve">
+    <value>Pull-ups, push-ups and leg raises. All you need is a bar.</value>
+  </data>
+  <data name="PreparedGentleStart" xml:space="preserve">
+    <value>Gentle start with a chair</value>
+  </data>
+  <data name="PreparedInfoGentleStart" xml:space="preserve">
+    <value>Easy exercises and balance, with a chair and a wall for support.</value>
+  </data>
+  <data name="PreparedStretch" xml:space="preserve">
+    <value>Stretch and recovery</value>
+  </data>
+  <data name="PreparedInfoStretch" xml:space="preserve">
+    <value>Loosens shoulders, back and legs, good on a rest day.</value>
+  </data>
+  <data name="PreparedCorePosture" xml:space="preserve">
+    <value>Core and posture</value>
+  </data>
+  <data name="PreparedInfoCorePosture" xml:space="preserve">
+    <value>Calm exercises for the deep core and back muscles.</value>
+  </data>
+  <data name="PreparedGoalAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="PreparedGoalStrength" xml:space="preserve">
+    <value>Strength &amp; muscle</value>
+  </data>
+  <data name="PreparedGoalFitness" xml:space="preserve">
+    <value>General fitness</value>
+  </data>
+  <data name="PreparedGoalCardio" xml:space="preserve">
+    <value>Fat loss &amp; cardio</value>
+  </data>
+  <data name="PreparedGoalMobility" xml:space="preserve">
+    <value>Mobility &amp; recovery</value>
+  </data>
+  <data name="EquipmentOwnedString" xml:space="preserve">
+    <value>Equipment I have</value>
+  </data>
+  <data name="EquipmentDumbbells" xml:space="preserve">
+    <value>Dumbbells</value>
+  </data>
+  <data name="EquipmentBench" xml:space="preserve">
+    <value>Bench</value>
+  </data>
+  <data name="EquipmentMachines" xml:space="preserve">
+    <value>Machines</value>
+  </data>
+  <data name="EquipmentPullUpBar" xml:space="preserve">
+    <value>Pull-up bar</value>
+  </data>
+  <data name="EquipmentGym" xml:space="preserve">
+    <value>Gym</value>
+  </data>
+  <data name="WorkoutLengthString" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="WorkoutLengthShort" xml:space="preserve">
+    <value>Up to 20 min</value>
+  </data>
+  <data name="WorkoutLengthMedium" xml:space="preserve">
+    <value>20–45 min</value>
+  </data>
+  <data name="WorkoutLengthLong" xml:space="preserve">
+    <value>Over 45 min</value>
+  </data>
+  <data name="WorkoutMinutesFormat" xml:space="preserve">
+    <value>~{0} min</value>
+  </data>
+  <data name="WorkoutLevelString" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="WorkoutLevelBeginner" xml:space="preserve">
+    <value>Beginner</value>
+  </data>
+  <data name="WorkoutLevelIntermediate" xml:space="preserve">
+    <value>Intermediate</value>
+  </data>
+  <data name="WorkoutLevelAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="MuscleTargetFullBody" xml:space="preserve">
+    <value>Full body</value>
+  </data>
+  <data name="ShowWorkoutsOne" xml:space="preserve">
+    <value>Show {0} workout</value>
+  </data>
+  <data name="ShowWorkoutsFew" xml:space="preserve">
+    <value>Show {0} workouts</value>
+  </data>
+  <data name="ShowWorkoutsMany" xml:space="preserve">
+    <value>Show {0} workouts</value>
+  </data>
+  <data name="NoWorkoutsFound" xml:space="preserve">
+    <value>No workouts match your filters</value>
+  </data>
+  <data name="ResetFilters" xml:space="preserve">
+    <value>Reset filters</value>
+  </data>
+  <data name="AddToMyTrainings" xml:space="preserve">
+    <value>Add to my trainings</value>
+  </data>
+  <data name="SuggestedWeightsHint" xml:space="preserve">
+    <value>Weights are a suggestion. Adjust them to your level.</value>
+  </data>
+  <data name="SelectedStateFormat" xml:space="preserve">
+    <value>{0}, selected</value>
   </data>
 </root>

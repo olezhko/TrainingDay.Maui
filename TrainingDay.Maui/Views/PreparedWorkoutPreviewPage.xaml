@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:TrainingDay.Maui.ViewModels.Pages"
+             xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels"
+             xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
+             xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
+             x:Class="TrainingDay.Maui.Views.PreparedWorkoutPreviewPage"
+             x:DataType="pages:PreparedWorkoutPreviewPageViewModel"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Dark={StaticResource ContentPageBackgroundColor}, Light={StaticResource ContentPageBackgroundColorLight}}">
+
+    <Shell.TitleView>
+        <Grid Style="{StaticResource PageTitleViewStyle}">
+            <Label Style="{StaticResource PageTitleStyle}" Text="{x:Static resx:AppResources.TrainingString}"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Exercises}" Margin="10,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <VerticalStackLayout Spacing="8" Padding="0,10">
+                    <Border HeightRequest="200" Padding="0" Stroke="Transparent" StrokeShape="RoundRectangle 20">
+                        <Image Aspect="AspectFill" Source="{Binding Image}"/>
+                    </Border>
+                    <Label Text="{Binding Name}" FontSize="20" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1"/>
+                    <Label Text="{Binding Description}" FontSize="15"/>
+                    <Label Text="{Binding Facts}" FontSize="15" FontAttributes="Bold"/>
+                    <Label FontSize="14">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{x:Static resx:AppResources.EquipmentString}" FontAttributes="Bold"/>
+                                <Span Text=": "/>
+                                <Span Text="{Binding EquipmentText}"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label FontSize="14" IsVisible="{Binding TargetsText, Converter={StaticResource IsStringNotNullOrEmptyConverter}}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{x:Static resx:AppResources.TargetMuscles}" FontAttributes="Bold"/>
+                                <Span Text=": "/>
+                                <Span Text="{Binding TargetsText}"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label Text="{x:Static resx:AppResources.ExercisesString}" FontSize="18" FontAttributes="Bold" Margin="0,8,0,0"
+                           SemanticProperties.HeadingLevel="Level2"/>
+                    <Label Text="{x:Static resx:AppResources.SuggestedWeightsHint}" FontSize="13" IsVisible="{Binding HasSuggestedWeights}"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.Footer>
+                <ContentView HeightRequest="10"/>
+            </CollectionView.Footer>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:PreparedWorkoutExerciseViewModel">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding SuperSetTitle}" FontSize="13" FontAttributes="Bold" Margin="4,4,0,0"
+                               TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"
+                               IsVisible="{Binding SuperSetTitle, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
+                        <Border Style="{StaticResource BorderCellStyle}">
+                            <Grid ColumnDefinitions="Auto,70,*" ColumnSpacing="10">
+                                <!-- Marks exercises of a superset -->
+                                <BoxView IsVisible="{Binding IsInSuperSet}" WidthRequest="4" CornerRadius="2"
+                                         Color="{StaticResource Main}" BackgroundColor="Transparent"/>
+                                <Border Grid.Column="1" StrokeShape="RoundRectangle 10" Stroke="Transparent" Padding="5" BackgroundColor="White"
+                                        VerticalOptions="Center">
+                                    <controls:ImageCache HeightRequest="60" WidthRequest="60" CodeNum="{Binding CodeNum}" ExerciseId="{Binding ExerciseId}"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" MaxLines="3" LineBreakMode="TailTruncation"/>
+                                    <Label Text="{Binding SetsText}" FontSize="14"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Margin="10,5,10,10" Style="{StaticResource ActionButton}" CornerRadius="20" FontSize="Body"
+                Text="{x:Static resx:AppResources.AddToMyTrainings}" Command="{Binding AddCommand}"/>
+    </Grid>
+</ContentPage>

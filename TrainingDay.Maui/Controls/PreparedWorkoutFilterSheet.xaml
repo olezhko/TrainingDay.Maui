@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls:BottomSheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
+             xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels"
+             x:Class="TrainingDay.Maui.Controls.PreparedWorkoutFilterSheet"
+             x:DataType="viewModels:PreparedWorkoutFilterViewModel">
+    <controls:BottomSheet.Resources>
+        <Style TargetType="Label" x:Key="FilterSectionStyle">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+            <Setter Property="SemanticProperties.HeadingLevel" Value="Level2"/>
+        </Style>
+    </controls:BottomSheet.Resources>
+    <Grid SafeAreaEdges="None">
+        <BoxView Color="#99000000" BackgroundColor="Transparent" AutomationProperties.IsInAccessibleTree="False">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Backdrop_Tapped"/>
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border VerticalOptions="End" StrokeShape="RoundRectangle 20,20,0,0" Stroke="Transparent"
+                BackgroundColor="{AppThemeBinding Light={StaticResource ContentPageBackgroundColorLight}, Dark={StaticResource ContentPageBackgroundColor}}">
+            <VerticalStackLayout SafeAreaEdges="Container,None,Container,Container" Padding="16,8,16,16" Spacing="8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="{x:Static resx:AppResources.FilterString}" FontSize="18" FontAttributes="Bold" VerticalOptions="Center"
+                           SemanticProperties.HeadingLevel="Level1"/>
+                    <ImageButton Grid.Column="1" Source="close.png" Style="{StaticResource HeaderIconButtonStyle}"
+                                 Clicked="CloseButton_Clicked" SemanticProperties.Description="{x:Static resx:AppResources.CloseString}">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        </ImageButton.Behaviors>
+                    </ImageButton>
+                </Grid>
+
+                <ScrollView x:Name="ContentScroll">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{x:Static resx:AppResources.EquipmentOwnedString}" Style="{StaticResource FilterSectionStyle}"/>
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Equipment}" BindableLayout.ItemTemplate="{StaticResource SelectableChipTemplate}" Wrap="Wrap"/>
+                        <Label Text="{x:Static resx:AppResources.WorkoutLengthString}" Style="{StaticResource FilterSectionStyle}"/>
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Lengths}" BindableLayout.ItemTemplate="{StaticResource SelectableChipTemplate}" Wrap="Wrap"/>
+                        <Label Text="{x:Static resx:AppResources.WorkoutLevelString}" Style="{StaticResource FilterSectionStyle}"/>
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Levels}" BindableLayout.ItemTemplate="{StaticResource SelectableChipTemplate}" Wrap="Wrap"/>
+                        <Label Text="{x:Static resx:AppResources.TargetMuscles}" Style="{StaticResource FilterSectionStyle}"/>
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Targets}" BindableLayout.ItemTemplate="{StaticResource SelectableChipTemplate}" Wrap="Wrap"/>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Button Text="{x:Static resx:AppResources.Reset}" Style="{StaticResource SecondActionButton}"
+                            Command="{Binding ResetCommand}" IsEnabled="{Binding HasSelection}"/>
+                    <Button Grid.Column="1" Text="{Binding ShowText}" Style="{StaticResource ActionButton}" Clicked="ShowButton_Clicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</controls:BottomSheet>

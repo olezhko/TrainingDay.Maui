@@ -349,7 +349,7 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
     <value>Braços fortes</value>
   </data>
   <data name="PreparedBackReady" xml:space="preserve">
-    <value>Costas fortes e definidas</value>
+    <value>Costas fortes</value>
   </data>
   <data name="PreparedCardioString" xml:space="preserve">
     <value>Cardio</value>
@@ -358,7 +358,7 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
     <value>Fitness</value>
   </data>
   <data name="PreparedHomeString" xml:space="preserve">
-    <value>Sem equipamento</value>
+    <value>Sem equipamento: corpo inteiro</value>
   </data>
   <data name="PreparedMaximumUpperBody" xml:space="preserve">
     <value>Parte superior máxima do corpo</value>
@@ -1046,5 +1046,236 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   </data>
   <data name="MarkSetDone" xml:space="preserve">
     <value>Marcar a série como concluída</value>
+  </data>
+  <data name="PreparedInfoTrainingForBeginners" xml:space="preserve">
+    <value>Um primeiro treino leve de corpo inteiro na academia, quase todo em máquinas.</value>
+  </data>
+  <data name="PreparedInfoMorningWorkout" xml:space="preserve">
+    <value>Desperta o corpo todo em cerca de 15 minutos.</value>
+  </data>
+  <data name="PreparedInfoFitness" xml:space="preserve">
+    <value>Exercícios com o peso do corpo que desafiam o corpo todo.</value>
+  </data>
+  <data name="PreparedInfoCardio" xml:space="preserve">
+    <value>Movimentos simples que aceleram o coração, sem máquinas.</value>
+  </data>
+  <data name="PreparedInfoNiceStomach" xml:space="preserve">
+    <value>Treino focado no abdômen na academia.</value>
+  </data>
+  <data name="PreparedInfoHome" xml:space="preserve">
+    <value>O corpo todo em casa, só com um pouco de espaço no chão.</value>
+  </data>
+  <data name="PreparedInfoWideShoulders" xml:space="preserve">
+    <value>Desenvolvimentos e elevações para as três partes do ombro.</value>
+  </data>
+  <data name="PreparedInfoBackReady" xml:space="preserve">
+    <value>Barras e remadas para costas largas e fortes.</value>
+  </data>
+  <data name="PreparedInfoMaximumUpperBody" xml:space="preserve">
+    <value>Peito, costas, ombros e braços em um só treino.</value>
+  </data>
+  <data name="PreparedInfoArmsStrength" xml:space="preserve">
+    <value>Bíceps e tríceps alternados: um trabalha enquanto o outro descansa.</value>
+  </data>
+  <data name="PreparedInfoFootTraining" xml:space="preserve">
+    <value>Agachamentos, levantamento terra e máquinas para pernas fortes.</value>
+  </data>
+  <data name="PreparedInfoBicepsTricepsSuperSet" xml:space="preserve">
+    <value>Três supersets que combinam bíceps e tríceps.</value>
+  </data>
+  <data name="PreparedBarbellStrength" xml:space="preserve">
+    <value>Força básica com barra</value>
+  </data>
+  <data name="PreparedInfoBarbellStrength" xml:space="preserve">
+    <value>Quatro grandes exercícios com barra, cinco séries cada.</value>
+  </data>
+  <data name="PreparedPushDay" xml:space="preserve">
+    <value>Dia de empurrar</value>
+  </data>
+  <data name="PreparedInfoPushDay" xml:space="preserve">
+    <value>Peito, ombros e tríceps. Combine com o dia de puxar e um treino de pernas.</value>
+  </data>
+  <data name="PreparedPullDay" xml:space="preserve">
+    <value>Dia de puxar</value>
+  </data>
+  <data name="PreparedInfoPullDay" xml:space="preserve">
+    <value>Costas, ombro posterior e bíceps. Combine com o dia de empurrar e um treino de pernas.</value>
+  </data>
+  <data name="PreparedChest" xml:space="preserve">
+    <value>Peito forte</value>
+  </data>
+  <data name="PreparedInfoChest" xml:space="preserve">
+    <value>Supinos e crucifixos para todo o peito.</value>
+  </data>
+  <data name="PreparedGlutesGym" xml:space="preserve">
+    <value>Glúteos na academia</value>
+  </data>
+  <data name="PreparedInfoGlutesGym" xml:space="preserve">
+    <value>Elevação pélvica, agachamento búlgaro e terra para os glúteos.</value>
+  </data>
+  <data name="PreparedMachinesFullBody" xml:space="preserve">
+    <value>Só máquinas: corpo inteiro</value>
+  </data>
+  <data name="PreparedInfoMachinesFullBody" xml:space="preserve">
+    <value>Movimentos guiados para o corpo todo, fáceis de aprender.</value>
+  </data>
+  <data name="PreparedDumbbellsFullBody" xml:space="preserve">
+    <value>Halteres: corpo inteiro</value>
+  </data>
+  <data name="PreparedInfoDumbbellsFullBody" xml:space="preserve">
+    <value>O corpo todo com um par de halteres, sem banco.</value>
+  </data>
+  <data name="PreparedDumbbellsUpperBody" xml:space="preserve">
+    <value>Halteres e banco: parte superior</value>
+  </data>
+  <data name="PreparedInfoDumbbellsUpperBody" xml:space="preserve">
+    <value>Um treino completo da parte superior para a academia em casa.</value>
+  </data>
+  <data name="PreparedBandFullBody" xml:space="preserve">
+    <value>Faixa: corpo inteiro</value>
+  </data>
+  <data name="PreparedInfoBandFullBody" xml:space="preserve">
+    <value>O corpo todo com uma faixa elástica, ótimo também para viagens.</value>
+  </data>
+  <data name="PreparedBandGlutes" xml:space="preserve">
+    <value>Faixa: glúteos</value>
+  </data>
+  <data name="PreparedInfoBandGlutes" xml:space="preserve">
+    <value>Exercícios de glúteos com faixa elástica.</value>
+  </data>
+  <data name="PreparedHomeGlutes" xml:space="preserve">
+    <value>Glúteos e pernas em casa</value>
+  </data>
+  <data name="PreparedInfoHomeGlutes" xml:space="preserve">
+    <value>Avanços, agachamentos e pontes sem equipamento.</value>
+  </data>
+  <data name="PreparedHomeAbs" xml:space="preserve">
+    <value>Abdômen em casa</value>
+  </data>
+  <data name="PreparedInfoHomeAbs" xml:space="preserve">
+    <value>Sete exercícios para o abdômen no chão, sem equipamento.</value>
+  </data>
+  <data name="PreparedHiit" xml:space="preserve">
+    <value>HIIT sem equipamento</value>
+  </data>
+  <data name="PreparedInfoHiit" xml:space="preserve">
+    <value>Curto e intenso, com muitos saltos.</value>
+  </data>
+  <data name="PreparedCardioMachines" xml:space="preserve">
+    <value>Máquinas de cardio</value>
+  </data>
+  <data name="PreparedInfoCardioMachines" xml:space="preserve">
+    <value>Bicicleta, elíptico e remo, com baixo impacto nas articulações.</value>
+  </data>
+  <data name="PreparedStreetWorkout" xml:space="preserve">
+    <value>Treino de rua</value>
+  </data>
+  <data name="PreparedInfoStreetWorkout" xml:space="preserve">
+    <value>Barras, flexões e elevações de pernas. Você só precisa de uma barra.</value>
+  </data>
+  <data name="PreparedGentleStart" xml:space="preserve">
+    <value>Começo suave com cadeira</value>
+  </data>
+  <data name="PreparedInfoGentleStart" xml:space="preserve">
+    <value>Exercícios fáceis e equilíbrio, com cadeira e parede como apoio.</value>
+  </data>
+  <data name="PreparedStretch" xml:space="preserve">
+    <value>Alongamento e recuperação</value>
+  </data>
+  <data name="PreparedInfoStretch" xml:space="preserve">
+    <value>Solta ombros, costas e pernas, bom para dias de descanso.</value>
+  </data>
+  <data name="PreparedCorePosture" xml:space="preserve">
+    <value>Core e postura</value>
+  </data>
+  <data name="PreparedInfoCorePosture" xml:space="preserve">
+    <value>Exercícios calmos para o core e os músculos das costas.</value>
+  </data>
+  <data name="PreparedGoalAll" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="PreparedGoalStrength" xml:space="preserve">
+    <value>Força e músculos</value>
+  </data>
+  <data name="PreparedGoalFitness" xml:space="preserve">
+    <value>Forma geral</value>
+  </data>
+  <data name="PreparedGoalCardio" xml:space="preserve">
+    <value>Perda de gordura e cardio</value>
+  </data>
+  <data name="PreparedGoalMobility" xml:space="preserve">
+    <value>Mobilidade e recuperação</value>
+  </data>
+  <data name="EquipmentOwnedString" xml:space="preserve">
+    <value>Equipamento que tenho</value>
+  </data>
+  <data name="EquipmentDumbbells" xml:space="preserve">
+    <value>Halteres</value>
+  </data>
+  <data name="EquipmentBench" xml:space="preserve">
+    <value>Banco</value>
+  </data>
+  <data name="EquipmentMachines" xml:space="preserve">
+    <value>Máquinas</value>
+  </data>
+  <data name="EquipmentPullUpBar" xml:space="preserve">
+    <value>Barra fixa</value>
+  </data>
+  <data name="EquipmentGym" xml:space="preserve">
+    <value>Academia</value>
+  </data>
+  <data name="WorkoutLengthString" xml:space="preserve">
+    <value>Duração</value>
+  </data>
+  <data name="WorkoutLengthShort" xml:space="preserve">
+    <value>Até 20 min</value>
+  </data>
+  <data name="WorkoutLengthMedium" xml:space="preserve">
+    <value>20–45 min</value>
+  </data>
+  <data name="WorkoutLengthLong" xml:space="preserve">
+    <value>Mais de 45 min</value>
+  </data>
+  <data name="WorkoutMinutesFormat" xml:space="preserve">
+    <value>~{0} min</value>
+  </data>
+  <data name="WorkoutLevelString" xml:space="preserve">
+    <value>Nível</value>
+  </data>
+  <data name="WorkoutLevelBeginner" xml:space="preserve">
+    <value>Iniciante</value>
+  </data>
+  <data name="WorkoutLevelIntermediate" xml:space="preserve">
+    <value>Intermediário</value>
+  </data>
+  <data name="WorkoutLevelAdvanced" xml:space="preserve">
+    <value>Avançado</value>
+  </data>
+  <data name="MuscleTargetFullBody" xml:space="preserve">
+    <value>Corpo inteiro</value>
+  </data>
+  <data name="ShowWorkoutsOne" xml:space="preserve">
+    <value>Mostrar {0} treino</value>
+  </data>
+  <data name="ShowWorkoutsFew" xml:space="preserve">
+    <value>Mostrar {0} treinos</value>
+  </data>
+  <data name="ShowWorkoutsMany" xml:space="preserve">
+    <value>Mostrar {0} treinos</value>
+  </data>
+  <data name="NoWorkoutsFound" xml:space="preserve">
+    <value>Nenhum treino corresponde aos seus filtros</value>
+  </data>
+  <data name="ResetFilters" xml:space="preserve">
+    <value>Redefinir filtros</value>
+  </data>
+  <data name="AddToMyTrainings" xml:space="preserve">
+    <value>Adicionar aos meus treinos</value>
+  </data>
+  <data name="SuggestedWeightsHint" xml:space="preserve">
+    <value>Os pesos são uma sugestão. Ajuste-os ao seu nível.</value>
+  </data>
+  <data name="SelectedStateFormat" xml:space="preserve">
+    <value>{0}, selecionado</value>
   </data>
 </root>

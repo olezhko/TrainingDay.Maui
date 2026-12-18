@@ -24,7 +24,7 @@ _Last rescan: 2026-10-31._ 140 items listed: ✅ 45 fixed, 🟡 4 partially fixe
 ### LM-02 — Mappers/TrainingExerciseMapper.cs:135
 `ToWeightAndRepsString(int tagsValue, ExerciseQueryResponse)` (moved here from `IWorkoutService.CreateWeightAndReps`) builds a throwaway `TrainingExerciseViewModel` just to serialize it; mixes tag branching, regex parsing, and JSON conversion. Its only caller is the now-unused `WorkoutService.CreateWorkoutAsync` (see DEAD-11).
 
-### LM-03 — ViewModels/Pages/PreparedTrainingsPageViewModel.cs:91-302
+### LM-03 — ViewModels/Pages/PreparedTrainingsPageViewModel.cs:91-302 — ✅ FIXED
 `FillTrainings()` — ~210 lines hardcoding 12 near-identical training templates via copy-pasted lambdas.
 
 ### LM-04 — ViewModels/Pages/WeightViewAndSetPageViewModel.cs:185-265
@@ -74,7 +74,7 @@ Owns CRUD for 10+ unrelated entities (exercises, trainings, weight notes, last-t
 ### GOD-05 — ViewModels/Pages/TrainingsPageViewModel.cs (1005 lines — grew from 546)
 Mixes training list loading/grouping, unfinished-workout recovery, weekly summary, group CRUD, duplicate/delete workflows, and action-sheet routing. (Firebase push-token registration has moved out.)
 
-### GOD-06 — ViewModels/Pages/PreparedTrainingsPageViewModel.cs (423 lines)
+### GOD-06 — ViewModels/Pages/PreparedTrainingsPageViewModel.cs (423 lines) — ✅ FIXED
 Combines 200+ lines of static training-template data with DB import/save logic in the same class.
 
 ### GOD-07 — Views/TrainingImplementPage.xaml.cs (695 lines, no ViewModel)

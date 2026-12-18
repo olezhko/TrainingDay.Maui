@@ -1,16 +1,19 @@
-﻿using TrainingDay.Maui.Models;
+using TrainingDay.Maui.Models.PreparedWorkouts;
 
 namespace TrainingDay.Maui.ViewModels;
 
-public sealed class PreparedTrainingViewModel : BaseViewModel
+/// <summary>Card of a prepared workout.</summary>
+public sealed class PreparedTrainingViewModel(PreparedWorkout workout)
 {
-    public required string Name { get; set; }
+    public PreparedWorkout Workout { get; } = workout;
 
-    public ImageSource TrainingImageUrl { get; set; }
+    public string Name { get; } = workout.Definition.Name;
 
-    public Action CreateTraining { get; set; }
+    public ImageSource Image { get; } = ImageSource.FromResource(workout.Definition.ImageResource, typeof(PreparedTrainingViewModel).Assembly);
 
-    public List<PreparedSuperSet> SuperSets { get; set; }
+    public string Facts { get; } = PreparedWorkoutFormatter.FormatFacts(workout.Definition);
 
-    public TrainingViewModel Training { get; set; }
+    public string EquipmentText { get; } = PreparedWorkoutFormatter.FormatEquipmentShort(workout.Equipment);
+
+    public string AccessibleText => $"{Name}, {Facts}, {EquipmentText}";
 }

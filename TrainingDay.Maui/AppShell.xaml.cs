@@ -14,6 +14,7 @@ namespace TrainingDay.Maui
             Routing.RegisterRoute(nameof(TrainingImplementPage), typeof(TrainingImplementPage));
             Routing.RegisterRoute(nameof(HistoryTrainingPage), typeof(HistoryTrainingPage));
             Routing.RegisterRoute(nameof(PreparedTrainingsPage), typeof(PreparedTrainingsPage));
+            Routing.RegisterRoute(nameof(PreparedWorkoutPreviewPage), typeof(PreparedWorkoutPreviewPage));
             Routing.RegisterRoute(nameof(WorkoutQuestinariumPage), typeof(WorkoutQuestinariumPage));
 
             Routing.RegisterRoute(nameof(WeightViewAndSetPage), typeof(WeightViewAndSetPage));

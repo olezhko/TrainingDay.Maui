@@ -270,7 +270,7 @@ Same anti-pattern as the fixed VM-07:
 **Fix:** `_cmd ??= new ...` or initialize in constructor.
 **Progress:** WeightViewAndSetPageViewModel, HistoryTrainingPageViewModel, SocialWorkoutsPageViewModel, TrainingsPageViewModel, SuperSetControl and TrainingImplementPage now create their commands once.
 
-### 🆕 VM-21 — PreparedTrainingsPageViewModel.cs:90
+### ✅ VM-21 — PreparedTrainingsPageViewModel.cs — FIXED
 `FillTrainings()` now runs on every `OnAppearing`. Each run re-reads the full `Exercises` table and rebuilds 12 template VMs + 12 embedded `ImageSource`s. The collection is then assigned without raising `PropertyChanged`.
 **Fix:** Build once (lazy) and reuse; raise `PropertyChanged` if replacing the collection.
 

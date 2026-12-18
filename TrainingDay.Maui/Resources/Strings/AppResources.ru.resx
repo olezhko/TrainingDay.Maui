@@ -349,7 +349,7 @@
     <value>Сильные руки</value>
   </data>
   <data name="PreparedBackReady" xml:space="preserve">
-    <value>Крепкая и рельефная спина</value>
+    <value>Сильная спина</value>
   </data>
   <data name="PreparedCardioString" xml:space="preserve">
     <value>Кардио</value>
@@ -358,7 +358,7 @@
     <value>Фитнес</value>
   </data>
   <data name="PreparedHomeString" xml:space="preserve">
-    <value>Без инвентаря</value>
+    <value>Без инвентаря: всё тело</value>
   </data>
   <data name="PreparedMaximumUpperBody" xml:space="preserve">
     <value>Максимальная верхняя часть тела</value>
@@ -1046,5 +1046,236 @@
   </data>
   <data name="MarkSetDone" xml:space="preserve">
     <value>Отметить подход выполненным</value>
+  </data>
+  <data name="PreparedInfoTrainingForBeginners" xml:space="preserve">
+    <value>Мягкая первая тренировка на всё тело в зале, в основном на тренажёрах.</value>
+  </data>
+  <data name="PreparedInfoMorningWorkout" xml:space="preserve">
+    <value>Разбудит всё тело примерно за 15 минут.</value>
+  </data>
+  <data name="PreparedInfoFitness" xml:space="preserve">
+    <value>Упражнения с весом тела, которые нагружают всё тело.</value>
+  </data>
+  <data name="PreparedInfoCardio" xml:space="preserve">
+    <value>Простые движения, которые ускоряют пульс, без тренажёров.</value>
+  </data>
+  <data name="PreparedInfoNiceStomach" xml:space="preserve">
+    <value>Прицельная тренировка пресса в зале.</value>
+  </data>
+  <data name="PreparedInfoHome" xml:space="preserve">
+    <value>Всё тело дома: нужно только немного места на полу.</value>
+  </data>
+  <data name="PreparedInfoWideShoulders" xml:space="preserve">
+    <value>Жимы и махи для всех трёх пучков дельт.</value>
+  </data>
+  <data name="PreparedInfoBackReady" xml:space="preserve">
+    <value>Подтягивания и тяги для широкой и мощной спины.</value>
+  </data>
+  <data name="PreparedInfoMaximumUpperBody" xml:space="preserve">
+    <value>Грудь, спина, плечи и руки за одну тренировку.</value>
+  </data>
+  <data name="PreparedInfoArmsStrength" xml:space="preserve">
+    <value>Бицепс и трицепс по очереди: пока один работает, другой отдыхает.</value>
+  </data>
+  <data name="PreparedInfoFootTraining" xml:space="preserve">
+    <value>Приседания, тяга и тренажёры для сильных ног.</value>
+  </data>
+  <data name="PreparedInfoBicepsTricepsSuperSet" xml:space="preserve">
+    <value>Три суперсета, в каждом бицепс в паре с трицепсом.</value>
+  </data>
+  <data name="PreparedBarbellStrength" xml:space="preserve">
+    <value>Базовая сила со штангой</value>
+  </data>
+  <data name="PreparedInfoBarbellStrength" xml:space="preserve">
+    <value>Четыре базовых упражнения со штангой по пять подходов.</value>
+  </data>
+  <data name="PreparedPushDay" xml:space="preserve">
+    <value>День жимов</value>
+  </data>
+  <data name="PreparedInfoPushDay" xml:space="preserve">
+    <value>Грудь, плечи и трицепс. Сочетайте с днём тяг и тренировкой ног.</value>
+  </data>
+  <data name="PreparedPullDay" xml:space="preserve">
+    <value>День тяг</value>
+  </data>
+  <data name="PreparedInfoPullDay" xml:space="preserve">
+    <value>Спина, задние дельты и бицепс. Сочетайте с днём жимов и тренировкой ног.</value>
+  </data>
+  <data name="PreparedChest" xml:space="preserve">
+    <value>Сильная грудь</value>
+  </data>
+  <data name="PreparedInfoChest" xml:space="preserve">
+    <value>Жимы и сведения для всей груди.</value>
+  </data>
+  <data name="PreparedGlutesGym" xml:space="preserve">
+    <value>Ягодицы в зале</value>
+  </data>
+  <data name="PreparedInfoGlutesGym" xml:space="preserve">
+    <value>Ягодичный мост, сплит-приседания и тяга для ягодиц.</value>
+  </data>
+  <data name="PreparedMachinesFullBody" xml:space="preserve">
+    <value>Только тренажёры: всё тело</value>
+  </data>
+  <data name="PreparedInfoMachinesFullBody" xml:space="preserve">
+    <value>Движения по заданной траектории для всего тела, легко освоить.</value>
+  </data>
+  <data name="PreparedDumbbellsFullBody" xml:space="preserve">
+    <value>Гантели: всё тело</value>
+  </data>
+  <data name="PreparedInfoDumbbellsFullBody" xml:space="preserve">
+    <value>Всё тело с парой гантелей, скамья не нужна.</value>
+  </data>
+  <data name="PreparedDumbbellsUpperBody" xml:space="preserve">
+    <value>Гантели и скамья: верх тела</value>
+  </data>
+  <data name="PreparedInfoDumbbellsUpperBody" xml:space="preserve">
+    <value>Полноценная тренировка верха тела для домашнего зала.</value>
+  </data>
+  <data name="PreparedBandFullBody" xml:space="preserve">
+    <value>Резинка: всё тело</value>
+  </data>
+  <data name="PreparedInfoBandFullBody" xml:space="preserve">
+    <value>Всё тело с одной фитнес-резинкой, удобно и в поездке.</value>
+  </data>
+  <data name="PreparedBandGlutes" xml:space="preserve">
+    <value>Резинка: ягодицы</value>
+  </data>
+  <data name="PreparedInfoBandGlutes" xml:space="preserve">
+    <value>Упражнения для ягодиц с фитнес-резинкой.</value>
+  </data>
+  <data name="PreparedHomeGlutes" xml:space="preserve">
+    <value>Ягодицы и ноги дома</value>
+  </data>
+  <data name="PreparedInfoHomeGlutes" xml:space="preserve">
+    <value>Выпады, приседания и мостик без инвентаря.</value>
+  </data>
+  <data name="PreparedHomeAbs" xml:space="preserve">
+    <value>Пресс дома</value>
+  </data>
+  <data name="PreparedInfoHomeAbs" xml:space="preserve">
+    <value>Семь упражнений на пресс на полу, без инвентаря.</value>
+  </data>
+  <data name="PreparedHiit" xml:space="preserve">
+    <value>HIIT без инвентаря</value>
+  </data>
+  <data name="PreparedInfoHiit" xml:space="preserve">
+    <value>Коротко и интенсивно, много прыжков.</value>
+  </data>
+  <data name="PreparedCardioMachines" xml:space="preserve">
+    <value>Кардиотренажёры</value>
+  </data>
+  <data name="PreparedInfoCardioMachines" xml:space="preserve">
+    <value>Велотренажёр, эллипс и гребля, без ударной нагрузки на суставы.</value>
+  </data>
+  <data name="PreparedStreetWorkout" xml:space="preserve">
+    <value>Воркаут</value>
+  </data>
+  <data name="PreparedInfoStreetWorkout" xml:space="preserve">
+    <value>Подтягивания, отжимания и подъёмы ног. Нужен только турник.</value>
+  </data>
+  <data name="PreparedGentleStart" xml:space="preserve">
+    <value>Мягкий старт со стулом</value>
+  </data>
+  <data name="PreparedInfoGentleStart" xml:space="preserve">
+    <value>Лёгкие упражнения и баланс с опорой на стул и стену.</value>
+  </data>
+  <data name="PreparedStretch" xml:space="preserve">
+    <value>Растяжка и восстановление</value>
+  </data>
+  <data name="PreparedInfoStretch" xml:space="preserve">
+    <value>Расслабляет плечи, спину и ноги, подходит для дня отдыха.</value>
+  </data>
+  <data name="PreparedCorePosture" xml:space="preserve">
+    <value>Кор и осанка</value>
+  </data>
+  <data name="PreparedInfoCorePosture" xml:space="preserve">
+    <value>Спокойные упражнения для глубоких мышц кора и спины.</value>
+  </data>
+  <data name="PreparedGoalAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="PreparedGoalStrength" xml:space="preserve">
+    <value>Сила и мышцы</value>
+  </data>
+  <data name="PreparedGoalFitness" xml:space="preserve">
+    <value>Общая форма</value>
+  </data>
+  <data name="PreparedGoalCardio" xml:space="preserve">
+    <value>Жиросжигание и кардио</value>
+  </data>
+  <data name="PreparedGoalMobility" xml:space="preserve">
+    <value>Мобильность и восстановление</value>
+  </data>
+  <data name="EquipmentOwnedString" xml:space="preserve">
+    <value>У меня есть</value>
+  </data>
+  <data name="EquipmentDumbbells" xml:space="preserve">
+    <value>Гантели</value>
+  </data>
+  <data name="EquipmentBench" xml:space="preserve">
+    <value>Скамья</value>
+  </data>
+  <data name="EquipmentMachines" xml:space="preserve">
+    <value>Тренажёры</value>
+  </data>
+  <data name="EquipmentPullUpBar" xml:space="preserve">
+    <value>Турник</value>
+  </data>
+  <data name="EquipmentGym" xml:space="preserve">
+    <value>Зал</value>
+  </data>
+  <data name="WorkoutLengthString" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="WorkoutLengthShort" xml:space="preserve">
+    <value>До 20 мин</value>
+  </data>
+  <data name="WorkoutLengthMedium" xml:space="preserve">
+    <value>20–45 мин</value>
+  </data>
+  <data name="WorkoutLengthLong" xml:space="preserve">
+    <value>Больше 45 мин</value>
+  </data>
+  <data name="WorkoutMinutesFormat" xml:space="preserve">
+    <value>~{0} мин</value>
+  </data>
+  <data name="WorkoutLevelString" xml:space="preserve">
+    <value>Уровень</value>
+  </data>
+  <data name="WorkoutLevelBeginner" xml:space="preserve">
+    <value>Начальный</value>
+  </data>
+  <data name="WorkoutLevelIntermediate" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="WorkoutLevelAdvanced" xml:space="preserve">
+    <value>Продвинутый</value>
+  </data>
+  <data name="MuscleTargetFullBody" xml:space="preserve">
+    <value>Всё тело</value>
+  </data>
+  <data name="ShowWorkoutsOne" xml:space="preserve">
+    <value>Показать {0} тренировку</value>
+  </data>
+  <data name="ShowWorkoutsFew" xml:space="preserve">
+    <value>Показать {0} тренировки</value>
+  </data>
+  <data name="ShowWorkoutsMany" xml:space="preserve">
+    <value>Показать {0} тренировок</value>
+  </data>
+  <data name="NoWorkoutsFound" xml:space="preserve">
+    <value>Под ваши фильтры ничего не подходит</value>
+  </data>
+  <data name="ResetFilters" xml:space="preserve">
+    <value>Сбросить фильтры</value>
+  </data>
+  <data name="AddToMyTrainings" xml:space="preserve">
+    <value>Добавить в мои тренировки</value>
+  </data>
+  <data name="SuggestedWeightsHint" xml:space="preserve">
+    <value>Веса указаны для примера. Подберите их под себя.</value>
+  </data>
+  <data name="SelectedStateFormat" xml:space="preserve">
+    <value>{0}, выбрано</value>
   </data>
 </root>
