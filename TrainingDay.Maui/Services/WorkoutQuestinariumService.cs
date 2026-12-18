@@ -35,16 +35,6 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
         MuscleGroup.Abdominals,
     ];
 
-    private static readonly IReadOnlyDictionary<ExerciseTags, WorkoutEquipment> EquipmentTags = new Dictionary<ExerciseTags, WorkoutEquipment>
-    {
-        [ExerciseTags.BarbellExist] = WorkoutEquipment.Barbell,
-        [ExerciseTags.DumbbellExist] = WorkoutEquipment.Dumbbells,
-        [ExerciseTags.BenchExist] = WorkoutEquipment.Bench,
-        [ExerciseTags.MachineExist] = WorkoutEquipment.Machines,
-        [ExerciseTags.PullUpBarExist] = WorkoutEquipment.PullUpBar,
-        [ExerciseTags.ResistanceBandExist] = WorkoutEquipment.ResistanceBand,
-    };
-
     private static readonly IReadOnlyDictionary<WorkoutGoal, SetScheme> GoalSchemes = new Dictionary<WorkoutGoal, SetScheme>
     {
         [WorkoutGoal.Strength] = new(Sets: 5, RepetitionsFactor: 0.6, WeightFactor: 1.15, MinutesPerSet: 3.0),
@@ -54,9 +44,6 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
         [WorkoutGoal.WeightLoss] = new(Sets: 3, RepetitionsFactor: 1.3, WeightFactor: 0.8, MinutesPerSet: 1.5),
     };
 
-    /// <summary>Language-neutral resource with per-level values of the base exercises.</summary>
-    private const string ExerciseLevelsResource = "exercise_levels";
-
     /// <summary>Used for exercises without level values, e.g. ones created by the user.</summary>
     private const int DefaultRepetitions = 12;
 
@@ -65,8 +52,6 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
 
     /// <summary>Share of the level weights used for women; the level values are calibrated for men.</summary>
     private const double FemaleWeightFactor = 0.6;
-
-    private const double PoundsInKilogram = 2.20462;
 
     private readonly Repository _repository;
     private readonly Random _random;
@@ -84,9 +69,7 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
 
     public async Task<int> CreateWorkoutAsync(string name, WorkoutQuestinariumAnswers answers, CancellationToken token)
     {
-        var levels = (await ResourceExtension.LoadResourceAsync<ExerciseLevels>(ExerciseLevelsResource))
-            .DistinctBy(item => item.CodeNum)
-            .ToDictionary(item => item.CodeNum);
+        var levels = await ExerciseLevelValuesProvider.LoadAsync();
         var weightUnit = (MeasureWeightTypes)Settings.WeightMeasureType;
 
         return await Task.Run(() =>
@@ -98,35 +81,7 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
                 return 0;
             }
 
-            int trainingId = 0;
-            _repository.RunInTransaction(() =>
-            {
-                trainingId = _repository.SaveTrainingItem(new TrainingEntity { Title = name });
-
-                var superSetIds = workout
-                    .Where(item => item.SuperSetNumber != 0)
-                    .GroupBy(item => item.SuperSetNumber)
-                    .ToDictionary(group => group.Key, group => _repository.SaveSuperSetItem(new SuperSetEntity
-                    {
-                        TrainingId = trainingId,
-                        Count = group.Count(),
-                    }));
-
-                int order = 0;
-                foreach (var item in workout)
-                {
-                    _repository.SaveTrainingExerciseItem(new TrainingExerciseEntity
-                    {
-                        TrainingId = trainingId,
-                        ExerciseId = item.Exercise.Id,
-                        OrderNumber = order++,
-                        SuperSetId = superSetIds.GetValueOrDefault(item.SuperSetNumber),
-                        WeightAndRepsString = item.WeightAndRepsString,
-                    });
-                }
-            });
-
-            return trainingId;
+            return WorkoutWriter.Save(_repository, name, workout);
         }, token);
     }
 
@@ -157,7 +112,7 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
         double cardioMinutes = 0;
         if (cardio is not null)
         {
-            var cardioTime = GetCardioTime(GetLevelValues(levels, cardio.Exercise, answers.Level), cardioBudgetMinutes);
+            var cardioTime = GetCardioTime(ExerciseLevelValuesProvider.GetValues(levels, cardio.Exercise.CodeNum, answers.Level), cardioBudgetMinutes);
             cardioMinutes = cardioTime.TotalMinutes;
             result.Add(new GeneratedWorkoutExercise(cardio.Exercise, JsonSerializer.Serialize(cardioTime), 0));
         }
@@ -184,7 +139,7 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
         foreach (var item in picked)
         {
             var candidate = item.Candidate;
-            var values = GetLevelValues(levels, candidate.Exercise, answers.Level);
+            var values = ExerciseLevelValuesProvider.GetValues(levels, candidate.Exercise.CodeNum, answers.Level);
             if (candidate.IsByTime)
             {
                 result.Add(new GeneratedWorkoutExercise(candidate.Exercise, JsonSerializer.Serialize(GetHoldTime(values, answers)), 0));
@@ -336,22 +291,6 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
             schemes.Average(scheme => scheme.MinutesPerSet));
     }
 
-    /// <summary>Values of the exercise for the answered level, or null for exercises without them (e.g. user-created).</summary>
-    private static ExerciseLevelValues? GetLevelValues(IReadOnlyDictionary<int, ExerciseLevels> levels, ExerciseEntity exercise, WorkoutLevel level)
-    {
-        if (!levels.TryGetValue(exercise.CodeNum, out var exerciseLevels))
-        {
-            return null;
-        }
-
-        return level switch
-        {
-            WorkoutLevel.Beginner => exerciseLevels.Beginner,
-            WorkoutLevel.Intermediate => exerciseLevels.Medium,
-            _ => exerciseLevels.Profi,
-        };
-    }
-
     private static int GetCardioMinutes(WorkoutQuestinariumAnswers answers)
     {
         if (!answers.Goals.Contains(WorkoutGoal.WeightLoss) && !answers.Goals.Contains(WorkoutGoal.Endurance))
@@ -425,45 +364,22 @@ public class WorkoutQuestinariumService : IWorkoutQuestinariumService
             };
 
             return new WeightAndRepsSet(
-                RoundWeight(weight * setWeightFactor, weightUnit),
+                WeightRounding.FromKilograms(weight * setWeightFactor, weightUnit),
                 Math.Max(MinRepetitions, (int)Math.Round(setReps)));
         }).ToList();
-    }
-
-    /// <summary>Converts kg to the user's unit and rounds to a step that can be loaded on a bar or picked as a dumbbell.</summary>
-    private static double RoundWeight(double kilograms, MeasureWeightTypes weightUnit)
-    {
-        if (kilograms <= 0)
-        {
-            return 0;
-        }
-
-        bool isPounds = weightUnit == MeasureWeightTypes.Lbs;
-        double value = isPounds ? kilograms * PoundsInKilogram : kilograms;
-        double step = isPounds
-            ? (value >= 40 ? 5 : 1)
-            : (value >= 20 ? 2.5 : 1);
-
-        return Math.Max(step, Math.Round(value / step) * step);
     }
 
     private static Candidate ToCandidate(ExerciseEntity exercise)
     {
         var tags = ExerciseExtensions.ConvertTagIntToList(exercise.TagsValue).ToList();
         var muscles = ExerciseExtensions.ConvertMuscleStringToList(exercise.MusclesString);
-        var equipment = tags
-            .Where(EquipmentTags.ContainsKey)
-            .Select(tag => EquipmentTags[tag])
-            .ToList();
+        var equipment = ExerciseEquipment.FromTags(tags);
 
         return new Candidate(exercise, tags, muscles, equipment);
     }
 
     /// <summary>Goal-specific multipliers applied to the level values of an exercise.</summary>
     private sealed record SetScheme(int Sets, double RepetitionsFactor, double WeightFactor, double MinutesPerSet);
-
-    /// <summary>Same shape as the stored weight-and-reps JSON of a set.</summary>
-    private sealed record WeightAndRepsSet(double Weight, int Repetitions);
 
     private sealed record PickedExercise(Candidate Candidate, MuscleGroup Group);
 

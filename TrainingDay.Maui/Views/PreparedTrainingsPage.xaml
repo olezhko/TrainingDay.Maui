@@ -1,11 +1,15 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels.Pages"
+             xmlns:pages="clr-namespace:TrainingDay.Maui.ViewModels.Pages"
+             xmlns:viewModels="clr-namespace:TrainingDay.Maui.ViewModels"
              xmlns:controls="clr-namespace:TrainingDay.Maui.Controls"
              xmlns:resx="clr-namespace:TrainingDay.Maui.Resources.Strings"
              x:Class="TrainingDay.Maui.Views.PreparedTrainingsPage"
+             x:DataType="pages:PreparedTrainingsPageViewModel"
+             Padding="0"
+             BackgroundColor="{AppThemeBinding Dark={StaticResource ContentPageBackgroundColor}, Light={StaticResource ContentPageBackgroundColorLight}}"
              Title="{x:Static resx:AppResources.AddTrainingString}">
 
     <Shell.TitleView>
@@ -14,65 +18,80 @@
         </Grid>
     </Shell.TitleView>
 
-    <ContentPage.BindingContext>
-        <viewModels:PreparedTrainingsPageViewModel />
-    </ContentPage.BindingContext>
-
-    <controls:TooltipControlContainer x:Name="Container" RowSpacing="0" RowDefinitions="auto,*,Auto" BackgroundColor="{AppThemeBinding Dark={StaticResource ContentPageBackgroundColor}, Light={StaticResource ContentPageBackgroundColorLight}}">
-        <ContentView BackgroundColor="Transparent" Margin="5">
-            <ContentView.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding NavigateToQuestionsCommnd}" />
-            </ContentView.GestureRecognizers>
-
-            <Border StrokeShape="RoundRectangle 20" Padding="0" Margin="0" BackgroundColor="{StaticResource Main}">
-                <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="40">
-                    <Image Source="sparkles.png" 
-                            HorizontalOptions="Start" 
-                            VerticalOptions="Center" 
-                            Margin="0,0,8,0"
-                            HeightRequest="24" 
-                            WidthRequest="24">
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <Border StrokeShape="RoundRectangle 20" Stroke="Transparent" Margin="5" BackgroundColor="{StaticResource Main}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateToQuestionsCommand}"/>
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="44">
+                    <Image Source="sparkles.png" VerticalOptions="Center" Margin="0,0,8,0" HeightRequest="24" WidthRequest="24">
                         <Image.Behaviors>
-                            <toolkit:IconTintColorBehavior TintColor="Black" />
+                            <toolkit:IconTintColorBehavior TintColor="Black"/>
                         </Image.Behaviors>
                     </Image>
-                    <Label Text="{x:Static resx:AppResources.LetsBuildYourWorkout}" 
-                            VerticalOptions="Center" 
-                            TextColor="Black"/>
+                    <Label Text="{x:Static resx:AppResources.LetsBuildYourWorkout}" VerticalOptions="Center" TextColor="Black"/>
                 </HorizontalStackLayout>
             </Border>
-        </ContentView>
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding PreparedTrainingsCollection}" SelectionMode="Single" >
-            <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border Style="{StaticResource BorderCellStyle}" VerticalOptions="Fill" Stroke="Transparent" HeightRequest="280">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:PreparedTrainingsPageViewModel}}, Path=ItemSelectedCommand}"
-                            CommandParameter="{Binding .}" NumberOfTapsRequired="1" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="8">
-                            <Border HeightRequest="200" Padding="0" Margin="0" Stroke="Transparent" StrokeShape="RoundRectangle 20" >
-                                <Image Aspect="AspectFill" Source="{Binding TrainingImageUrl}" />
-                            </Border>
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="5,0">
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Goals}" BindableLayout.ItemTemplate="{StaticResource SelectableChipTemplate}"/>
+                </ScrollView>
 
-                            <Label MaxLines="2"
-                            FontAttributes="Bold"
-                            FontSize="Medium"
-                            HorizontalTextAlignment="Center"
-                            Text="{Binding Name}"
-                            TextTransform="Uppercase"/>
-                        </VerticalStackLayout>
+                <Grid Grid.Column="1" VerticalOptions="Center">
+                    <ImageButton Source="filter.png" Style="{StaticResource HeaderIconButtonStyle}" Clicked="FilterButton_Clicked"
+                                 SemanticProperties.Description="{Binding FilterAccessibleText}">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        </ImageButton.Behaviors>
+                    </ImageButton>
+                    <!-- Number of active filters -->
+                    <Border IsVisible="{Binding HasActiveFilters}" InputTransparent="True" HorizontalOptions="End" VerticalOptions="Start"
+                            WidthRequest="18" HeightRequest="18" Padding="0" Stroke="Transparent" StrokeShape="RoundRectangle 9"
+                            BackgroundColor="{StaticResource Main}" AutomationProperties.IsInAccessibleTree="False">
+                        <Label Text="{Binding ActiveFilterCount}" FontSize="11" FontAttributes="Bold" TextColor="Black"
+                               FontAutoScalingEnabled="False" HorizontalOptions="Center" VerticalOptions="Center"
+                               AutomationProperties.IsInAccessibleTree="False"/>
                     </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                </Grid>
+            </Grid>
 
-        <Button Grid.Row="2" Margin="5" Command="{Binding CreateNewTrainingCommand}" CornerRadius="20"
-            Style="{DynamicResource ActionButton}" Text="{x:Static resx:AppResources.CreateNewString}" FontSize="Body"/>
+            <CollectionView x:Name="WorkoutsCollection" Grid.Row="2" Margin="5,4" ItemsSource="{Binding Workouts}" ItemSizingStrategy="MeasureFirstItem">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewModels:PreparedTrainingViewModel">
+                        <Border Style="{StaticResource BorderCellStyle}" HeightRequest="300" SemanticProperties.Description="{Binding AccessibleText}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ItemSelectedCommand, Source={RelativeSource AncestorType={x:Type pages:PreparedTrainingsPageViewModel}}, x:DataType=pages:PreparedTrainingsPageViewModel}"
+                                                      CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="6">
+                                <Border HeightRequest="150" Padding="0" Stroke="Transparent" StrokeShape="RoundRectangle 14">
+                                    <Image Aspect="AspectFill" Source="{Binding Image}"/>
+                                </Border>
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" MaxLines="2" LineBreakMode="TailTruncation"/>
+                                <Label Text="{Binding Facts}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation"/>
+                                <Label Text="{Binding EquipmentText}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
-    </controls:TooltipControlContainer>
+            <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsNothingFound}" Spacing="12" Padding="24" VerticalOptions="Center">
+                <Label Text="{x:Static resx:AppResources.NoWorkoutsFound}" FontSize="16" HorizontalTextAlignment="Center"/>
+                <Button Text="{x:Static resx:AppResources.ResetFilters}" Style="{StaticResource ActionButton}" Command="{Binding ResetFiltersCommand}"/>
+                <Button Text="{x:Static resx:AppResources.LetsBuildYourWorkout}" Style="{StaticResource SecondActionButton}" Command="{Binding NavigateToQuestionsCommand}"/>
+            </VerticalStackLayout>
+
+            <Button Grid.Row="3" Margin="5" Command="{Binding CreateNewTrainingCommand}" CornerRadius="20"
+                    Style="{StaticResource ActionButton}" Text="{x:Static resx:AppResources.CreateNewString}" FontSize="Body"/>
+        </Grid>
+
+        <controls:PreparedWorkoutFilterSheet x:Name="FilterSheet" Applied="FilterSheet_Applied"/>
+    </Grid>
 </ContentPage>

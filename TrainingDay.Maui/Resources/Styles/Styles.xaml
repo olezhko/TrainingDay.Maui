@@ -557,4 +557,21 @@
             </HorizontalStackLayout>
         </Border>
     </DataTemplate>
+
+    <!-- Selectable filter / goal chip: filled with the accent when selected -->
+    <DataTemplate x:Key="SelectableChipTemplate" x:DataType="vm:SelectableChipViewModel">
+        <Button Text="{Binding Text}" Command="{Binding TapCommand}" SemanticProperties.Description="{Binding AccessibleText}"
+                FontSize="14" CornerRadius="20" Padding="14,8" Margin="0,4,8,4" MinimumHeightRequest="44" BorderWidth="1"
+                BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource ListItemBackgroundColorLight}, Dark={StaticResource ListItemBackgroundColor}}"
+                TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}">
+            <Button.Triggers>
+                <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="BackgroundColor" Value="{StaticResource Main}"/>
+                    <Setter Property="BorderColor" Value="{StaticResource Main}"/>
+                    <Setter Property="TextColor" Value="Black"/>
+                </DataTrigger>
+            </Button.Triggers>
+        </Button>
+    </DataTemplate>
 </ResourceDictionary>
