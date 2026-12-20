@@ -4,6 +4,7 @@ using CommunityToolkit.Maui.Extensions;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows.Input;
 using TrainingDay.Maui.Controls.PopUp;
 using TrainingDay.Maui.Extensions;
@@ -29,6 +30,43 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
     public bool IsExercisesCheckBoxVisible { get => isExercisesCheckBoxVisible; set => SetProperty(ref isExercisesCheckBoxVisible, value); }
 
     public ExerciseCheckBoxAction CurrentAction { get => currentAction; set => SetProperty(ref currentAction, value); }
+
+    private bool IsSuperSetMode => CurrentAction == ExerciseCheckBoxAction.SuperSet;
+
+    private int SelectedCount => Training.Exercises.Count(item => item.IsSelected);
+
+    /// <summary>In the superset mode removing is saved at once, so there is nothing to cancel.</summary>
+    public string CloseActionString => IsSuperSetMode ? AppResources.DoneString : AppResources.CancelString;
+
+    /// <summary>A superset can be created only from 2 exercises, until then the mode has just "Done".</summary>
+    public bool IsStartActionVisible => !IsSuperSetMode || SelectedCount >= MinSuperSetSize;
+
+    /// <summary>Line above the buttons of the superset mode: what was just removed (with Undo), or what to do.</summary>
+    public string SuperSetStatus
+    {
+        get
+        {
+            if (!IsSuperSetMode)
+            {
+                return string.Empty;
+            }
+
+            if (lastRemoval != null)
+            {
+                return lastRemoval.IsDissolved ? AppResources.SuperSetRemovedMessage : AppResources.LeftSuperSetMessage;
+            }
+
+            return IsStartActionVisible ? string.Empty : AppResources.SupersetInvalidMessage;
+        }
+    }
+
+    public bool CanUndoRemoval => lastRemoval != null;
+
+    private ICommand _leaveSuperSetCommand;
+    public ICommand LeaveSuperSetCommand => _leaveSuperSetCommand ??= new RelayCommand<TrainingExerciseViewModel>(LeaveSuperSet);
+
+    private ICommand _undoRemovalCommand;
+    public ICommand UndoRemovalCommand => _undoRemovalCommand ??= new RelayCommand(UndoRemoval);
 
     public int TappedExerciseIndex { get; set; } = -1;
 
@@ -77,6 +115,9 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
 
     private bool isExercisesCheckBoxVisible;
     private ExerciseCheckBoxAction currentAction;
+    private const int MinSuperSetSize = 2;
+    private SuperSetRemoval? lastRemoval;
+    private string actionName = AppResources.TrainingString;
 
     public TrainingExercisesPageViewModel()
     {
@@ -138,6 +179,7 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
             var id = App.Database.SaveTrainingExerciseItem(TrainingExerciseMapper.ToEntity(exerciseItem));
             exerciseItem.TrainingExerciseId = id;
             Training.AddExercise(exerciseItem);
+            UpdateItemMode(exerciseItem);
             OnPropertyChanged(nameof(Training.Exercises));
             orderNumber += 1;
         }
@@ -148,38 +190,63 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
     private async Task DeleteExercise(TrainingExerciseViewModel sender)
     {
         LoggingService.TrackEvent($"{GetType().Name}: DeleteExercise {CurrentAction} started");
-        if (CurrentAction == ExerciseCheckBoxAction.SuperSet)
+        var result = await MessageManager.DisplayAlert(Resources.Strings.AppResources.DeleteExercise, sender.Name, Resources.Strings.AppResources.OkString, Resources.Strings.AppResources.CancelString);
+        if (result)
         {
+            LoggingService.TrackEvent($"{GetType().Name}: DeleteExercise {CurrentAction} finished");
+            Training.DeleteExercise(sender);
             if (sender.SuperSetId != 0)
-            {
-                var result = await MessageManager.DisplayAlert(Resources.Strings.AppResources.DeleteExerciseFromSuperSetQuestion, string.Empty, Resources.Strings.AppResources.OkString, Resources.Strings.AppResources.CancelString);
-                if (result)
-                {
-                    LoggingService.TrackEvent($"{GetType().Name}: DeleteExercise {CurrentAction} finished");
+                CheckSuperSetExist(sender.SuperSetId);
 
-                    var id = sender.SuperSetId;
-                    sender.SuperSetId = 0;
-                    sender.SuperSetNum = 0;
-                    sender.IsCheckBoxVisible = true;
-                    CheckSuperSetExist(id);
-                    App.Database.SaveTrainingExerciseItem(TrainingExerciseMapper.ToEntity(sender));
-                }
-            }
-        }
-        else
-        {
-            var result = await MessageManager.DisplayAlert(Resources.Strings.AppResources.DeleteExercise, sender.Name, Resources.Strings.AppResources.OkString, Resources.Strings.AppResources.CancelString);
-            if (result)
-            {
-                LoggingService.TrackEvent($"{GetType().Name}: DeleteExercise {CurrentAction} finished");
-                Training.DeleteExercise(sender);
-                if (sender.SuperSetId != 0)
-                    CheckSuperSetExist(sender.SuperSetId);
-
-                App.Database.DeleteTrainingExerciseItem(sender.TrainingExerciseId);
-            }
+            App.Database.DeleteTrainingExerciseItem(sender.TrainingExerciseId);
         }
     }
+
+    /// <summary>Takes the exercise out of its superset and saves it at once; <see cref="UndoRemoval"/> brings it back.</summary>
+    private void LeaveSuperSet(TrainingExerciseViewModel? exercise)
+    {
+        if (exercise == null || exercise.SuperSetId <= 0)
+        {
+            return;
+        }
+
+        LoggingService.TrackEvent($"{GetType().Name}: LeaveSuperSet");
+        lastRemoval = Training.LeaveSuperSet(exercise);
+        SaveSuperSetMembers(lastRemoval.Exercises);
+        if (lastRemoval.IsDissolved)
+        {
+            App.Database.DeleteSuperSetItem(lastRemoval.SuperSetId);
+        }
+
+        UpdateActionMode();
+    }
+
+    private void UndoRemoval()
+    {
+        if (lastRemoval == null)
+        {
+            return;
+        }
+
+        LoggingService.TrackEvent($"{GetType().Name}: UndoRemoval");
+        var id = lastRemoval.IsDissolved ? AddSuperSet(lastRemoval.Exercises.Count) : lastRemoval.SuperSetId;
+        Training.RestoreSuperSet(lastRemoval, id);
+        SaveSuperSetMembers(lastRemoval.Exercises);
+
+        // they may have been selected for a new superset meanwhile
+        lastRemoval.Exercises.ForEach(item => item.IsSelected = false);
+        lastRemoval = null;
+        UpdateActionMode();
+    }
+
+    private static void SaveSuperSetMembers(IEnumerable<TrainingExerciseViewModel> exercises) =>
+        exercises.ForEach(item => App.Database.SaveTrainingExerciseItem(TrainingExerciseMapper.ToEntity(item)));
+
+    private int AddSuperSet(int count) => App.Database.SaveSuperSetItem(new SuperSetEntity()
+    {
+        Count = count,
+        TrainingId = Training.Id,
+    });
 
     private async Task TrainingExerciseTapped(object item)
     {
@@ -217,11 +284,12 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
         {
             var item = list.First();
             item.SuperSetId = 0;
-            item.SuperSetNum = 0;
-            item.IsCheckBoxVisible = true;
+            UpdateItemMode(item);
             App.Database.SaveTrainingExerciseItem(TrainingExerciseMapper.ToEntity(item));
             App.Database.DeleteSuperSetItem(supersetId);
         }
+
+        Training.UpdateSuperSetMarks();
     }
 
     private async Task MakeTraining()
@@ -247,11 +315,6 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
 
     private async Task InitSuperSetModeAsync()
     {
-        Training.Exercises.ForEach(item =>
-        {
-            item.IsCheckBoxVisible = item.SuperSetId == 0;
-        });
-
         CurrentAction = ExerciseCheckBoxAction.SuperSet;
 
         await MessageManager.DisplayAlert(AppResources.AdviceString, AppResources.SupersetAdvice, AppResources.OkString);
@@ -262,42 +325,24 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
     /// <summary>Creates a superset from the selected exercises; returns false (and creates nothing) when fewer than 2 are selected.</summary>
     private async Task<bool> CreateSuperSet()
     {
-        var countSelected = Training.Exercises.Count(item => item.IsSelected);
-        if (countSelected < 2)
+        var selected = Training.Exercises.Where(item => item.IsSelected).ToList();
+        if (selected.Count < MinSuperSetSize)
         {
             await MessageManager.DisplayAlert(Resources.Strings.AppResources.Denied, Resources.Strings.AppResources.SupersetInvalidMessage, Resources.Strings.AppResources.OkString);
             return false;
         }
 
         LoggingService.TrackEvent($"{GetType().Name}: CreateSuperSet finished");
-        var id = App.Database.SaveSuperSetItem(new SuperSetEntity()
-        {
-            Count = countSelected,
-            TrainingId = Training.Id,
-        });
-
-        var superSetNum = Training.GetNewSuperSetNum();
-        foreach (var trainingExerciseViewModel in Training.Exercises)
-        {
-            if (trainingExerciseViewModel.IsSelected)
-            {
-                trainingExerciseViewModel.SuperSetId = id;
-                trainingExerciseViewModel.SuperSetNum = superSetNum;
-                trainingExerciseViewModel.IsSelected = false;
-                App.Database.SaveTrainingExerciseItem(TrainingExerciseMapper.ToEntity(trainingExerciseViewModel));
-            }
-        }
+        var id = AddSuperSet(selected.Count);
+        Training.JoinIntoSuperSet(selected, id);
+        selected.ForEach(item => item.IsSelected = false);
+        SaveNewExerciseOrder();
 
         return true;
     }
 
     private void StartMoveExercises()
     {
-        Training.Exercises.ForEach(item =>
-        {
-            item.IsCheckBoxVisible = true;
-        });
-
         CurrentAction = ExerciseCheckBoxAction.Move;
         OnPropertyChanged(nameof(CurrentAction));
         PrepareAction(Resources.Strings.AppResources.MoveString);
@@ -305,11 +350,6 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
 
     private void StartCopyExercise()
     {
-        Training.Exercises.ForEach(item =>
-        {
-            item.IsCheckBoxVisible = true;
-        });
-
         CurrentAction = ExerciseCheckBoxAction.Copy;
         OnPropertyChanged(nameof(CurrentAction));
         PrepareAction(Resources.Strings.AppResources.CopyString);
@@ -320,20 +360,52 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
         IsExercisesCheckBoxVisible = true;
         OnPropertyChanged(nameof(IsExercisesCheckBoxVisible));
 
-        ExerciseActionString = action;
+        actionName = action;
+        UpdateActionMode();
+    }
+
+    /// <summary>Updates the cards and the bottom bar after the mode or the supersets changed.</summary>
+    private void UpdateActionMode()
+    {
+        Training.Exercises.ForEach(UpdateItemMode);
+        UpdateActionBar();
+    }
+
+    /// <summary>Picks what the card shows on the right: checkbox, "remove from superset" or delete.</summary>
+    private void UpdateItemMode(TrainingExerciseViewModel item)
+    {
+        var isSelecting = CurrentAction != ExerciseCheckBoxAction.None;
+        item.IsLeaveSuperSetVisible = IsSuperSetMode && item.SuperSetId > 0;
+        item.IsCheckBoxVisible = isSelecting && !item.IsLeaveSuperSetVisible;
+
+        item.PropertyChanged -= OnExercisePropertyChanged;
+        if (isSelecting)
+        {
+            item.PropertyChanged += OnExercisePropertyChanged;
+        }
+    }
+
+    private void OnExercisePropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(TrainingExerciseViewModel.IsSelected))
+        {
+            UpdateActionBar();
+        }
+    }
+
+    private void UpdateActionBar()
+    {
+        ExerciseActionString = IsSuperSetMode && IsStartActionVisible ? $"{actionName} ({SelectedCount})" : actionName;
         OnPropertyChanged(nameof(ExerciseActionString));
+        OnPropertyChanged(nameof(CloseActionString));
+        OnPropertyChanged(nameof(IsStartActionVisible));
+        OnPropertyChanged(nameof(SuperSetStatus));
+        OnPropertyChanged(nameof(CanUndoRemoval));
     }
 
     private void StopAction(bool result = false)
     {
-        Training.Exercises.ForEach(item =>
-        {
-            item.IsCheckBoxVisible = false;
-        });
-
         LoggingService.TrackEvent($"{GetType().Name}: StopAction {CurrentAction} Started");
-        ExerciseActionString = Resources.Strings.AppResources.TrainingString;
-        OnPropertyChanged(nameof(ExerciseActionString));
 
         if (result)
         {
@@ -358,6 +430,10 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
 
         IsExercisesCheckBoxVisible = false;
         OnPropertyChanged(nameof(IsExercisesCheckBoxVisible));
+
+        lastRemoval = null;
+        actionName = AppResources.TrainingString;
+        UpdateActionMode();
     }
 
     private async Task StartAction()
@@ -538,6 +614,7 @@ public sealed class TrainingExercisesPageViewModel : BaseViewModel
         foreach (var item in Training.Exercises)
         {
             order++;
+            item.OrderNumber = order; // later saves of a single exercise reuse it
             App.Database.SaveTrainingExerciseItem(TrainingExerciseMapper.ToEntity(item, Training.Id, order));
         }
     }

@@ -196,7 +196,7 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>Create new</value>
   </data>
   <data name="CreateSuperSetString" xml:space="preserve">
-    <value>Create SuperSet</value>
+    <value>Create superset</value>
   </data>
   <data name="CurrentString" xml:space="preserve">
     <value>Current</value>
@@ -212,9 +212,6 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   </data>
   <data name="DeleteExercise" xml:space="preserve">
     <value>Delete this exercise?</value>
-  </data>
-  <data name="DeleteExerciseFromSuperSetQuestion" xml:space="preserve">
-    <value>Delete exercise from SuperSet?</value>
   </data>
   <data name="DeleteTraining" xml:space="preserve">
     <value>Delete this workout?</value>
@@ -445,16 +442,16 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>Stop</value>
   </data>
   <data name="SuperSetControl" xml:space="preserve">
-    <value>SuperSet Control</value>
+    <value>Edit supersets</value>
   </data>
   <data name="SuperSetCreatedMessage" xml:space="preserve">
-    <value>SuperSet created</value>
+    <value>Superset created</value>
   </data>
   <data name="SupersetInvalidMessage" xml:space="preserve">
     <value>Select at least 2 exercises to create a superset</value>
   </data>
   <data name="SuperSetString" xml:space="preserve">
-    <value>SuperSet</value>
+    <value>Superset</value>
   </data>
   <data name="ThreeMounthString" xml:space="preserve">
     <value>3 Month</value>
@@ -490,7 +487,7 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>Click this button to start your workout</value>
   </data>
   <data name="ToolTipSuperSet" xml:space="preserve">
-    <value>SuperSet is a combination of two or more exercises designed to work the same muscle or muscles of the antagonists. The most common way to use supersets is to train muscle groups with different functions. For example: biceps / triceps</value>
+    <value>A superset is a combination of two or more exercises designed to work the same muscle or muscles of the antagonists. The most common way to use supersets is to train muscle groups with different functions. For example: biceps / triceps</value>
   </data>
   <data name="ToolTipTapHoldTraining" xml:space="preserve">
     <value>Press and hold on a workout to see settings.</value>
@@ -616,7 +613,7 @@ Increase body temperature, activate the muscles and joints, and prepare the card
     <value>Reset</value>
   </data>
   <data name="SupersetAdvice" xml:space="preserve">
-    <value>Select exercises for your superset by clicking the circles. Use the 'X' to remove an exercise from other supersets.</value>
+    <value>Select exercises to join them into a superset. Tap the broken link to take an exercise out of its superset.</value>
   </data>
   <data name="PreparedBicepsTricepsSuperSet" xml:space="preserve">
     <value>Biceps/Triceps Supersets</value>
@@ -1061,5 +1058,20 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   </data>
   <data name="MarkSetDone" xml:space="preserve">
     <value>Mark set as done</value>
+  </data>
+  <data name="BlogLoadFailedString" xml:space="preserve">
+    <value>Couldn't load the article. Check your connection and try again.</value>
+  </data>
+  <data name="DoneString" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="LeaveSuperSetString" xml:space="preserve">
+    <value>Remove from superset</value>
+  </data>
+  <data name="LeftSuperSetMessage" xml:space="preserve">
+    <value>Removed from superset</value>
+  </data>
+  <data name="SuperSetRemovedMessage" xml:space="preserve">
+    <value>Superset removed</value>
   </data>
 </root>

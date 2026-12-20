@@ -198,9 +198,6 @@
   <data name="DeleteExercise" xml:space="preserve">
     <value>Удалить упражнение?</value>
   </data>
-  <data name="DeleteExerciseFromSuperSetQuestion" xml:space="preserve">
-    <value>Удалить упражнение из суперсета?</value>
-  </data>
   <data name="DeleteTraining" xml:space="preserve">
     <value>Удалить эту тренировку?</value>
   </data>
@@ -430,7 +427,7 @@
     <value>Стоп</value>
   </data>
   <data name="SuperSetControl" xml:space="preserve">
-    <value>Управление суперсетами</value>
+    <value>Изменить суперсеты</value>
   </data>
   <data name="SuperSetCreatedMessage" xml:space="preserve">
     <value>Суперсет создан</value>
@@ -601,7 +598,7 @@
     <value>Сбросить</value>
   </data>
   <data name="SupersetAdvice" xml:space="preserve">
-    <value>Выберите упражнения для суперсета, нажимая на кружки. Крестик удалит упражнение из существующих суперсетов.</value>
+    <value>Выберите упражнения, чтобы объединить их в суперсет. Нажмите на разорванную цепочку, чтобы убрать упражнение из суперсета.</value>
   </data>
   <data name="PreparedBicepsTricepsSuperSet" xml:space="preserve">
     <value>Бицепс/Трицепс Суперсетами</value>
@@ -1046,5 +1043,20 @@
   </data>
   <data name="MarkSetDone" xml:space="preserve">
     <value>Отметить подход выполненным</value>
+  </data>
+  <data name="BlogLoadFailedString" xml:space="preserve">
+    <value>Не удалось загрузить статью. Проверьте подключение и попробуйте ещё раз.</value>
+  </data>
+  <data name="DoneString" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="LeaveSuperSetString" xml:space="preserve">
+    <value>Убрать из суперсета</value>
+  </data>
+  <data name="LeftSuperSetMessage" xml:space="preserve">
+    <value>Упражнение убрано из суперсета</value>
+  </data>
+  <data name="SuperSetRemovedMessage" xml:space="preserve">
+    <value>Суперсет удалён</value>
   </data>
 </root>

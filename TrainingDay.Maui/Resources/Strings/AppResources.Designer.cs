@@ -359,7 +359,7 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Create SuperSet.
+        ///   Looks up a localized string similar to Create superset.
         /// </summary>
         internal static string CreateSuperSetString {
             get {
@@ -409,15 +409,6 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string DeleteExercise {
             get {
                 return ResourceManager.GetString("DeleteExercise", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete exercise from SuperSet?.
-        /// </summary>
-        internal static string DeleteExerciseFromSuperSetQuestion {
-            get {
-                return ResourceManager.GetString("DeleteExerciseFromSuperSetQuestion", resourceCulture);
             }
         }
         
@@ -2222,7 +2213,7 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SuperSet Control.
+        ///   Looks up a localized string similar to Edit supersets.
         /// </summary>
         internal static string SuperSetControl {
             get {
@@ -2231,7 +2222,7 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SuperSet created.
+        ///   Looks up a localized string similar to Superset created.
         /// </summary>
         internal static string SuperSetCreatedMessage {
             get {
@@ -2285,7 +2276,7 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SuperSet.
+        ///   Looks up a localized string similar to Superset.
         /// </summary>
         internal static string SuperSetString {
             get {
@@ -2420,7 +2411,7 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SuperSet is a combination of two or more exercises designed to work the same muscle or muscles of the antagonists. The most common way to use supersets is to train muscle groups with different functions. For example: biceps / triceps.
+        ///   Looks up a localized string similar to A superset is a combination of two or more exercises designed to work the same muscle or muscles of the antagonists. The most common way to use supersets is to train muscle groups with different functions. For example: biceps / triceps.
         /// </summary>
         internal static string ToolTipSuperSet {
             get {
@@ -2812,6 +2803,51 @@ namespace TrainingDay.Maui.Resources.Strings {
         internal static string MarkSetDone {
             get {
                 return ResourceManager.GetString("MarkSetDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn't load the article. Check your connection and try again..
+        /// </summary>
+        internal static string BlogLoadFailedString {
+            get {
+                return ResourceManager.GetString("BlogLoadFailedString", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Done.
+        /// </summary>
+        internal static string DoneString {
+            get {
+                return ResourceManager.GetString("DoneString", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Remove from superset.
+        /// </summary>
+        internal static string LeaveSuperSetString {
+            get {
+                return ResourceManager.GetString("LeaveSuperSetString", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Removed from superset.
+        /// </summary>
+        internal static string LeftSuperSetMessage {
+            get {
+                return ResourceManager.GetString("LeftSuperSetMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Superset removed.
+        /// </summary>
+        internal static string SuperSetRemovedMessage {
+            get {
+                return ResourceManager.GetString("SuperSetRemovedMessage", resourceCulture);
             }
         }
 

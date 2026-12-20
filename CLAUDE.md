@@ -104,7 +104,7 @@ DB: reads `ExerciseEntity`; writes `TrainingEntity`, `TrainingExerciseEntity`, `
 
 ### TrainingExercisesPage
 **ViewModel:** `TrainingExercisesPageViewModel`  
-Edit a training's exercise list. Supports drag-to-reorder, bulk select for copy/move/superset, inline name editing. Navigates to `ExerciseListPage` to pick exercises and opens `MoveOrCopyExercisesPopup` for bulk move/copy. "Make Training" button starts the workout.  
+Edit a training's exercise list. Supports drag-to-reorder, bulk select for copy/move/superset, inline name editing. Navigates to `ExerciseListPage` to pick exercises and opens `MoveOrCopyExercisesPopup` for bulk move/copy. "Make Training" button starts the workout. A superset is shown by a badge on the image ("1A": superset number + the exercise's letter, the same letter as in the workout), an orange line joining its neighbouring exercises, and a "Superset" caption on the first one. `TrainingViewModel.UpdateSuperSetMarks` calculates all of it from the order; it runs when `Exercises` changes and must be called after changing a `SuperSetId`. Creating a superset moves its exercises together (`JoinIntoSuperSet`); dragging one away later keeps it in the superset. In the superset mode the cards of superset exercises show an "unlink" button (saved at once, no confirmation; leaving a pair dissolves it), the others a checkbox. The bottom bar shows only "Done" until 2 exercises are selected, then also "Create superset (N)"; the line above it shows a hint, or what was removed with Undo (the last removal only, until the mode is closed).  
 DB: reads/writes `TrainingEntity`, `TrainingExerciseEntity`; messaging: `ExercisesSelectFinishedMessage`.
 
 ### TrainingExerciseItemPage
@@ -168,7 +168,7 @@ DB: reads/writes `BlogEntity`. API: `GetBlogsAsync`.
 
 ### BlogItemPage
 **ViewModel:** `BlogViewModel`  
-Full blog post rendered in a `WebView`. Fetches full HTML content from the API on first open and caches it.  
+Full blog post rendered in a `WebView`. `BlogsPageViewModel.OpenBlog` fetches the full HTML content from the API on every open and caches it; if the request fails, the cached content is shown, or a toast when there is none.  
 DB: writes `BlogEntity`. API: `GetBlogAsync`.
 
 ### SettingsPage

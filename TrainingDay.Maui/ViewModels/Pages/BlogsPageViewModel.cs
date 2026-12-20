@@ -1,7 +1,9 @@
-﻿using CommunityToolkit.Mvvm.Input;
+﻿using CommunityToolkit.Maui.Alerts;
+using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using TrainingDay.Maui.Models.Database;
+using TrainingDay.Maui.Resources.Strings;
 using TrainingDay.Maui.Services;
 using TrainingDay.Maui.Views;
 
@@ -60,9 +62,9 @@ public class BlogsPageViewModel : BaseViewModel
                 }
             }
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Error loading blogs: {ex.Message}");
+            LoggingService.TrackError(ex);
         }
 
         BlogsCollection = new ObservableCollection<BlogViewModel>(dbBlogs.OrderByDescending(item => item.DateTime));
@@ -73,19 +75,42 @@ public class BlogsPageViewModel : BaseViewModel
 
     private async Task OpenBlog(BlogViewModel sender)
     {
-        var blog = await dataService.GetBlogAsync(sender.ServerId);
-        var update = new BlogEntity()
+        if (sender is null)
         {
-            ServerId = sender.ServerId,
-            Id = sender.Id,
-            Content = blog.Content,
-            Published = blog.Published,
-            Title = blog.Title,
-        };
-        App.Database.SaveItem(update, sender.Id);
+            return;
+        }
 
-        Dictionary<string, object> param = new Dictionary<string, object> { { "Context", new BlogViewModel(update) } };
-        await Shell.Current.GoToAsync(nameof(BlogItemPage), param);
+        try
+        {
+            var blog = await dataService.GetBlogAsync(sender.ServerId);
+            var context = sender;
+            if (blog is not null)
+            {
+                var update = new BlogEntity()
+                {
+                    ServerId = sender.ServerId,
+                    Id = sender.Id,
+                    Content = blog.Content,
+                    Published = blog.Published,
+                    Title = blog.Title,
+                };
+                App.Database.SaveItem(update, sender.Id);
+                context = new BlogViewModel(update);
+            }
+            else if (sender.IsNew)
+            {
+                // The request failed and there is no cached content to show instead.
+                await Toast.Make(AppResources.BlogLoadFailedString).Show();
+                return;
+            }
+
+            Dictionary<string, object> param = new Dictionary<string, object> { { "Context", context } };
+            await Shell.Current.GoToAsync(nameof(BlogItemPage), param);
+        }
+        catch (Exception ex)
+        {
+            LoggingService.TrackError(ex);
+        }
     }
 
     #region Properties

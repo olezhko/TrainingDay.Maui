@@ -169,7 +169,7 @@
     <value>Erstelle neu</value>
   </data>
   <data name="CreateSuperSetString" xml:space="preserve">
-    <value>Erstelle superset</value>
+    <value>Supersatz erstellen</value>
   </data>
   <data name="CurrentString" xml:space="preserve">
     <value>Aktuell</value>
@@ -185,9 +185,6 @@
   </data>
   <data name="DeleteExercise" xml:space="preserve">
     <value>Übungen löschen?</value>
-  </data>
-  <data name="DeleteExerciseFromSuperSetQuestion" xml:space="preserve">
-    <value>Übung aus SuperSet löschen?</value>
   </data>
   <data name="DeleteTraining" xml:space="preserve">
     <value>Ausbildung löschen</value>
@@ -418,16 +415,16 @@
     <value>Halt</value>
   </data>
   <data name="SuperSetControl" xml:space="preserve">
-    <value>SuperSet-Steuerung</value>
+    <value>Supersätze bearbeiten</value>
   </data>
   <data name="SuperSetCreatedMessage" xml:space="preserve">
-    <value>SuperSet erstellt</value>
+    <value>Supersatz erstellt</value>
   </data>
   <data name="SupersetInvalidMessage" xml:space="preserve">
     <value>Wählen Sie mindestens 2 Übungen aus, um einen Supersatz zu erstellen</value>
   </data>
   <data name="SuperSetString" xml:space="preserve">
-    <value>SuperSet</value>
+    <value>Supersatz</value>
   </data>
   <data name="ThreeMounthString" xml:space="preserve">
     <value>3 Monate</value>
@@ -463,7 +460,7 @@
     <value>Klicken Sie auf diese Schaltfläche, um Ihr Training zu starten</value>
   </data>
   <data name="ToolTipSuperSet" xml:space="preserve">
-    <value>SuperSet ist eine Kombination aus zwei oder mehr Übungen, die darauf ausgelegt sind, denselben Muskel oder dieselben Muskeln der Antagonisten zu trainieren. Die gebräuchlichste Art, Supersätze zu verwenden, besteht darin, Muskelgruppen mit unterschiedlichen Funktionen zu trainieren. Zum Beispiel: Bizeps / Trizeps</value>
+    <value>Ein Supersatz ist eine Kombination aus zwei oder mehr Übungen, die darauf ausgelegt sind, denselben Muskel oder dieselben Muskeln der Antagonisten zu trainieren. Die gebräuchlichste Art, Supersätze zu verwenden, besteht darin, Muskelgruppen mit unterschiedlichen Funktionen zu trainieren. Zum Beispiel: Bizeps / Trizeps</value>
   </data>
   <data name="ToolTipTapHoldTraining" xml:space="preserve">
     <value>Halten Sie ein Training gedrückt, um die Einstellungen anzuzeigen.</value>
@@ -589,7 +586,7 @@
     <value>Zurücksetzen</value>
   </data>
   <data name="SupersetAdvice" xml:space="preserve">
-    <value>Wählen Sie Übungen für Ihren Supersatz aus, indem Sie auf die Kreise klicken. Nutzen Sie das "X", um eine Übung aus anderen Supersätzen zu entfernen.</value>
+    <value>Wählen Sie Übungen aus, um sie zu einem Supersatz zu verbinden. Tippen Sie auf die getrennte Kette, um eine Übung aus ihrem Supersatz zu entfernen.</value>
   </data>
   <data name="PreparedBicepsTricepsSuperSet" xml:space="preserve">
     <value>Bizeps/Trizeps-Supersätze</value>
@@ -1034,5 +1031,20 @@
   </data>
   <data name="MarkSetDone" xml:space="preserve">
     <value>Satz als erledigt markieren</value>
+  </data>
+  <data name="BlogLoadFailedString" xml:space="preserve">
+    <value>Der Artikel konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</value>
+  </data>
+  <data name="DoneString" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="LeaveSuperSetString" xml:space="preserve">
+    <value>Aus Supersatz entfernen</value>
+  </data>
+  <data name="LeftSuperSetMessage" xml:space="preserve">
+    <value>Aus Supersatz entfernt</value>
+  </data>
+  <data name="SuperSetRemovedMessage" xml:space="preserve">
+    <value>Supersatz aufgelöst</value>
   </data>
 </root>

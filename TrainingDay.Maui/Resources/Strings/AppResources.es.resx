@@ -198,9 +198,6 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="DeleteExercise" xml:space="preserve">
     <value>¿Eliminar este ejercicio?</value>
   </data>
-  <data name="DeleteExerciseFromSuperSetQuestion" xml:space="preserve">
-    <value>¿Eliminar el ejercicio del superset?</value>
-  </data>
   <data name="DeleteTraining" xml:space="preserve">
     <value>¿Eliminar este entrenamiento?</value>
   </data>
@@ -430,7 +427,7 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
     <value>Detener</value>
   </data>
   <data name="SuperSetControl" xml:space="preserve">
-    <value>Control de supersets</value>
+    <value>Editar supersets</value>
   </data>
   <data name="SuperSetCreatedMessage" xml:space="preserve">
     <value>Superset creado</value>
@@ -601,7 +598,7 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
     <value>Restablecer</value>
   </data>
   <data name="SupersetAdvice" xml:space="preserve">
-    <value>Selecciona los ejercicios para el superset tocando los círculos. La "X" eliminará el ejercicio de otros supersets.</value>
+    <value>Selecciona ejercicios para unirlos en un superset. Toca la cadena rota para quitar un ejercicio de su superset.</value>
   </data>
   <data name="PreparedBicepsTricepsSuperSet" xml:space="preserve">
     <value>Supersets de Bíceps/Tríceps</value>
@@ -1046,5 +1043,20 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   </data>
   <data name="MarkSetDone" xml:space="preserve">
     <value>Marcar la serie como hecha</value>
+  </data>
+  <data name="BlogLoadFailedString" xml:space="preserve">
+    <value>No se pudo cargar el artículo. Comprueba tu conexión e inténtalo de nuevo.</value>
+  </data>
+  <data name="DoneString" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="LeaveSuperSetString" xml:space="preserve">
+    <value>Quitar del superset</value>
+  </data>
+  <data name="LeftSuperSetMessage" xml:space="preserve">
+    <value>Quitado del superset</value>
+  </data>
+  <data name="SuperSetRemovedMessage" xml:space="preserve">
+    <value>Superset eliminado</value>
   </data>
 </root>

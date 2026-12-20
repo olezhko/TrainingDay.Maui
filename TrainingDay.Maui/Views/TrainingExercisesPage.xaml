@@ -40,88 +40,115 @@
 
         <CollectionView ItemsSource="{Binding Training.Exercises}" Grid.Row="1" x:Name="ItemsListView" SelectionMode="Single"
                     ItemsUpdatingScrollMode="KeepScrollOffset" VerticalScrollBarVisibility="Never">
+            <CollectionView.ItemsLayout>
+                <!-- The gap between cards is the card's bottom margin, so that the superset line can cross it -->
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="0"/>
+            </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:TrainingExerciseViewModel">
-                    <Border Grid.Row="0" MinimumHeightRequest="80" x:Name="viewCell" Style="{StaticResource BorderCellStyle}" Margin="0,-1,0,0">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding ItemTappedCommand, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
-                                              CommandParameter="{Binding}"/>
-                            <DropGestureRecognizer
-                                    AllowDrop="True"
-                                    DragLeaveCommand="{Binding ItemDragLeave, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
-                                    DragLeaveCommandParameter="{Binding}"
-                                    DragOverCommand="{Binding ItemDraggedOver, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
-                                    DragOverCommandParameter="{Binding}"
-                                    DropCommand="{Binding ItemDropped, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
-                                    DropCommandParameter="{Binding}" />
-                        </Border.GestureRecognizers>
-                        <Grid Padding="0" Margin="5" ColumnSpacing="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="70"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="40"/>
-                            </Grid.ColumnDefinitions>
+                    <Grid>
+                        <Border MinimumHeightRequest="80" x:Name="viewCell" Style="{StaticResource BorderCellStyle}" Margin="0,0,0,5">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ItemTappedCommand, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
+                                                  CommandParameter="{Binding}"/>
+                                <DropGestureRecognizer
+                                        AllowDrop="True"
+                                        DragLeaveCommand="{Binding ItemDragLeave, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
+                                        DragLeaveCommandParameter="{Binding}"
+                                        DragOverCommand="{Binding ItemDraggedOver, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
+                                        DragOverCommandParameter="{Binding}"
+                                        DropCommand="{Binding ItemDropped, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
+                                        DropCommandParameter="{Binding}" />
+                            </Border.GestureRecognizers>
+                            <Grid Padding="0" Margin="5" ColumnSpacing="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="40"/>
+                                </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" HeightRequest="70" WidthRequest="70" VerticalOptions="Center" BackgroundColor="White" Stroke="Transparent">
-                                <Grid HeightRequest="70" WidthRequest="70">
-                                    <controls:ImageCache HeightRequest="70" WidthRequest="70" CodeNum="{Binding CodeNum}" ExerciseId="{Binding ExerciseId,Mode=TwoWay}">
-                                        <controls:ImageCache.GestureRecognizers>
-                                            <DragGestureRecognizer
-                                                CanDrag="True"
-                                                DragStartingCommand="{Binding ItemDragged, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
-                                                DragStartingCommandParameter="{Binding}" />
-                                        </controls:ImageCache.GestureRecognizers>
-                                    </controls:ImageCache>
+                                <Border Grid.Column="0" HeightRequest="70" WidthRequest="70" VerticalOptions="Center" BackgroundColor="White" Stroke="Transparent">
+                                    <Grid HeightRequest="70" WidthRequest="70">
+                                        <controls:ImageCache HeightRequest="70" WidthRequest="70" CodeNum="{Binding CodeNum}" ExerciseId="{Binding ExerciseId,Mode=TwoWay}">
+                                            <controls:ImageCache.GestureRecognizers>
+                                                <DragGestureRecognizer
+                                                    CanDrag="True"
+                                                    DragStartingCommand="{Binding ItemDragged, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}"
+                                                    DragStartingCommandParameter="{Binding}" />
+                                            </controls:ImageCache.GestureRecognizers>
+                                        </controls:ImageCache>
 
-                                    <Grid VerticalOptions="End" HeightRequest="15">
-                                        <Grid.IsVisible>
-                                            <Binding Path="SuperSetId" Converter="{StaticResource IsNotEqualConverter}">
-                                                <Binding.ConverterParameter>
-                                                    <x:Int32>0</x:Int32>
-                                                </Binding.ConverterParameter>
-                                            </Binding>
-                                        </Grid.IsVisible>
-                                        <RoundRectangle Stroke="RoyalBlue" CornerRadius="0,0,5,5" Fill="RoyalBlue" />
-                                        <Label HorizontalOptions="Center" FontSize="11" VerticalOptions="End" >
-                                            <Label.FormattedText>
-                                                <FormattedString>
-                                                    <Span Text="{x:Static resx:AppResources.SuperSetString}" TextColor="White"/>
-                                                    <Span Text=" "/>
-                                                    <Span Text="{Binding SuperSetNum}" TextColor="White"/>
-                                                </FormattedString>
-                                            </Label.FormattedText>
-                                        </Label>
+                                        <!-- Superset number and the exercise's letter in it, same letters as in the workout -->
+                                        <Border HorizontalOptions="Start" VerticalOptions="Start" Margin="2" Padding="6,1" InputTransparent="True"
+                                                StrokeShape="RoundRectangle 8" Stroke="Transparent" BackgroundColor="{StaticResource Main}"
+                                                IsVisible="{Binding SuperSetBadge, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"
+                                                SemanticProperties.Description="{Binding SuperSetDescription}">
+                                            <Label Text="{Binding SuperSetBadge}" FontSize="12" FontAttributes="Bold" TextColor="Black"/>
+                                        </Border>
                                     </Grid>
-                                </Grid>
-                            </Border>
+                                </Border>
 
-                            <CheckBox Grid.Column="2" VerticalOptions="Center" IsChecked="{Binding IsSelected}" HorizontalOptions="End"
-                                  IsVisible="{Binding IsCheckBoxVisible}" />
+                                <CheckBox Grid.Column="2" VerticalOptions="Center" IsChecked="{Binding IsSelected}" HorizontalOptions="End"
+                                      IsVisible="{Binding IsCheckBoxVisible}" />
 
-                            <VerticalStackLayout Grid.Column="1" Padding="0" Margin="0" VerticalOptions="Center">
-                                <Label Text="{Binding Name}" FontSize="17" HorizontalTextAlignment="Center" HorizontalOptions="Fill" VerticalOptions="Start" Margin="0"/>
-                                <FlexLayout BindableLayout.ItemsSource="{Binding Muscles}" Style="{StaticResource MuscleFlexStyle}">
-                                    <BindableLayout.ItemTemplate>
-                                        <DataTemplate x:DataType="models:MuscleViewModel">
-                                            <AbsoluteLayout>
-                                                <Border Style="{StaticResource MuscleBorderCellStyle}">
-                                                    <Label Text="{Binding Name}" FontSize="11" TextColor="White" LineBreakMode="NoWrap"/>
-                                                </Border>
-                                            </AbsoluteLayout>
-                                        </DataTemplate>
-                                    </BindableLayout.ItemTemplate>
-                                </FlexLayout>
-                            </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Padding="0" Margin="0" VerticalOptions="Center">
+                                    <Label Text="{x:Static resx:AppResources.SuperSetString}" IsVisible="{Binding IsFirstInSuperSet}" FontSize="12" FontAttributes="Bold"
+                                           HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
+                                    <Label Text="{Binding Name}" FontSize="17" HorizontalTextAlignment="Center" HorizontalOptions="Fill" VerticalOptions="Start" Margin="0"/>
+                                    <FlexLayout BindableLayout.ItemsSource="{Binding Muscles}" Style="{StaticResource MuscleFlexStyle}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="models:MuscleViewModel">
+                                                <AbsoluteLayout>
+                                                    <Border Style="{StaticResource MuscleBorderCellStyle}">
+                                                        <Label Text="{Binding Name}" FontSize="11" TextColor="White" LineBreakMode="NoWrap"/>
+                                                    </Border>
+                                                </AbsoluteLayout>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
 
-                            <ImageButton Grid.Column="2" WidthRequest="44" HeightRequest="44" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Source="close.png" 
-                                             Command="{Binding DeleteExerciseCommand, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}" CommandParameter="{Binding }" BackgroundColor="Transparent" 
-                                             IsVisible="{Binding IsCheckBoxVisible,Converter={StaticResource InvertedBoolConverter}}">
-                                <ImageButton.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
-                                </ImageButton.Behaviors>
-                            </ImageButton>
+                                <ImageButton Grid.Column="2" WidthRequest="44" HeightRequest="44" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Source="close.png" 
+                                                 Command="{Binding DeleteExerciseCommand, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}" CommandParameter="{Binding }" BackgroundColor="Transparent" 
+                                                 IsVisible="{Binding IsDeleteVisible}">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+
+                                <ImageButton Grid.Column="2" WidthRequest="44" HeightRequest="44" Padding="10" HorizontalOptions="Center" VerticalOptions="Center" Source="unlink.png"
+                                             Command="{Binding LeaveSuperSetCommand, Source={RelativeSource AncestorType={x:Type viewModels:TrainingExercisesPageViewModel}}, x:DataType=viewModels:TrainingExercisesPageViewModel}" CommandParameter="{Binding}" BackgroundColor="Transparent"
+                                             IsVisible="{Binding IsLeaveSuperSetVisible}"
+                                             SemanticProperties.Description="{x:Static resx:AppResources.LeaveSuperSetString}"
+                                             ToolTipProperties.Text="{x:Static resx:AppResources.LeaveSuperSetString}">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                            </Grid>
+                        </Border>
+
+                        <!-- Line that joins neighbouring exercises of a superset. Outside the card, whose rounded corners would cut it; each half reaches the edge only when joined there -->
+                        <Grid RowDefinitions="*,*" RowSpacing="0" WidthRequest="4" Margin="6,0,0,0" HorizontalOptions="Start" InputTransparent="True"
+                              IsVisible="{Binding SuperSetBadge, Converter={StaticResource IsStringNotNullOrEmptyConverter}}">
+                            <BoxView Grid.Row="0" Color="{StaticResource Main}" BackgroundColor="Transparent" CornerRadius="2,2,0,0" Margin="0,8,0,0">
+                                <BoxView.Triggers>
+                                    <DataTrigger TargetType="BoxView" Binding="{Binding IsJoinedWithPrevious}" Value="True">
+                                        <Setter Property="Margin" Value="0"/>
+                                        <Setter Property="CornerRadius" Value="0"/>
+                                    </DataTrigger>
+                                </BoxView.Triggers>
+                            </BoxView>
+                            <BoxView Grid.Row="1" Color="{StaticResource Main}" BackgroundColor="Transparent" CornerRadius="0,0,2,2" Margin="0,-1,0,13">
+                                <BoxView.Triggers>
+                                    <DataTrigger TargetType="BoxView" Binding="{Binding IsJoinedWithNext}" Value="True">
+                                        <Setter Property="Margin" Value="0,-1,0,0"/>
+                                        <Setter Property="CornerRadius" Value="0"/>
+                                    </DataTrigger>
+                                </BoxView.Triggers>
+                            </BoxView>
                         </Grid>
-                    </Border>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
@@ -153,11 +180,25 @@
             <Button x:Name="MakeTrainingButton" Margin="0,5,0,0" CornerRadius="20" Text="{x:Static resx:AppResources.MakeTrainingString}" Command="{Binding MakeTrainingCommand}" 
                     FontSize="Body" />
 
-            <Grid x:Name="ExerciseActionGrid" HorizontalOptions="Fill" ColumnSpacing="5" Margin="5,0" ColumnDefinitions="*,*">
-                <Button Grid.Column="0" CornerRadius="20" Text="{x:Static resx:AppResources.CancelString}" Command="{Binding CancelActionCommand}" HorizontalOptions="Fill"
-                        TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"
-                        BackgroundColor="Transparent" BorderColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}" BorderWidth="1"/>
-                <Button Grid.Column="1" CornerRadius="20" Text="{Binding ExerciseActionString}" Command="{Binding StartActionCommand}" HorizontalOptions="Fill" Style="{StaticResource ActionButton}"/>
+            <Grid x:Name="ExerciseActionGrid" HorizontalOptions="Fill" ColumnSpacing="5" Margin="5,0" ColumnDefinitions="*,*" RowDefinitions="auto,auto">
+                <!-- Not a snackbar, which would cover the buttons -->
+                <Grid Grid.ColumnSpan="2" ColumnDefinitions="*,auto" ColumnSpacing="5" MinimumHeightRequest="44" Margin="5,0"
+                      IsVisible="{Binding SuperSetStatus, Converter={StaticResource IsStringNotNullOrEmptyConverter}}">
+                    <Label Text="{Binding SuperSetStatus}" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="{x:Static resx:AppResources.UndoString}" Command="{Binding UndoRemovalCommand}" IsVisible="{Binding CanUndoRemoval}"
+                            FontAttributes="Bold" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource MainText}, Dark={StaticResource Main}}"/>
+                </Grid>
+
+                <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" CornerRadius="20" Text="{Binding CloseActionString}" Command="{Binding CancelActionCommand}" HorizontalOptions="Fill"
+                        Style="{StaticResource SecondActionButton}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsStartActionVisible}" Value="True">
+                            <Setter Property="Grid.ColumnSpan" Value="1"/>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Grid.Row="1" Grid.Column="1" CornerRadius="20" Text="{Binding ExerciseActionString}" Command="{Binding StartActionCommand}" HorizontalOptions="Fill" Style="{StaticResource ActionButton}"
+                        IsVisible="{Binding IsStartActionVisible}"/>
             </Grid>
         </Grid>
         
