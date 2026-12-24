@@ -85,6 +85,12 @@ namespace TrainingDay.Maui.Services
 
         public async Task<bool> SendFirebaseTokenAsync(string token, string culture, string zone)
         {
+            // Firebase may not have issued a token yet (first start); the server rejects an empty one
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                return false;
+            }
+
             var model = new FirebaseTokenDto { Language = culture, Token = token, Zone = zone};
             var request = CreateRequest("/MobileTokens", Method.Post, model);
             var response = await _client.ExecuteAsync(request);
@@ -93,6 +99,11 @@ namespace TrainingDay.Maui.Services
 
         public async Task<bool> PostActionAsync(string token, MobileActions action)
 		{
+			if (string.IsNullOrWhiteSpace(token))
+			{
+				return false;
+			}
+
 			var model = new MobileActionDto { Action = action, Token = token };
 			var request = CreateRequest("/MobileTokens/action", Method.Post, model);
 			var response = await _client.ExecuteAsync(request);
