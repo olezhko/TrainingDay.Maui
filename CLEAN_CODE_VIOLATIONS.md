@@ -3,7 +3,7 @@
 Audit of `TrainingDay.Maui/` (Services, Extensions, Models, ViewModels, Views, Controls, Converters, Platforms) against standard clean-code principles: naming, method/class size & cohesion, DRY, error handling, encapsulation, and MVVM separation. Complements `PERFORMANCE_ISSUES.md` — items that are purely performance-related (sync DB on UI thread, N+1 queries, missing transactions) are only cross-referenced here, not re-explained, unless they also represent a distinct clean-code smell (e.g. a god class, a bug hidden by duplicated code).
 
 ## Summary
-_Last rescan: 2026-10-31._ 140 items listed: ✅ 45 fixed, 🟡 4 partially fixed, 91 open. Fixed in this rescan: LM-06, LM-10, GOD-02, GOD-03, NAME-13, DUP-04, DUP-06, DUP-08, DUP-09, DUP-11, DUP-14, PARAM-05, CATCH-07, CATCH-09, CATCH-12, ASYNC-02, MVVM-04, BUG-03. New: DEAD-11 (AI-request path left unused by the local questionnaire). Line numbers were refreshed for items that moved.
+_Last rescan: 2026-12-20._ 140 items listed: ✅ 51 fixed, 🟡 6 partially fixed, 83 open. Fixed in the 2026-12-20 rescan: NAME-12, MAGIC-15 (`HalfValueConverter` deleted), CATCH-08, STATIC-02 (not a leak); partly: LM-05, MAGIC-14. File sizes were refreshed; `TrainingImplementPage.xaml.cs` grew to 855 lines and `TrainingExercisesPageViewModel.cs` to 674. Earlier (2026-10-31) rescan: 45 fixed, 4 partially fixed, 91 open. Fixed in this rescan: LM-06, LM-10, GOD-02, GOD-03, NAME-13, DUP-04, DUP-06, DUP-08, DUP-09, DUP-11, DUP-14, PARAM-05, CATCH-07, CATCH-09, CATCH-12, ASYNC-02, MVVM-04, BUG-03. New: DEAD-11 (AI-request path left unused by the local questionnaire). Line numbers were refreshed for items that moved.
 
 ~130 violations found across 3 layers (Services/Extensions/Models, ViewModels, Views/Controls/Converters/Platforms) and 12 categories. The most structurally significant:
 
@@ -30,7 +30,8 @@ _Last rescan: 2026-10-31._ 140 items listed: ✅ 45 fixed, 🟡 4 partially fixe
 ### LM-04 — ViewModels/Pages/WeightViewAndSetPageViewModel.cs:185-265
 `PrepareChart()` — ~80 lines mixing chart-entry building, theme-color selection, and `LineChart` config with dozens of magic numbers.
 
-### LM-05 — ViewModels/DataManageViewModel.cs:53-146
+### LM-05 — ViewModels/DataManageViewModel.cs:53-146 — 🟡 PARTIAL
+*Progress (rescan 2026-12-20):* `SetRepositoryData` now runs in one transaction (`PERFORMANCE_ISSUES.md` DATA-10); it is still one long method.
 `SetRepositoryData()` — ~90 lines sequentially importing 7 entity types with ad hoc id-remapping dictionaries, no transaction.
 
 ### LM-06 — ViewModels/Pages/ExerciseListPageViewModel.cs:119-184 — ✅ FIXED
@@ -69,6 +70,7 @@ Owns CRUD for 10+ unrelated entities (exercises, trainings, weight notes, last-t
 `DeleteSuperSetsByTrainingId` loops `SuperSetEntity` items but calls `DeleteTrainingExerciseItem(item.Id)` instead of `DeleteSuperSetItem(item.Id)` — deletes rows from the wrong table. Root cause: copy-pasted "load all, filter, delete" boilerplate with no reuse. (`PERFORMANCE_ISSUES.md` DATA-04.)
 
 ### GOD-04 — ViewModels/Pages/TrainingExercisesPageViewModel.cs (590 lines)
+*Still open (rescan 2026-12-20):* Now 674 lines. The superset changes of 2026-12-20 (badge marks, Done / Undo mode) moved some logic to `TrainingViewModel`, but the page view model still grew.
 ~14 commands mixing training loading, exercise CRUD, superset creation, move/copy workflow, drag-and-drop reordering, and file sharing.
 
 ### GOD-05 — ViewModels/Pages/TrainingsPageViewModel.cs (1005 lines — grew from 546)
@@ -125,7 +127,8 @@ Parameter/variable named `co` — cryptic single-letter abbreviation.
 Class is named `IsNoItemsConverter` but `Convert` returns `true` when `count > 0` (items exist) — the name is the exact opposite of the behavior.
 *Fix:* converter removed, replaced by toolkit `IsListNotNullOrEmptyConverter`. This also fixed a bug: the `ObservableCollection<object>` type check never matched `ObservableCollection<TrainingViewModel>`, so the training list on `TrainingExercisesMoveOrCopy` was always hidden.
 
-### NAME-12 — Converters/HalfValueConverter.cs:7-17
+### NAME-12 — Converters/HalfValueConverter.cs:7-17 — ✅ FIXED
+*Fixed (rescan 2026-12-20):* `HalfValueConverter` was deleted.
 Name implies halving a value; logic actually divides by an arbitrary `offset` and subtracts a magic `4` — name doesn't describe the transform.
 
 ### NAME-13 — Controls/ToolTipControl.xaml.cs:134 — ✅ FIXED
@@ -149,6 +152,7 @@ Notification IDs `100`–`105` as separate static properties instead of a named 
 `items.Take(10)` — undocumented cache-size limit as a bare literal.
 
 ### MAGIC-05 — Extensions/ConstantKeys.cs:10-11
+*Still open (rescan 2026-12-20):* Now `"1.3.5"` and `179`; the csproj is `1.3.5.6`.
 `Version => "1.3.4"` and `ExerciseMaxCodeNum = 144` will silently drift out of sync with the actual csproj version / exercise resource data.
 
 ### MAGIC-06 — ViewModels/Pages/PreparedTrainingsPageViewModel.cs (10 call sites)
@@ -178,10 +182,12 @@ Branches compare localized `DisplayActionSheetAsync` result strings against `App
 Button size `45`, corner radius `20`, separator-width formula `(45 + 2)`, threshold `15` — unexplained repeated pixel values.
 *Fix:* size is the `StepSize` property (corner radius derived from it); spacing and minimum line width are the `HeaderSpacing` / `MinLineWidth` constants.
 
-### MAGIC-14 — Views/TrainingImplementPage.xaml.cs:269,473,654
+### MAGIC-14 — Views/TrainingImplementPage.xaml.cs:269,473,654 — 🟡 PARTIAL
+*Progress (rescan 2026-12-20):* The 10 s warning and the `restSeconds = 120` default are gone (rest length is `Settings.RestSeconds`, timing is in `RestTimer`). `Task.Delay(1500)` for the confetti (:544) is still a bare literal.
 `TimeSpan.FromSeconds(10)` warning threshold, `Task.Delay(1500)` confetti duration, `restSeconds = 120` default — unexplained literals.
 
-### MAGIC-15 — Converters/HalfValueConverter.cs:11,16
+### MAGIC-15 — Converters/HalfValueConverter.cs:11,16 — ✅ FIXED
+*Fixed (rescan 2026-12-20):* `HalfValueConverter` was deleted.
 `0.00001` epsilon and `- 4` offset have no named constant or comment.
 
 ### MAGIC-16 — Converters/IsEmptyStringConverter.cs:11 — ✅ FIXED
@@ -345,6 +351,7 @@ Leftover `Console.WriteLine("Invoking click command")` / `"Invoking long click c
 `OnDetached()` sets `_attached = false;` twice — once inside `#if __IOS__`, once unconditionally after — redundant/confused cleanup.
 
 ### DEAD-11 — Services/WorkoutService.cs:42, Services/DataService.cs:77, Mappers/TrainingExerciseMapper.cs:135-195 — 🆕
+*Still open (rescan 2026-12-20):* Still there: `TrainingExerciseMapper.ToWeightAndRepsString(int, ExerciseQueryResponse)` (:141) and `IDataService.GetExercisesByQueryAsync`.
 Since the workout questionnaire builds workouts locally (`WorkoutQuestinariumService`), the AI-request path has no callers: `WorkoutService.CreateWorkoutAsync`, `IDataService.GetExercisesByQueryAsync` (`/exercises/query`), and `TrainingExerciseMapper.ToWeightAndRepsString(int, ExerciseQueryResponse)` + `TryGetReps` (LM-02, NAME-02, CATCH-04).
 *Note:* kept on purpose while the API path is paused ("for now"); delete it, or wire it back, once that decision is final.
 
@@ -374,7 +381,8 @@ Per-exercise loop in `UpdateExerciseNameAndDescription` only `Console.WriteLine`
 `catch { }` in `UpdateFirebaseToken()` — silently swallows all exceptions.
 *Fix:* `UpdateFirebaseToken()` was removed from the view model (`PERFORMANCE_ISSUES.md` NET-01).
 
-### CATCH-08 — ViewModels/DataManageViewModel.cs:164-167
+### CATCH-08 — ViewModels/DataManageViewModel.cs:164-167 — ✅ FIXED
+*Fixed (rescan 2026-12-20):* The import loop uses `TryGetValue` instead of an empty `catch` (APP_AUDIT.md W-04).
 `catch { }` inside the `TrainingExercises` import loop — silently drops import failures.
 
 ### CATCH-09 — ViewModels/Pages/WorkoutQuestinariumPageViewModel.cs:117-120 — ✅ FIXED
@@ -439,7 +447,8 @@ Public sync `UpdateItems()` wraps `async void LoadItemsAsync()` — awaitability
 `CollectionChanged` is declared `static`, but every `StepProgressBar` instance subscribes an instance handler in its constructor and never unsubscribes. Every instance ever constructed is kept alive for the app's lifetime. Worse: because the event is static, a collection change on *any* instance's `ItemsSource` fires the handler on *every* `StepProgressBar` ever created, including ones on pages already navigated away from. (`PERFORMANCE_ISSUES.md` SVC-03.)
 *Fix:* each control subscribes its own handler to its own `ItemsSource` and unsubscribes when `ItemsSource` changes.
 
-### STATIC-02 — Views/TrainingImplementPage.xaml.cs:47,215
+### STATIC-02 — Views/TrainingImplementPage.xaml.cs:47,215 — ✅ FIXED
+*Fixed (rescan 2026-12-20):* Not a leak: `StepProgressBarControl` is a child of the page, so the handler can't outlive it. The page no longer unsubscribes `PropertyChanged` either (see `PERFORMANCE_ISSUES.md`).
 `StepProgressBarControl.CurrentItemChanged +=` subscribed in the constructor but never unsubscribed (only `PropertyChanged` is unsubscribed in `OnDisappearing`).
 
 ### STATIC-03 — Controls/ToolTipControl.xaml.cs:228
@@ -510,11 +519,11 @@ Crash-recovery deserialization and manual entity reconstruction done in the page
 
 ## 14. Overly Long Files
 
-### FILE-01 — Services/Repository.cs — 485 lines (see GOD-01)
-### FILE-02 — ViewModels/Pages/TrainingExercisesPageViewModel.cs — 590 lines (see GOD-04)
+### FILE-01 — Services/Repository.cs — 489 lines (see GOD-01)
+### FILE-02 — ViewModels/Pages/TrainingExercisesPageViewModel.cs — 674 lines (see GOD-04)
 ### FILE-03 — ViewModels/Pages/TrainingsPageViewModel.cs — 1005 lines (see GOD-05)
-### FILE-04 — Views/FilterPage.xaml.cs — 714 lines (see GOD-08)
-### FILE-05 — Views/TrainingImplementPage.xaml.cs — 695 lines (see GOD-07)
+### FILE-04 — Views/FilterPage.xaml.cs — 719 lines (see GOD-08)
+### FILE-05 — Views/TrainingImplementPage.xaml.cs — 855 lines (see GOD-07)
 
 ---
 

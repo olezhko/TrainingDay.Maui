@@ -60,6 +60,7 @@ v1.3.4
 - ✨ Workout Screen Polish — larger tap targets for adding and removing sets, and a consistent green indicator for finished sets across all exercise types.
 
 v1.3.5
+- 🔗 Clearer Supersets in Your Workout — exercises of a superset are joined by an orange line and labelled 1A, 1B, 2A…, the same letters you see while training. Creating a superset now also moves its exercises next to each other, and taking an exercise out of one is a single tap that you can undo.
 - 📈 Exercise Progress — a new Progress screen (open it from Statistics) lists every exercise you've trained at least twice, with its latest result, the change over the selected period (Month / 3 Months / Year / All) and a sparkline. Search by name, and tap an exercise for a full chart.
 - 📊 Detailed Exercise Charts — switch between max weight, estimated 1RM, volume and max reps (or total reps / best time, depending on the exercise type), compare first vs. latest results, and see your all-time personal records.
 - 🏆 New Personal Records — after finishing a workout, a popup celebrates any exercise where you beat your previous best.

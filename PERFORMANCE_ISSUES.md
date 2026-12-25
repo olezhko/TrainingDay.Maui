@@ -2,18 +2,17 @@
 
 ## Summary
 
-_Last rescan: 2026-10-31._
+_Last rescan: 2026-12-20_ (includes uncommitted changes on `release/release_1.3.5`).
 
 | | Count |
 |---|---|
 | Issues listed below | 57 |
-| ✅ Fixed | 19 (VM-01, VM-03, VM-06, VM-07, VM-10, VM-11, VM-12, VM-15, VM-16, XAML-01, XAML-04, DATA-01, DATA-03, DATA-04, DATA-05, DATA-12, SVC-03, NET-01, CS-03) |
-| 🟡 Partially addressed (still open) | 6 (DATA-02, IMPL-01, VM-04, VM-08, VM-18, XAML-05) |
-| ❌ Still open | 18 |
-| 🆕 Open issues from the previous rescan | 14 (VM-17, XAML-07, UI-01 partially) |
-| **Total open** | **38** |
+| ✅ Fixed | 27 (VM-01, VM-03, VM-06, VM-07, VM-10, VM-11, VM-12, VM-13, VM-14, VM-15, VM-16, VM-17, XAML-01, XAML-03, XAML-04, XAML-08, DATA-01, DATA-03, DATA-04, DATA-05, DATA-10, DATA-12, SVC-03, NET-01, CS-03, CS-05, UI-02) |
+| 🟡 Partially addressed (still open) | 8 (DATA-02, IMPL-01, VM-04, VM-08, VM-18, XAML-05, CS-02, SVC-04) |
+| ❌ / 🆕 Still open | 22 |
+| **Total open** | **30** |
 
-Fixed in the 2026-10-31 rescan: VM-03, VM-11, VM-12, VM-16, NET-01, CS-03. Line numbers were refreshed for the items that moved. Status markers: ✅ fixed · 🟡 partially fixed · ❌ open · 🆕 new.
+Fixed in the 2026-12-20 rescan: VM-13, VM-14, VM-17, XAML-03, XAML-08, DATA-10, CS-05, UI-02; partly fixed: CS-02, SVC-04. Each changed item has a dated note under its title. Fixed in the 2026-10-31 rescan: VM-03, VM-11, VM-12, VM-16, NET-01, CS-03. Line numbers were refreshed for the items that moved. Status markers: ✅ fixed · 🟡 partially fixed · ❌ open · 🆕 new.
 
 ---
 
@@ -117,7 +116,8 @@ The `Items` `ObservableCollection` is still replaced on every search keystroke (
 ### ✅ VM-10 — ExerciseListPageViewModel.cs:110 — FIXED
 `BaseItems` is now only built once (`if (!BaseItems.Any())`).
 
-### ❌ VM-13 — TrainingViewModel.cs:57
+### ✅ VM-13 — TrainingViewModel.cs:57 — FIXED
+*Fixed (rescan 2026-12-20):* No binding uses `ExercisesBySuperSet` any more; its only caller is `TrainingImplementPage` (:124), once when a workout starts.
 The `ExercisesBySuperSet` property rebuilds an `ObservableCollection` on every binding access.
 **Fix:** Cache result, invalidate on `Exercises.CollectionChanged`.
 
@@ -128,7 +128,8 @@ Now `ItemSizingStrategy="MeasureFirstItem"`.
 7-level nested layout per cell. The same pattern is in TrainingExercisesPage.xaml and ExerciseItemPage.xaml, and each muscle tag is still wrapped in `AbsoluteLayout > Border > Label` (line 100).
 **Fix:** Flatten hierarchy, remove unnecessary wrapper Grid and AbsoluteLayout.
 
-### ❌ XAML-03 — HistoryTrainingExercisesPage.xaml:56
+### ✅ XAML-03 — HistoryTrainingExercisesPage.xaml:56 — FIXED
+*Fixed (rescan 2026-12-20):* History and Feed detail now have one sets `FlexLayout` switched by `DataTrigger`; `ExerciseView` has only the muscles one.
 Two FlexLayouts are always created per row, and only `IsVisible` is toggled.
 **Rescan note:** the same pattern exists in `SocialWorkoutDetailPage.xaml:72/87` and `Controls/ExerciseView.xaml:45/70`.
 **Fix:** Use `DataTemplateSelector` to create only the needed template.
@@ -137,7 +138,8 @@ Two FlexLayouts are always created per row, and only `IsVisible` is toggled.
 N individual UPDATE calls in `UpdateExerciseNameAndDescription` without a transaction, plus an O(n·m) `inits.FirstOrDefault` per exercise.
 **Fix:** Build a `Dictionary<int, BaseExercise>` by CodeNum; `database.UpdateAll(toUpdate)` inside `RunInTransaction`.
 
-### ❌ DATA-10 — DataManageViewModel.cs:85
+### ✅ DATA-10 — DataManageViewModel.cs:85 — FIXED
+*Fixed (rescan 2026-12-20):* Import runs in one `RunInTransaction` (`DataManageViewModel.cs:94`).
 Import (`SetRepositoryData`) runs 2000+ individual INSERTs without a transaction.
 **Fix:** Wrap all inserts in `database.RunInTransaction(() => { ... })`.
 
@@ -149,7 +151,8 @@ No `[Indexed]` on the `TrainingId`, `ExerciseId`, `LastTrainingId` foreign key c
 Every app start re-serializes the description of all ~150 exercises (now `System.Text.Json`) and issues an UPDATE per exercise. There is no change detection and no transaction.
 **Fix:** Store a resource version/hash in `Settings` and skip when unchanged; otherwise batch in `RunInTransaction`.
 
-### ❌ CS-02 — DataManageViewModel.cs:54
+### 🟡 CS-02 — DataManageViewModel.cs:54
+*Progress (rescan 2026-12-20):* Import reads with `File.ReadAllTextAsync` and export writes with `WriteAllTextAsync`. Parsing and the DB writes still run on the UI thread, and `File.ReadAllText` (:344) is still sync.
 `File.ReadAllText` + JSON deserialization + DB writes all block the UI thread. Export (`BuildExportJson` + `File.WriteAllText`, :205, :244) does the same.
 **Fix:** Use `File.ReadAllTextAsync` + `Task.Run` for parse and DB writes.
 
@@ -165,7 +168,8 @@ HTTP calls have no `CancellationToken`, so requests continue after navigation.
 `LoadImage()` runs from `Loaded` **and** from each of the `CodeNum` / `ExerciseId` property-changed callbacks, so a recycled cell hits the DB 2–3× per bind. `GetImage` filters by `Url`, which is not indexed, so each hit is a full table scan. Images are decoded at full resolution into a 60×60 view.
 **Fix:** Coalesce into one load after both properties are set, index `Url` (or key by CodeNum), cache decoded/downsampled bytes in memory.
 
-### 🆕 DATA-14 — Views/ExerciseItemPage.xaml.cs:71
+### ❌ DATA-14 — Views/ExerciseItemPage.xaml.cs:71
+*Still open (rescan 2026-12-20):* Unchanged: `ExerciseItemPage.xaml.cs:73` always inserts a new `ImageEntity`.
 Saving a custom exercise with an image **always inserts a new `ImageEntity`** (Id = 0), even when one exists for `new_{id}`. The images table grows on every save, and `Find` returns the oldest row, so a stale image is shown. Deleting an exercise never deletes its image.
 **Fix:** Look up the existing row and update it; delete the image in `Remove_clicked`.
 
@@ -211,7 +215,8 @@ Multi-row writes are not wrapped in `RunInTransaction`, so each row is a separat
 
 **Fix:** Wrap each in `RunInTransaction`; replace delete loops with single `DELETE ... WHERE`.
 
-### 🆕 XAML-07 — Compiled bindings missing on most pages
+### ❌ XAML-07 — Compiled bindings missing on most pages
+*Still open (rescan 2026-12-20):* 23 of 34 XAML files declare `x:DataType` now, but the five pages listed here still have none.
 Only 13 XAML files declare `x:DataType`. These busy pages still use slower reflection-based bindings for every cell:
 - TrainingsPage
 - BlogsPage
@@ -233,7 +238,8 @@ Exercises already in the workout are kept in a `HashSet<int> existedExerciseIds`
 ### ✅ VM-12 — ExerciseListPageViewModel.cs:78-88 — FIXED
 `ApplyQueryAttributes` marks items with one `HashSet` lookup each; the nested `FirstOrDefault` loop is gone.
 
-### ❌ VM-14 — TrainingViewModel.cs:183
+### ✅ VM-14 — TrainingViewModel.cs:183 — FIXED
+*Fixed (rescan 2026-12-20):* `GetSuperSetNum` is gone (uncommitted). `TrainingViewModel.UpdateSuperSetMarks` numbers all supersets in one pass.
 The LINQ chain in `GetSuperSetNum` is repeated on every `AddExercise` call, which makes loading a training O(n²).
 **Fix:** Compute distinct superset IDs once before the loop.
 
@@ -259,7 +265,8 @@ Each description field has both an Editor and a Label, and both are always creat
 ### ✅ CS-03 — WorkoutQuestinariumPageViewModel.cs — FIXED
 `PrepareRequest()` and its `StringBuilder` were removed; the questionnaire now builds the workout locally through `WorkoutQuestinariumService`.
 
-### 🆕 VM-17 — Commands allocated per property access (remaining sites)
+### ✅ VM-17 — Commands allocated per property access (remaining sites) — FIXED
+*Fixed (rescan 2026-12-20):* All listed sites now use `field ??= new ...`.
 Same anti-pattern as the fixed VM-07:
 - DataManageViewModel.cs:40-41
 - Controls/ExerciseView.xaml.cs:10
@@ -278,7 +285,8 @@ Same anti-pattern as the fixed VM-07:
 Each refresh or next page synchronously reads the whole `Exercises` table on the UI thread. `MergeExercises` then does `FirstOrDefault` per exercise, which is O(workouts × exercises × library).
 **Fix:** Cache a `Dictionary<int CodeNum, ExerciseEntity>` once per session.
 
-### 🆕 XAML-08 — Controls/SuperSetControl.xaml:152
+### ✅ XAML-08 — Controls/SuperSetControl.xaml:152 — FIXED
+*Fixed (rescan 2026-12-20):* `SuperSetControl` no longer has a `CollectionView`; sets use `BindableLayout`.
 A `CollectionView` (line 152) is nested inside a `ScrollView` (line 109). It cannot virtualize and measures all items.
 **Fix:** Use `BindableLayout` on a `VerticalStackLayout` for the small set list.
 
@@ -287,21 +295,25 @@ A `CollectionView` (line 152) is nested inside a `ScrollView` (line 109). It can
 **Progress:** loading a filter now redraws once (`FilterPageViewModel` raises a single `SelectedMuscles` change) instead of once per muscle (~20×).
 **Fix:** Pre-parse points once (static `SKPoint[]`), cache paths per scale.
 
-### 🆕 UI-02 — Views/TrainingImplementPage.xaml.cs:305
+### ✅ UI-02 — Views/TrainingImplementPage.xaml.cs:305 — FIXED
+*Fixed (rescan 2026-12-20):* `PlaySound` and the ringtone are gone; the rest has no sound on purpose.
 `PlaySound()` creates a new Android `Ringtone` on every tick during the last 10 s of rest, without stopping or releasing the previous one.
 **Fix:** Keep one `Ringtone` / `SoundPool` instance; play once per threshold crossing.
 
-### 🆕 SVC-04 — Services/DataService.cs:65, :30
+### 🟡 SVC-04 — Services/DataService.cs:65, :30
+*Progress (rescan 2026-12-20):* `GetBlogAsync` now has a 10 s timeout of its own (uncommitted). It still creates a new `JsonSerializerOptions` on each call.
 - `GetBlogAsync` allocates a new `JsonSerializerOptions` on every call, which discards the serializer metadata cache.
 - The shared `RestClient` has a **2 s** timeout for all endpoints, including `/exercises/query` (AI generation) and full blog content, so on slow networks requests may fail and be retried by the user.
 
 **Fix:** `static readonly JsonSerializerOptions`; per-request timeouts for long endpoints.
 
-### 🆕 CS-05 — DataManageViewModel.cs:75-82
+### ✅ CS-05 — DataManageViewModel.cs:75-82
+*Fixed (rescan 2026-12-20):* Import failures log only the exception (`LoggingService.TrackError`).
 On import failure, the **entire file content** (potentially megabytes) is attached to the telemetry event.
 **Fix:** Log size/hash or a truncated prefix only.
 
-### 🆕 MEM-01 — MauiProgram.cs:54-82
+### ❌ MEM-01 — MauiProgram.cs:54-82
+*Still open (rescan 2026-12-20):* Unchanged: pages and view models are still singletons, except the Progress pages.
 All pages and ViewModels are registered as singletons, so their visual trees and data stay in memory for the app's lifetime. This includes the per-workout detail page `TrainingExercisesPage` and Login/Register/ForgotPassword.
 **Fix:** Register detail and auth pages (+ VMs) as `Transient`.
 
@@ -311,10 +323,10 @@ All pages and ViewModels are registered as singletons, so their visual trees and
 
 - **DATA-14** (above) — duplicate image rows, so a stale image is shown.
 - ~~`StatisticsViewModel.cs:57` — "most often day" orders by `DayOfWeek` instead of by count, so it always returns the earliest weekday present.~~ ✅ Fixed: it now orders by count.
-- `TrainingExercisesPageViewModel.cs:265-268` — `CreateSuperSet` shows the "need ≥ 2 exercises" alert but has no `return`, so it still creates the superset.
+- ~~`TrainingExercisesPageViewModel.cs:265-268` — `CreateSuperSet` shows the "need ≥ 2 exercises" alert but has no `return`, so it still creates the superset.~~ ✅ Fixed (APP_AUDIT.md W-07). In the superset mode the Create button now appears only once 2 exercises are selected.
 - ~~`ExerciseListPage.xaml.cs` — `SearchButtonPressed` stops working after the first navigation away.~~ ✅ Fixed: the handler is now wired in XAML (`ExerciseListPage.xaml:34`).
-- `TrainingImplementPage.xaml.cs:46/215` — `StepProgressBarControl.PropertyChanged` is subscribed in the constructor but unsubscribed in `OnDisappearing`, so it stops working if the page appears again.
-- `SocialWorkoutsService.cs:50` — `GetFeedAsync` doesn't call `EnsureValidTokenAsync()`, unlike the other authorized calls.
+- ~~`TrainingImplementPage.xaml.cs:46/215` — `StepProgressBarControl.PropertyChanged` is subscribed in the constructor but unsubscribed in `OnDisappearing`, so it stops working if the page appears again.~~ ✅ Fixed: it is no longer unsubscribed (:51); the control belongs to the page.
+- `SocialWorkoutsService.cs:53` — `GetFeedAsync` doesn't call `EnsureValidTokenAsync()`, unlike the other authorized calls. Still open (2026-12-20).
 
 ---
 

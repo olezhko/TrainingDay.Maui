@@ -89,6 +89,29 @@ public class TrainingExerciseViewModel : ExerciseViewModel
         }
     }
 
+    private string superSetBadge = string.Empty;
+
+    /// <summary>Superset number and the exercise's letter in it, e.g. "1A"; empty outside a superset. Set by <see cref="TrainingViewModel.UpdateSuperSetMarks"/>.</summary>
+    public string SuperSetBadge { get => superSetBadge; set => SetProperty(ref superSetBadge, value); }
+
+    private string superSetDescription = string.Empty;
+
+    /// <summary>The badge for screen readers, e.g. "Superset 1, A".</summary>
+    public string SuperSetDescription { get => superSetDescription; set => SetProperty(ref superSetDescription, value); }
+
+    private bool isFirstInSuperSet;
+    public bool IsFirstInSuperSet { get => isFirstInSuperSet; set => SetProperty(ref isFirstInSuperSet, value); }
+
+    private bool isJoinedWithPrevious;
+
+    /// <summary>The exercise right above belongs to the same superset.</summary>
+    public bool IsJoinedWithPrevious { get => isJoinedWithPrevious; set => SetProperty(ref isJoinedWithPrevious, value); }
+
+    private bool isJoinedWithNext;
+
+    /// <summary>The exercise right below belongs to the same superset.</summary>
+    public bool IsJoinedWithNext { get => isJoinedWithNext; set => SetProperty(ref isJoinedWithNext, value); }
+
     public ObservableCollection<WeightAndRepsViewModel> WeightAndRepsItems
     {
         get => weightAndRepsItems;
@@ -196,8 +219,19 @@ public class TrainingExerciseViewModel : ExerciseViewModel
     public bool IsCheckBoxVisible
     {
         get => isCheckBoxVisible;
-        set => SetProperty(ref isCheckBoxVisible, value);
+        set => SetProperty(ref isCheckBoxVisible, value, onChanged: () => OnPropertyChanged(nameof(IsDeleteVisible)));
     }
+
+    private bool isLeaveSuperSetVisible;
+
+    /// <summary>The card shows "remove from superset" instead of the checkbox or delete.</summary>
+    public bool IsLeaveSuperSetVisible
+    {
+        get => isLeaveSuperSetVisible;
+        set => SetProperty(ref isLeaveSuperSetVisible, value, onChanged: () => OnPropertyChanged(nameof(IsDeleteVisible)));
+    }
+
+    public bool IsDeleteVisible => !IsCheckBoxVisible && !IsLeaveSuperSetVisible;
 
     public static TrainingExerciseViewModel Create(ExerciseEntity exercise)
     {

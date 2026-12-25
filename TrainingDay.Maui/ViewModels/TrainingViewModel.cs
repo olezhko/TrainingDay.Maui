@@ -1,6 +1,5 @@
 ﻿using System.Collections.ObjectModel;
-using System.Text.Json;
-using TrainingDay.Common.Extensions;
+using System.Collections.Specialized;
 using TrainingDay.Maui.Extensions;
 using TrainingDay.Maui.Mappers;
 using TrainingDay.Maui.Models;
@@ -56,7 +55,19 @@ public class TrainingViewModel : BaseViewModel
 
     public ObservableCollection<SuperSetViewModel<TrainingExerciseViewModel>> ExercisesBySuperSet => PrepareSuperSets();
 
-    public ObservableCollection<TrainingExerciseViewModel> Exercises { get; set; }
+    private ObservableCollection<TrainingExerciseViewModel> exercises = [];
+
+    public ObservableCollection<TrainingExerciseViewModel> Exercises
+    {
+        get => exercises;
+        set
+        {
+            exercises.CollectionChanged -= OnExercisesChanged;
+            exercises = value;
+            exercises.CollectionChanged += OnExercisesChanged;
+            UpdateSuperSetMarks();
+        }
+    }
 
     public TrainingViewModel()
     {
@@ -162,7 +173,6 @@ public class TrainingViewModel : BaseViewModel
 
     public void AddExercise(TrainingExerciseViewModel exercise)
     {
-        exercise.SuperSetNum = GetSuperSetNum(Exercises, exercise);
         Exercises.Add(exercise);
     }
 
@@ -183,26 +193,92 @@ public class TrainingViewModel : BaseViewModel
         Exercises.Remove(exercise);
     }
 
-    public static int GetSuperSetNum(ObservableCollection<TrainingExerciseViewModel> allItems, TrainingExerciseViewModel item)
+    private void OnExercisesChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdateSuperSetMarks();
+
+    /// <summary>Puts the exercises into a superset and moves them together, right after the first of them, keeping their order.</summary>
+    public void JoinIntoSuperSet(IReadOnlyList<TrainingExerciseViewModel> selected, int superSetId)
     {
-        if (item.SuperSetId == 0)
-            return 0;
+        var members = selected.OrderBy(Exercises.IndexOf).ToList();
+        foreach (var exercise in members)
+        {
+            exercise.SuperSetId = superSetId;
+        }
 
-        var uniqueSuperSetIds = allItems
-            .Where(x => x.SuperSetId != 0)
-            .Select(x => x.SuperSetId)
-            .Distinct()
-            .ToList();
+        for (int i = 1; i < members.Count; i++)
+        {
+            var index = Exercises.IndexOf(members[i]);
+            var target = Exercises.IndexOf(members[i - 1]) + 1;
+            if (index != target)
+            {
+                Exercises.Move(index, target);
+            }
+        }
 
-        int index = uniqueSuperSetIds.IndexOf(item.SuperSetId);
-        if (index < 0) // new item with new SuperSetId
-            return uniqueSuperSetIds.Count + 1;
-
-        return index >= 0 ? index + 1 : 0;
+        UpdateSuperSetMarks();
     }
 
-    public int GetNewSuperSetNum()
+    /// <summary>Takes the exercise out of its superset; the superset is dissolved when only one exercise would remain.</summary>
+    public SuperSetRemoval LeaveSuperSet(TrainingExerciseViewModel exercise)
     {
-        return (from exercise in Exercises where exercise.SuperSetId != 0 select exercise.SuperSetNum).Prepend(0).Max() + 1;
+        var superSetId = exercise.SuperSetId;
+        var members = Exercises.Where(item => item.SuperSetId == superSetId).ToList();
+        var isDissolved = members.Count <= 2;
+        var removal = new SuperSetRemoval(superSetId, isDissolved ? members : [exercise], isDissolved);
+        SetSuperSet(removal.Exercises, 0);
+        return removal;
+    }
+
+    /// <summary>Undoes <see cref="LeaveSuperSet"/>. A dissolved superset comes back under a new id.</summary>
+    public void RestoreSuperSet(SuperSetRemoval removal, int superSetId) => SetSuperSet(removal.Exercises, superSetId);
+
+    private void SetSuperSet(IEnumerable<TrainingExerciseViewModel> members, int superSetId)
+    {
+        foreach (var exercise in members)
+        {
+            exercise.SuperSetId = superSetId;
+        }
+
+        UpdateSuperSetMarks();
+    }
+
+    /// <summary>
+    /// Recalculates superset numbers, letters and joins from the current order. Runs by itself when
+    /// <see cref="Exercises"/> changes; call it after changing an exercise's <see cref="TrainingExerciseViewModel.SuperSetId"/>.
+    /// </summary>
+    public void UpdateSuperSetMarks()
+    {
+        var superSetIds = new List<int>();
+        var memberCounts = new Dictionary<int, int>();
+        for (int i = 0; i < Exercises.Count; i++)
+        {
+            var exercise = Exercises[i];
+            var id = exercise.SuperSetId;
+            if (id <= 0)
+            {
+                exercise.SuperSetNum = 0;
+                exercise.SuperSetBadge = string.Empty;
+                exercise.SuperSetDescription = string.Empty;
+                exercise.IsFirstInSuperSet = false;
+                exercise.IsJoinedWithPrevious = false;
+                exercise.IsJoinedWithNext = false;
+                continue;
+            }
+
+            if (!superSetIds.Contains(id))
+            {
+                superSetIds.Add(id);
+            }
+
+            var position = memberCounts.GetValueOrDefault(id);
+            memberCounts[id] = position + 1;
+            var letter = (char)('A' + position);
+
+            exercise.SuperSetNum = superSetIds.IndexOf(id) + 1;
+            exercise.SuperSetBadge = $"{exercise.SuperSetNum}{letter}";
+            exercise.SuperSetDescription = $"{AppResources.SuperSetString} {exercise.SuperSetNum}, {letter}";
+            exercise.IsFirstInSuperSet = position == 0;
+            exercise.IsJoinedWithPrevious = i > 0 && Exercises[i - 1].SuperSetId == id;
+            exercise.IsJoinedWithNext = i < Exercises.Count - 1 && Exercises[i + 1].SuperSetId == id;
+        }
     }
 }

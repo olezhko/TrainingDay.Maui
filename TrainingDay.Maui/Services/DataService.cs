@@ -21,6 +21,8 @@ namespace TrainingDay.Maui.Services
 
     public class DataService : IDisposable, IDataService
     {
+		private static readonly TimeSpan BlogTimeout = TimeSpan.FromSeconds(10);
+
 		private readonly RestClient _client;
 
 		public DataService()
@@ -49,7 +51,7 @@ namespace TrainingDay.Maui.Services
 
 		public async Task<IReadOnlyCollection<BlogResponse>> GetBlogsAsync(DateTime createdOffset)
 		{
-			var cultureId = Settings.CultureName.Contains("en", StringComparison.OrdinalIgnoreCase) ? 1 : 2;
+			var cultureId = Settings.CultureName.Contains("en", StringComparison.OrdinalIgnoreCase) ? 2 : 1;
 
 			string createdQuery = createdOffset.ToString("yyyy-MM-dd HH:mm:ss");
 
@@ -68,10 +70,17 @@ namespace TrainingDay.Maui.Services
             };
 
             var request = CreateRequest($"/mobileblogs/{id}", Method.Get);
+			request.Timeout = BlogTimeout;
 			var response = await _client.ExecuteAsync(request);
-			return response.IsSuccessful
-				? JsonSerializer.Deserialize<BlogResponse>(response.Content, options)
-				: null;
+			if (!response.IsSuccessful)
+			{
+				LoggingService.TrackError(new HttpRequestException(
+					$"Loading blog {id} failed: {response.ResponseStatus}, HTTP {(int)response.StatusCode}",
+					response.ErrorException));
+				return null;
+			}
+
+			return JsonSerializer.Deserialize<BlogResponse>(response.Content, options);
 		}
 
 		public async Task<ExerciseAiResponse> GetExercisesByQueryAsync(string query)
