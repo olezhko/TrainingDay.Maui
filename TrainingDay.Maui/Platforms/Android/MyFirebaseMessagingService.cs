@@ -32,7 +32,7 @@ namespace TrainingDay.Maui.Platforms.Android
 		private static async Task SendToken(string token)
 		{
 			var dataService = IPlatformApplication.Current.Services.GetService<IDataService>();
-            await dataService.SendFirebaseTokenAsync(token, CultureInfo.CurrentCulture.Name, TimeZoneInfo.Local.DisplayName);
+            await dataService.SendFirebaseTokenAsync(token, CultureInfo.CurrentCulture.Name, TimeZoneExtensions.GetCurrentUtcOffset());
 		}
 
 		public override void OnMessageReceived(RemoteMessage message)
