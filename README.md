@@ -21,7 +21,7 @@ Advanced Search & Filtering
 Quickly find exercises and filter them by muscle, difficulty and equipment (no equipment, barbell, dumbbell, resistance band). Muscles are grouped by body area (chest, back, shoulders, arms, abs, legs, other); tap a group name to select or clear the whole group.
 
 Rest Timer
-Tick a set and the rest starts by itself: a large countdown shows the time left and what comes next, with ±15 s and a Finish rest button. In a superset the rest starts after the full round. Prefer to do it yourself? Turn automatic rest off in the settings and use the Rest button. The rest time is set there too.
+Tick a set and the rest starts by itself: a large countdown shows the time left and what comes next, with ±15 s and a Finish rest button. A beep counts down the last 5 seconds, without stopping your music; you can turn it off in the settings. In a superset the rest starts after the full round. Prefer to do it yourself? Turn automatic rest off in the settings and use the Rest button. The rest time is set there too.
 
 Progress Tracking
 Log completed workouts and track your performance over time.

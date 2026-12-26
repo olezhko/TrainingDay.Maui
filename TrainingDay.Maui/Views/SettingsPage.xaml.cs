@@ -23,6 +23,7 @@ public partial class SettingsPage : ContentPage
         ShowAdvicesOnImplementingSwitch.IsToggled = Settings.IsShowAdvicesOnImplementing;
         ScreenOnImplementedSwitch.IsToggled = Settings.IsDisplayOnImplement;
         AutoRestSwitch.IsToggled = Settings.IsAutoRestEnabled;
+        RestSoundSwitch.IsToggled = Settings.IsRestSoundEnabled;
         RestPicker.Value = TimeSpan.FromSeconds(Settings.RestSeconds);
         RestPicker.PropertyChanged += RestPicker_PropertyChanged;
         NicknameEntry.Text = Settings.Nickname;
@@ -87,6 +88,11 @@ public partial class SettingsPage : ContentPage
     private void AutoRestSwitch_OnToggled(object sender, ToggledEventArgs e)
     {
         Settings.IsAutoRestEnabled = e.Value;
+    }
+
+    private void RestSoundSwitch_OnToggled(object sender, ToggledEventArgs e)
+    {
+        Settings.IsRestSoundEnabled = e.Value;
     }
 
     private void RestPicker_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

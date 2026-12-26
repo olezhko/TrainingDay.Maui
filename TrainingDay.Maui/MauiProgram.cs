@@ -88,10 +88,12 @@ namespace TrainingDay.Maui
 
 #if ANDROID
             builder.Services.AddTransient<IPushNotification, Platforms.Android.PushNotificationService>();
+            builder.Services.AddSingleton<IRestSoundPlayer, Platforms.Android.RestSoundPlayer>();
 #endif
 
 #if IOS
             builder.Services.AddSingleton<IPushNotification, Platforms.iOS.PushNotificationService>();
+            builder.Services.AddSingleton<IRestSoundPlayer, Platforms.iOS.RestSoundPlayer>();
 #endif
 
             Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("NoUnderLine", (handler, entry) =>

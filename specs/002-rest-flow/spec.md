@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Draft v4 — implemented, not released |
-| **Created** | 2026-12-15 · v2 same day: onboarding tooltip added (US-9) · v3: no sound or vibration at the end of a rest (US-4) · v4: Rest is an icon button in the bottom bar, the duration moves to Settings (US-5, US-6) |
+| **Created** | 2026-12-15 · v2 same day: onboarding tooltip added (US-9) · v3: no sound or vibration at the end of a rest (US-4) · v4: Rest is an icon button in the bottom bar, the duration moves to Settings (US-5, US-6) · v5 (2026-12-25): a beep counts down the last 5 seconds on both platforms (can be turned off in Settings), replacing the "no sound" part of US-4 |
 | **Repos affected** | TrainingDay-Maui (app) only |
 | **Next step** | [plan.md](plan.md) is written, using the proposed defaults in §8 → `tasks.md` |
 

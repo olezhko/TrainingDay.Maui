@@ -1014,6 +1014,12 @@
   <data name="RestNotificationFormat" xml:space="preserve">
     <value>Перерыв {0}</value>
   </data>
+  <data name="RestSound" xml:space="preserve">
+    <value>Звук в конце перерыва</value>
+  </data>
+  <data name="RestSoundTip" xml:space="preserve">
+    <value>Подаёт сигналы в последние 5 секунд перерыва</value>
+  </data>
   <data name="AutoRest" xml:space="preserve">
     <value>Начинать перерыв автоматически</value>
   </data>

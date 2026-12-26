@@ -1002,6 +1002,12 @@
   <data name="RestNotificationFormat" xml:space="preserve">
     <value>Pause {0}</value>
   </data>
+  <data name="RestSound" xml:space="preserve">
+    <value>Ton zum Pausenende</value>
+  </data>
+  <data name="RestSoundTip" xml:space="preserve">
+    <value>Piept in den letzten 5 Sekunden der Pause</value>
+  </data>
   <data name="AutoRest" xml:space="preserve">
     <value>Pause automatisch starten</value>
   </data>

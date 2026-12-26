@@ -1029,6 +1029,12 @@ Increase body temperature, activate the muscles and joints, and prepare the card
   <data name="RestNotificationFormat" xml:space="preserve">
     <value>Rest {0}</value>
   </data>
+  <data name="RestSound" xml:space="preserve">
+    <value>Rest countdown sound</value>
+  </data>
+  <data name="RestSoundTip" xml:space="preserve">
+    <value>Beeps during the last 5 seconds of a rest</value>
+  </data>
   <data name="AutoRest" xml:space="preserve">
     <value>Start rest automatically</value>
   </data>

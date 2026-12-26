@@ -83,6 +83,14 @@
                                           TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
                 </Grid>
 
+                <StackLayout>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{x:Static resx:AppResources.RestSound}" FontSize="Medium" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="RestSoundSwitch" Toggled="RestSoundSwitch_OnToggled" />
+                    </Grid>
+                    <Label Text="{x:Static resx:AppResources.RestSoundTip}" FontSize="Small" TextColor="Gray" />
+                </StackLayout>
+
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="{x:Static resx:AppResources.ShowAdvicesOnImplementing}" FontSize="Medium" VerticalOptions="Center" />
                     <Switch Grid.Column="1" x:Name="ShowAdvicesOnImplementingSwitch" Toggled="ShowAdvicesOnImplementingSwitch_OnToggled" />

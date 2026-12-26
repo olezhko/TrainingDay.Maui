@@ -1014,6 +1014,12 @@ Músculos aquecidos se contraem e relaxam melhor durante o treino, o que signifi
   <data name="RestNotificationFormat" xml:space="preserve">
     <value>Descanso {0}</value>
   </data>
+  <data name="RestSound" xml:space="preserve">
+    <value>Som no final do descanso</value>
+  </data>
+  <data name="RestSoundTip" xml:space="preserve">
+    <value>Emite bipes nos últimos 5 segundos do descanso</value>
+  </data>
   <data name="AutoRest" xml:space="preserve">
     <value>Iniciar o descanso automaticamente</value>
   </data>

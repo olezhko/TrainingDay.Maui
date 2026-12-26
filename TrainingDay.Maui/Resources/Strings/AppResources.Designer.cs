@@ -2717,6 +2717,24 @@ namespace TrainingDay.Maui.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Rest countdown sound.
+        /// </summary>
+        internal static string RestSound {
+            get {
+                return ResourceManager.GetString("RestSound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Beeps during the last 5 seconds of a rest.
+        /// </summary>
+        internal static string RestSoundTip {
+            get {
+                return ResourceManager.GetString("RestSoundTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start rest automatically.
         /// </summary>
         internal static string AutoRest {

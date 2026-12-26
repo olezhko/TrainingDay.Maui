@@ -6,12 +6,15 @@ namespace TrainingDay.Maui.Services;
 /// </summary>
 public sealed class RestTimer
 {
+    public const int CountdownSeconds = 5;
+
     public static readonly TimeSpan MaxRemaining = new(0, 59, 59);
 
     // wall clock on purpose: Android's monotonic clock stops in deep sleep
     private readonly TimeProvider timeProvider;
     private DateTimeOffset endsAt;
     private TimeSpan total;
+    private int lastCheckedSecond;
 
     public RestTimer(TimeProvider timeProvider)
     {
@@ -42,8 +45,25 @@ public sealed class RestTimer
 
         total = duration < MaxRemaining ? duration : MaxRemaining;
         endsAt = timeProvider.GetUtcNow() + total;
+        lastCheckedSecond = 0;
         IsRunning = true;
         return true;
+    }
+
+    /// <summary>
+    /// True once for each of the last <see cref="CountdownSeconds"/> seconds, however often it is polled.
+    /// Making the rest longer lets the countdown happen again.
+    /// </summary>
+    public bool TryTakeCountdownSecond()
+    {
+        var second = (int)Math.Ceiling(Remaining.TotalSeconds);
+        if (second == lastCheckedSecond)
+        {
+            return false;
+        }
+
+        lastCheckedSecond = second;
+        return second is > 0 and <= CountdownSeconds;
     }
 
     /// <summary>

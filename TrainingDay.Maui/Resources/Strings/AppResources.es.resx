@@ -1014,6 +1014,12 @@ Los músculos calientes se contraen y relajan mejor durante el entrenamiento, lo
   <data name="RestNotificationFormat" xml:space="preserve">
     <value>Descanso {0}</value>
   </data>
+  <data name="RestSound" xml:space="preserve">
+    <value>Sonido al final del descanso</value>
+  </data>
+  <data name="RestSoundTip" xml:space="preserve">
+    <value>Emite pitidos durante los últimos 5 segundos del descanso</value>
+  </data>
   <data name="AutoRest" xml:space="preserve">
     <value>Iniciar el descanso automáticamente</value>
   </data>

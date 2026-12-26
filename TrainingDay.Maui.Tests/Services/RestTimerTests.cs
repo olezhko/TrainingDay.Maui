@@ -90,12 +90,59 @@ public class RestTimerTests
         Assert.That(timer.Remaining, Is.EqualTo(TimeSpan.FromSeconds(10)));
     }
 
+    [Test]
+    public void Countdown_IsTakenOncePerSecond_InTheLastFive()
+    {
+        timer.Start(TimeSpan.FromSeconds(8));
+
+        Assert.That(CountCountdownSeconds(8), Is.EqualTo(5));
+    }
+
+    [Test]
+    public void Countdown_HappensAgain_WhenTheRestIsMadeLonger()
+    {
+        timer.Start(TimeSpan.FromSeconds(5));
+        Assert.That(CountCountdownSeconds(3), Is.EqualTo(3));
+
+        timer.Adjust(TimeSpan.FromSeconds(15));
+
+        Assert.That(CountCountdownSeconds(17), Is.EqualTo(5));
+    }
+
+    [Test]
+    public void Countdown_IsSilent_WhenNotRunningOrOver()
+    {
+        Assert.That(timer.TryTakeCountdownSecond(), Is.False);
+
+        timer.Start(TimeSpan.FromSeconds(60));
+        time.Advance(300);
+
+        Assert.That(timer.TryTakeCountdownSecond(), Is.False);
+    }
+
+    // polls four times a second, like the rest overlay
+    private int CountCountdownSeconds(int seconds)
+    {
+        var count = 0;
+        for (var i = 0; i < seconds * 4; i++)
+        {
+            if (timer.TryTakeCountdownSecond())
+            {
+                count++;
+            }
+
+            time.Advance(0.25);
+        }
+
+        return count;
+    }
+
     private sealed class FakeTime : TimeProvider
     {
         private DateTimeOffset now = new(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
 
         public override DateTimeOffset GetUtcNow() => now;
 
-        public void Advance(int seconds) => now += TimeSpan.FromSeconds(seconds);
+        public void Advance(double seconds) => now += TimeSpan.FromSeconds(seconds);
     }
 }

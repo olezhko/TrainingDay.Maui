@@ -43,6 +43,13 @@ public static class Settings
         set => Preferences.Set(nameof(IsAutoRestEnabled), value);
     }
 
+    /// <summary>Beep during the last seconds of a rest.</summary>
+    public static bool IsRestSoundEnabled
+    {
+        get => Preferences.Get(nameof(IsRestSoundEnabled), true);
+        set => Preferences.Set(nameof(IsRestSoundEnabled), value);
+    }
+
     public static bool IsTrainingNotFinished
     {
         get => Preferences.Get(nameof(IsTrainingNotFinished), false);

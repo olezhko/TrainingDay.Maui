@@ -21,11 +21,15 @@ public partial class RestOverlay : ContentView
 
     private readonly RestTimer restTimer = new(TimeProvider.System);
     private readonly RingDrawable ringDrawable = new();
+    private readonly IRestSoundPlayer? soundPlayer;
     private IDispatcherTimer? ticker;
 
     public RestOverlay()
     {
         InitializeComponent();
+
+        // resolved here, not on the first beep, so the sound is loaded in time
+        soundPlayer = IPlatformApplication.Current?.Services.GetService<IRestSoundPlayer>();
 
         Ring.Drawable = ringDrawable;
         SubtractButton.Text = string.Format(AppResources.RestSubtractSecondsFormat, AdjustSeconds);
@@ -106,6 +110,11 @@ public partial class RestOverlay : ContentView
         {
             End();
             return;
+        }
+
+        if (restTimer.TryTakeCountdownSecond() && Settings.IsRestSoundEnabled)
+        {
+            soundPlayer?.PlayBeep();
         }
 
         UpdateTime();
