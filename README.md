@@ -14,6 +14,9 @@ Add, remove, or update exercises within workouts, and organize them effortlessly
 Pre-Built Exercise Library
 Access a comprehensive collection of exercises, each with detailed instructions — including 20 resistance-band exercises covering back, chest, shoulders, arms, legs, glutes, core and calves.
 
+Ready-Made Workouts
+Choose from 30 ready-made workouts: gym, dumbbells, resistance band, pull-up bar or no equipment at all, from a 10-minute stretch to a full strength session. Pick a goal, filter by the equipment you have, length, level and muscles, and preview the exercises before adding a workout to your trainings.
+
 Personalized Exercise Settings
 Configure sets, reps, and weights for each exercise.
 

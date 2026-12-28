@@ -99,8 +99,14 @@ DB: reads `TrainingEntity`, `LastTrainingEntity` (last performed date).
 
 ### PreparedTrainingsPage
 **ViewModel:** `PreparedTrainingsPageViewModel`  
-Gallery of 12 built-in workout templates (Beginner, Morning, Cardio, Abs, etc.) plus a "Create Custom" button and an AI questionnaire entry point. Selecting a template saves a new `TrainingEntity` and its `TrainingExerciseEntity` rows, then navigates to `TrainingExercisesPage`.  
-DB: reads `ExerciseEntity`; writes `TrainingEntity`, `TrainingExerciseEntity`, `SuperSetEntity`.
+Gallery of 30 built-in workouts (`PreparedWorkoutCatalog` in `Models/PreparedWorkouts/`) plus a "Create Custom" button and an AI questionnaire entry point. Goal chips (one selected) and a filter button with the number of active filters, which opens `PreparedWorkoutFilterSheet`: equipment the user has (a workout matches when it needs nothing else), length, level and target muscles. The sheet edits a draft (`PreparedWorkoutFilterViewModel`) with a live result count; only its main button applies it. Rules are in `PreparedWorkoutFilter.Matches`. The catalogue is loaded once per page instance; filters last until the page is left. Tapping a card opens `PreparedWorkoutPreviewPage`.  
+To add a workout: an entry in `PreparedWorkoutCatalog` (exercises by `CodeNum`), name and description in every `AppResources*.resx` and the designer file, and an embedded photo in `Resources/Images/prepared`. Equipment comes from the exercise tags, targets are assigned by hand.  
+DB: reads `ExerciseEntity`; "Create Custom" writes `TrainingEntity`, `TrainingExerciseEntity`.
+
+### PreparedWorkoutPreviewPage
+**ViewModel:** `PreparedWorkoutPreviewPageViewModel` (query parameter `PreparedWorkout`)  
+Photo, description, length, level, equipment, muscles and exercises with their sets; supersets are marked. Nothing is saved until "Add to my trainings", which opens the new training in `TrainingExercisesPage`. `PreparedWorkoutService` builds the sets: their number from the catalogue, repetitions / time from the workout's level in `exercise_levels.json`, weights at 80 % of the level weight (the middle between the questionnaire's values for men and women).  
+DB: writes `TrainingEntity`, `TrainingExerciseEntity`, `SuperSetEntity` (through `WorkoutWriter`, shared with the questionnaire).
 
 ### TrainingExercisesPage
 **ViewModel:** `TrainingExercisesPageViewModel`  
