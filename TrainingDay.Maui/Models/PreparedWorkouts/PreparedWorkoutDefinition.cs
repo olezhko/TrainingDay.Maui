@@ -4,15 +4,13 @@ using TrainingDay.Maui.Resources.Strings;
 namespace TrainingDay.Maui.Models.PreparedWorkouts;
 
 /// <summary>One entry of the <see cref="PreparedWorkoutCatalog"/>.</summary>
-/// <param name="Id">Stable id, used for analytics.</param>
-/// <param name="NameKey">Key of the name in <see cref="AppResources"/>.</param>
+/// <param name="NameKey">Key of the name in <see cref="AppResources"/>; unique, also identifies the workout in analytics.</param>
 /// <param name="DescriptionKey">Key of the one-sentence description in <see cref="AppResources"/>.</param>
 /// <param name="Image">File name in <c>Resources/Images/prepared</c>.</param>
 /// <param name="Sets">Sets per exercise; exercises by time have one duration instead.</param>
 /// <param name="Minutes">Estimated length, rests included.</param>
 /// <param name="CodeNums">Library exercises in workout order.</param>
 public sealed record PreparedWorkoutDefinition(
-    string Id,
     string NameKey,
     string DescriptionKey,
     string Image,

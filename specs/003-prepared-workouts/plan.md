@@ -40,9 +40,9 @@ public enum PreparedWorkoutGoal { StrengthAndMuscle, GeneralFitness, FatLossAndC
 public enum PreparedWorkoutTarget { FullBody, Chest, Back, Shoulders, Arms, Abdominals, Legs }
 public enum PreparedWorkoutLength { Short, Medium, Long }   // ≤ 20, ≤ 45, > 45 min
 
-// One catalogue entry; Id is stable and used for analytics
+// One catalogue entry; NameKey is unique and used for analytics
 public sealed record PreparedWorkoutDefinition(
-    string Id, string NameKey, string DescriptionKey, string Image,
+    string NameKey, string DescriptionKey, string Image,
     PreparedWorkoutGoal Goal, WorkoutLevel Level, int Sets, int Minutes,
     IReadOnlyList<PreparedWorkoutTarget> Targets,
     IReadOnlyList<int> CodeNums,
@@ -111,7 +111,7 @@ change to its catalogue entry.
 
 | File | Covers |
 |---|---|
-| `PreparedWorkoutCatalogTests` | Runs against the real library JSON: all `CodeNum`s exist, none twice in a workout, every target worked, supersets only reference own exercises, ids unique, texts present in all 5 languages, photo exists |
+| `PreparedWorkoutCatalogTests` | Runs against the real library JSON: all `CodeNum`s exist, none twice in a workout, every target worked, supersets only reference own exercises, name keys unique, texts present in all 5 languages, photo exists |
 | `PreparedWorkoutFilterTests` | Every rule of US-3, the limits 20 and 45 min, AND between filters, every single option returns something |
 | `PreparedWorkoutServiceTests` | Sets per workout, 80 % weight in kg and lbs, bodyweight stays 0, time, supersets, order |
 | `WorkoutQuestinariumServiceTests` (existing) | Must pass unchanged after the extraction |

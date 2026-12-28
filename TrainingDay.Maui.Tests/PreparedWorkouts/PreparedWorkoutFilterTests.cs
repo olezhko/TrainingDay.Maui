@@ -122,5 +122,5 @@ public class PreparedWorkoutFilterTests
     private static PreparedWorkout[] Filter(PreparedWorkoutFilter filter) => All.Where(filter.Matches).ToArray();
 
     private static PreparedWorkout Workout(PreparedWorkoutGoal goal, WorkoutLevel level, int minutes, PreparedWorkoutTarget[] targets, params WorkoutEquipment[] equipment) =>
-        new(new PreparedWorkoutDefinition("id", "name", "description", "image.png", goal, level, 3, minutes, targets, []), equipment.ToHashSet(), []);
+        new(new PreparedWorkoutDefinition("name", "description", "image.png", goal, level, 3, minutes, targets, []), equipment.ToHashSet(), []);
 }

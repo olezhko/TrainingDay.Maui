@@ -13,10 +13,10 @@ public class PreparedWorkoutCatalogTests
     private static IReadOnlyList<PreparedWorkoutDefinition> Workouts => PreparedWorkoutCatalog.Workouts;
 
     [Test]
-    public void Ids_AreUnique()
+    public void NameKeys_AreUnique()
     {
         Assert.That(Workouts, Has.Count.EqualTo(30));
-        Assert.That(Workouts.Select(item => item.Id), Is.Unique);
+        Assert.That(Workouts.Select(item => item.NameKey), Is.Unique);
     }
 
     [TestCaseSource(nameof(Workouts))]

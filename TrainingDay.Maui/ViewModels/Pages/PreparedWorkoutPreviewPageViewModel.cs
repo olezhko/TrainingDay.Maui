@@ -66,7 +66,7 @@ public sealed class PreparedWorkoutPreviewPageViewModel : BaseViewModel, IQueryA
         HasSuggestedWeights = Exercises.Any(item => item.HasWeight);
 
         OnPropertyChanged(string.Empty);
-        LoggingService.TrackEvent($"{nameof(PreparedWorkoutPreviewPage)}: opened {definition.Id}");
+        LoggingService.TrackEvent($"{nameof(PreparedWorkoutPreviewPage)}: opened {definition.NameKey}");
     }
 
     private async Task AddAsync()
@@ -79,7 +79,7 @@ public sealed class PreparedWorkoutPreviewPageViewModel : BaseViewModel, IQueryA
         try
         {
             var trainingId = await Task.Run(() => preparedWorkoutService.CreateTraining(workout.Definition.Name, workout.Exercises));
-            LoggingService.TrackEvent($"{nameof(PreparedWorkoutPreviewPage)}: added {workout.Definition.Id}");
+            LoggingService.TrackEvent($"{nameof(PreparedWorkoutPreviewPage)}: added {workout.Definition.NameKey}");
             await Shell.Current.GoToAsync($"//workouts/{nameof(TrainingExercisesPage)}?{nameof(TrainingExercisesPageViewModel.ItemId)}={trainingId}");
         }
         catch (Exception e)

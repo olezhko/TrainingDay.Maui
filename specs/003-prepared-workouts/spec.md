@@ -208,7 +208,7 @@ Weak spots: no strength & muscle workout without any equipment, and only three f
 
 ## 7. Success metrics
 
-Analytics events without personal data: preview opened and workout added (with the workout's id),
+Analytics events without personal data: preview opened and workout added (with the workout's name key),
 filter used (which kind), nothing found. Useful numbers: share of previews that end in adding, share
 of visits that end without any workout, and which workouts nobody picks.
 

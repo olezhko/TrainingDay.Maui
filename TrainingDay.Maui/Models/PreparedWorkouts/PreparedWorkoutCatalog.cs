@@ -11,7 +11,7 @@ public static class PreparedWorkoutCatalog
 {
     public static IReadOnlyList<PreparedWorkoutDefinition> Workouts { get; } =
     [
-        new("beginners", nameof(AppResources.PreparedTrainingForBeginners), nameof(AppResources.PreparedInfoTrainingForBeginners), "begin.png",
+        new(nameof(AppResources.PreparedTrainingForBeginners), nameof(AppResources.PreparedInfoTrainingForBeginners), "begin.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Beginner, Sets: 2, Minutes: 30,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -25,7 +25,7 @@ public static class PreparedWorkoutCatalog
                 43, // Crunch on the bench
             ]),
 
-        new("morning", nameof(AppResources.PreparedMorningWorkout), nameof(AppResources.PreparedInfoMorningWorkout), "morning.png",
+        new(nameof(AppResources.PreparedMorningWorkout), nameof(AppResources.PreparedInfoMorningWorkout), "morning.png",
             PreparedWorkoutGoal.MobilityAndRecovery, WorkoutLevel.Beginner, Sets: 2, Minutes: 15,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -39,7 +39,7 @@ public static class PreparedWorkoutCatalog
                 115, // Curtsy Lunge
             ]),
 
-        new("fitness", nameof(AppResources.PreparedFitnessString), nameof(AppResources.PreparedInfoFitness), "home.png",
+        new(nameof(AppResources.PreparedFitnessString), nameof(AppResources.PreparedInfoFitness), "home.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Intermediate, Sets: 3, Minutes: 40,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -52,7 +52,7 @@ public static class PreparedWorkoutCatalog
                 118, // Pilates Crunch
             ]),
 
-        new("cardio", nameof(AppResources.PreparedCardioString), nameof(AppResources.PreparedInfoCardio), "cardio.png",
+        new(nameof(AppResources.PreparedCardioString), nameof(AppResources.PreparedInfoCardio), "cardio.png",
             PreparedWorkoutGoal.FatLossAndCardio, WorkoutLevel.Beginner, Sets: 2, Minutes: 20,
             [],
             [
@@ -64,7 +64,7 @@ public static class PreparedWorkoutCatalog
                 182, // Seated Marching
             ]),
 
-        new("flat_stomach", nameof(AppResources.PreparedNiceStomach), nameof(AppResources.PreparedInfoNiceStomach), "flat_stomach.png",
+        new(nameof(AppResources.PreparedNiceStomach), nameof(AppResources.PreparedInfoNiceStomach), "flat_stomach.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 40,
             [PreparedWorkoutTarget.Abdominals],
             [
@@ -75,7 +75,7 @@ public static class PreparedWorkoutCatalog
                 126, // Plank (elbows)
             ]),
 
-        new("home_full_body", nameof(AppResources.PreparedHomeString), nameof(AppResources.PreparedInfoHome), "home.png",
+        new(nameof(AppResources.PreparedHomeString), nameof(AppResources.PreparedInfoHome), "home.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Beginner, Sets: 2, Minutes: 30,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -89,7 +89,7 @@ public static class PreparedWorkoutCatalog
                 126, // Plank (elbows)
             ]),
 
-        new("wide_shoulders", nameof(AppResources.PreparedWideShoulders), nameof(AppResources.PreparedInfoWideShoulders), "wide_shoulders.png",
+        new(nameof(AppResources.PreparedWideShoulders), nameof(AppResources.PreparedInfoWideShoulders), "wide_shoulders.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 50,
             [PreparedWorkoutTarget.Shoulders],
             [
@@ -100,7 +100,7 @@ public static class PreparedWorkoutCatalog
                 3, // Upright Barbell Row
             ]),
 
-        new("strong_back", nameof(AppResources.PreparedBackReady), nameof(AppResources.PreparedInfoBackReady), "back.png",
+        new(nameof(AppResources.PreparedBackReady), nameof(AppResources.PreparedInfoBackReady), "back.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Advanced, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.Back],
             [
@@ -112,7 +112,7 @@ public static class PreparedWorkoutCatalog
                 73, // Hyperextension
             ]),
 
-        new("upper_body", nameof(AppResources.PreparedMaximumUpperBody), nameof(AppResources.PreparedInfoMaximumUpperBody), "up.png",
+        new(nameof(AppResources.PreparedMaximumUpperBody), nameof(AppResources.PreparedInfoMaximumUpperBody), "up.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Advanced, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.Chest, PreparedWorkoutTarget.Back, PreparedWorkoutTarget.Shoulders, PreparedWorkoutTarget.Arms],
             [
@@ -124,7 +124,7 @@ public static class PreparedWorkoutCatalog
                 27, // Triceps rope push-down
             ]),
 
-        new("strong_arms", nameof(AppResources.PreparedArmsStrength), nameof(AppResources.PreparedInfoArmsStrength), "arms.png",
+        new(nameof(AppResources.PreparedArmsStrength), nameof(AppResources.PreparedInfoArmsStrength), "arms.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.Arms],
             [
@@ -136,7 +136,7 @@ public static class PreparedWorkoutCatalog
                 14, // Hammer Curls
             ]),
 
-        new("strong_legs", nameof(AppResources.PreparedFootTraining), nameof(AppResources.PreparedInfoFootTraining), "legs_and_glutes.png",
+        new(nameof(AppResources.PreparedFootTraining), nameof(AppResources.PreparedInfoFootTraining), "legs_and_glutes.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Advanced, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.Legs],
             [
@@ -148,7 +148,7 @@ public static class PreparedWorkoutCatalog
                 77, // Machine standing calf raise
             ]),
 
-        new("biceps_triceps", nameof(AppResources.PreparedBicepsTricepsSuperSet), nameof(AppResources.PreparedInfoBicepsTricepsSuperSet), "biceps_triceps.png",
+        new(nameof(AppResources.PreparedBicepsTricepsSuperSet), nameof(AppResources.PreparedInfoBicepsTricepsSuperSet), "biceps_triceps.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.Arms],
             [
@@ -163,7 +163,7 @@ public static class PreparedWorkoutCatalog
             SuperSets = [[13, 22], [18, 24], [14, 27]],
         },
 
-        new("barbell_strength", nameof(AppResources.PreparedBarbellStrength), nameof(AppResources.PreparedInfoBarbellStrength), "legs_and_glutes.png",
+        new(nameof(AppResources.PreparedBarbellStrength), nameof(AppResources.PreparedInfoBarbellStrength), "barbell_strength.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Advanced, Sets: 5, Minutes: 60,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -173,7 +173,7 @@ public static class PreparedWorkoutCatalog
                 4, // Standing barbell Press
             ]),
 
-        new("push_day", nameof(AppResources.PreparedPushDay), nameof(AppResources.PreparedInfoPushDay), "up.png",
+        new(nameof(AppResources.PreparedPushDay), nameof(AppResources.PreparedInfoPushDay), "push_day.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 50,
             [PreparedWorkoutTarget.Chest, PreparedWorkoutTarget.Shoulders, PreparedWorkoutTarget.Arms],
             [
@@ -184,7 +184,7 @@ public static class PreparedWorkoutCatalog
                 27, // Triceps rope push-down
             ]),
 
-        new("pull_day", nameof(AppResources.PreparedPullDay), nameof(AppResources.PreparedInfoPullDay), "back.png",
+        new(nameof(AppResources.PreparedPullDay), nameof(AppResources.PreparedInfoPullDay), "pull_day.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.Back, PreparedWorkoutTarget.Arms],
             [
@@ -196,7 +196,7 @@ public static class PreparedWorkoutCatalog
                 14, // Hammer Curls
             ]),
 
-        new("chest", nameof(AppResources.PreparedChest), nameof(AppResources.PreparedInfoChest), "chest.png",
+        new(nameof(AppResources.PreparedChest), nameof(AppResources.PreparedInfoChest), "chest.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 50,
             [PreparedWorkoutTarget.Chest],
             [
@@ -207,7 +207,7 @@ public static class PreparedWorkoutCatalog
                 41, // Cable Crossover
             ]),
 
-        new("glutes_gym", nameof(AppResources.PreparedGlutesGym), nameof(AppResources.PreparedInfoGlutesGym), "legs_and_glutes.png",
+        new(nameof(AppResources.PreparedGlutesGym), nameof(AppResources.PreparedInfoGlutesGym), "glutes_gym.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 50,
             [PreparedWorkoutTarget.Legs],
             [
@@ -218,7 +218,7 @@ public static class PreparedWorkoutCatalog
                 125, // Machine seated hip abduction
             ]),
 
-        new("machines_full_body", nameof(AppResources.PreparedMachinesFullBody), nameof(AppResources.PreparedInfoMachinesFullBody), "biceps_triceps.png",
+        new(nameof(AppResources.PreparedMachinesFullBody), nameof(AppResources.PreparedInfoMachinesFullBody), "machines_full_body.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Beginner, Sets: 2, Minutes: 30,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -231,7 +231,7 @@ public static class PreparedWorkoutCatalog
                 73, // Hyperextension
             ]),
 
-        new("dumbbells_full_body", nameof(AppResources.PreparedDumbbellsFullBody), nameof(AppResources.PreparedInfoDumbbellsFullBody), "arms.png",
+        new(nameof(AppResources.PreparedDumbbellsFullBody), nameof(AppResources.PreparedInfoDumbbellsFullBody), "dumbbells_full_body.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Beginner, Sets: 2, Minutes: 25,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -244,7 +244,7 @@ public static class PreparedWorkoutCatalog
                 126, // Plank (elbows)
             ]),
 
-        new("dumbbells_upper_body", nameof(AppResources.PreparedDumbbellsUpperBody), nameof(AppResources.PreparedInfoDumbbellsUpperBody), "shoulders.png",
+        new(nameof(AppResources.PreparedDumbbellsUpperBody), nameof(AppResources.PreparedInfoDumbbellsUpperBody), "dumbbells_upper_body.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Intermediate, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.Chest, PreparedWorkoutTarget.Back, PreparedWorkoutTarget.Shoulders, PreparedWorkoutTarget.Arms],
             [
@@ -256,7 +256,7 @@ public static class PreparedWorkoutCatalog
                 29, // Dumbbell One-Arm Triceps
             ]),
 
-        new("band_full_body", nameof(AppResources.PreparedBandFullBody), nameof(AppResources.PreparedInfoBandFullBody), "fitness.png",
+        new(nameof(AppResources.PreparedBandFullBody), nameof(AppResources.PreparedInfoBandFullBody), "band_full_body.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Beginner, Sets: 2, Minutes: 30,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -269,7 +269,7 @@ public static class PreparedWorkoutCatalog
                 170, // Resistance Band Triceps Pushdown
             ]),
 
-        new("band_glutes", nameof(AppResources.PreparedBandGlutes), nameof(AppResources.PreparedInfoBandGlutes), "fitness.png",
+        new(nameof(AppResources.PreparedBandGlutes), nameof(AppResources.PreparedInfoBandGlutes), "band_glutes.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Beginner, Sets: 3, Minutes: 40,
             [PreparedWorkoutTarget.Legs],
             [
@@ -280,7 +280,7 @@ public static class PreparedWorkoutCatalog
                 176, // Resistance Band Glute Kickback
             ]),
 
-        new("home_glutes", nameof(AppResources.PreparedHomeGlutes), nameof(AppResources.PreparedInfoHomeGlutes), "home.png",
+        new(nameof(AppResources.PreparedHomeGlutes), nameof(AppResources.PreparedInfoHomeGlutes), "home_glutes.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Beginner, Sets: 2, Minutes: 25,
             [PreparedWorkoutTarget.Legs],
             [
@@ -292,7 +292,7 @@ public static class PreparedWorkoutCatalog
                 184, // Standing Side Leg Raise
             ]),
 
-        new("home_abs", nameof(AppResources.PreparedHomeAbs), nameof(AppResources.PreparedInfoHomeAbs), "flat_stomach.png",
+        new(nameof(AppResources.PreparedHomeAbs), nameof(AppResources.PreparedInfoHomeAbs), "home_abs.png",
             PreparedWorkoutGoal.GeneralFitness, WorkoutLevel.Beginner, Sets: 2, Minutes: 20,
             [PreparedWorkoutTarget.Abdominals],
             [
@@ -305,7 +305,7 @@ public static class PreparedWorkoutCatalog
                 126, // Plank (elbows)
             ]),
 
-        new("hiit", nameof(AppResources.PreparedHiit), nameof(AppResources.PreparedInfoHiit), "cardio.png",
+        new(nameof(AppResources.PreparedHiit), nameof(AppResources.PreparedInfoHiit), "hiit.png",
             PreparedWorkoutGoal.FatLossAndCardio, WorkoutLevel.Advanced, Sets: 3, Minutes: 20,
             [],
             [
@@ -316,7 +316,7 @@ public static class PreparedWorkoutCatalog
                 134, // Jumping Lunges
             ]),
 
-        new("cardio_machines", nameof(AppResources.PreparedCardioMachines), nameof(AppResources.PreparedInfoCardioMachines), "cardio.png",
+        new(nameof(AppResources.PreparedCardioMachines), nameof(AppResources.PreparedInfoCardioMachines), "cardio_machines.png",
             PreparedWorkoutGoal.FatLossAndCardio, WorkoutLevel.Beginner, Sets: 2, Minutes: 30,
             [],
             [
@@ -325,7 +325,7 @@ public static class PreparedWorkoutCatalog
                 97, // Rowing Machine (Indoor Rower)
             ]),
 
-        new("street_workout", nameof(AppResources.PreparedStreetWorkout), nameof(AppResources.PreparedInfoStreetWorkout), "press.png",
+        new(nameof(AppResources.PreparedStreetWorkout), nameof(AppResources.PreparedInfoStreetWorkout), "street_workout.png",
             PreparedWorkoutGoal.StrengthAndMuscle, WorkoutLevel.Advanced, Sets: 4, Minutes: 60,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -337,7 +337,7 @@ public static class PreparedWorkoutCatalog
                 84, // Bodyweight squat
             ]),
 
-        new("gentle_start", nameof(AppResources.PreparedGentleStart), nameof(AppResources.PreparedInfoGentleStart), "home.png",
+        new(nameof(AppResources.PreparedGentleStart), nameof(AppResources.PreparedInfoGentleStart), "gentle_start.png",
             PreparedWorkoutGoal.MobilityAndRecovery, WorkoutLevel.Beginner, Sets: 2, Minutes: 15,
             [PreparedWorkoutTarget.FullBody],
             [
@@ -351,7 +351,7 @@ public static class PreparedWorkoutCatalog
                 187, // Single-Leg Stand
             ]),
 
-        new("stretch", nameof(AppResources.PreparedStretch), nameof(AppResources.PreparedInfoStretch), "morning.png",
+        new(nameof(AppResources.PreparedStretch), nameof(AppResources.PreparedInfoStretch), "stretch.png",
             PreparedWorkoutGoal.MobilityAndRecovery, WorkoutLevel.Beginner, Sets: 2, Minutes: 10,
             [],
             [
@@ -363,7 +363,7 @@ public static class PreparedWorkoutCatalog
                 189, // Standing Calf Stretch at Wall
             ]),
 
-        new("core_posture", nameof(AppResources.PreparedCorePosture), nameof(AppResources.PreparedInfoCorePosture), "morning.png",
+        new(nameof(AppResources.PreparedCorePosture), nameof(AppResources.PreparedInfoCorePosture), "core_posture.png",
             PreparedWorkoutGoal.MobilityAndRecovery, WorkoutLevel.Beginner, Sets: 2, Minutes: 10,
             [PreparedWorkoutTarget.Abdominals, PreparedWorkoutTarget.Back],
             [

@@ -23,7 +23,7 @@
             </CollectionView.ItemsLayout>
             <CollectionView.Header>
                 <VerticalStackLayout Spacing="8" Padding="0,10">
-                    <Border HeightRequest="200" Padding="0" Stroke="Transparent" StrokeShape="RoundRectangle 20">
+                    <Border HeightRequest="300" Padding="0" Stroke="Transparent" StrokeShape="RoundRectangle 20">
                         <Image Aspect="AspectFill" Source="{Binding Image}"/>
                     </Border>
                     <Label Text="{Binding Name}" FontSize="20" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1"/>

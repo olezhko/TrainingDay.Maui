@@ -63,19 +63,32 @@
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="viewModels:PreparedTrainingViewModel">
-                        <Border Style="{StaticResource BorderCellStyle}" HeightRequest="300" SemanticProperties.Description="{Binding AccessibleText}">
+                        <Border Style="{StaticResource BorderCellStyle}" Padding="0" SemanticProperties.Description="{Binding AccessibleText}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ItemSelectedCommand, Source={RelativeSource AncestorType={x:Type pages:PreparedTrainingsPageViewModel}}, x:DataType=pages:PreparedTrainingsPageViewModel}"
                                                       CommandParameter="{Binding .}"/>
                             </Border.GestureRecognizers>
-                            <VerticalStackLayout Spacing="6">
-                                <Border HeightRequest="150" Padding="0" Stroke="Transparent" StrokeShape="RoundRectangle 14">
+                            <!-- one-line texts and a fixed photo keep every card the same height, which MeasureFirstItem relies on -->
+                            <VerticalStackLayout>
+                                <Grid HeightRequest="160">
                                     <Image Aspect="AspectFill" Source="{Binding Image}"/>
-                                </Border>
-                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" MaxLines="2" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding Facts}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding EquipmentText}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation"
-                                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+                                    <!-- the name grows upwards over the photo; the shade keeps it readable on light photos -->
+                                    <Grid VerticalOptions="End" Padding="10,28,10,8">
+                                        <Grid.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#00000000" Offset="0"/>
+                                                <GradientStop Color="#99000000" Offset="0.4"/>
+                                                <GradientStop Color="#D9000000" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Grid.Background>
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" TextColor="White" MaxLines="2" LineBreakMode="TailTruncation"/>
+                                    </Grid>
+                                </Grid>
+                                <VerticalStackLayout Padding="10,8,10,10" Spacing="2">
+                                    <Label Text="{Binding Facts}" FontSize="12" MaxLines="1" LineBreakMode="TailTruncation"/>
+                                    <Label Text="{Binding EquipmentText}" FontSize="12" MaxLines="1" LineBreakMode="TailTruncation"
+                                           TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>
+                                </VerticalStackLayout>
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>

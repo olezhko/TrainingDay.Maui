@@ -14,7 +14,7 @@ public class PreparedWorkoutServiceTests
     [Test]
     public async Task Build_UsesSetsOfTheWorkout_AndRepetitionsOfTheLevel()
     {
-        var workout = await GetAsync("barbell_strength");
+        var workout = await GetAsync("PreparedBarbellStrength");
         var levels = await ExerciseLevelValuesProvider.LoadAsync();
 
         foreach (var exercise in workout.Exercises)
@@ -29,7 +29,7 @@ public class PreparedWorkoutServiceTests
     [TestCase(MeasureWeightTypes.Lbs, 2.20462)]
     public async Task Build_SuggestsEightyPercentOfTheLevelWeight(MeasureWeightTypes unit, double unitsInKilogram)
     {
-        var workout = await GetAsync("barbell_strength", unit);
+        var workout = await GetAsync("PreparedBarbellStrength", unit);
         var levels = await ExerciseLevelValuesProvider.LoadAsync();
 
         foreach (var exercise in workout.Exercises)
@@ -43,7 +43,7 @@ public class PreparedWorkoutServiceTests
     [Test]
     public async Task Build_BodyweightExercises_HaveNoWeight_AndTimedOnesADuration()
     {
-        var workout = await GetAsync("home_full_body");
+        var workout = await GetAsync("PreparedHomeString");
 
         var plank = workout.Exercises.Single(item => item.Exercise.CodeNum == 126);
         Assert.That(JsonSerializer.Deserialize<TimeSpan>(plank.WeightAndRepsString), Is.GreaterThan(TimeSpan.Zero));
@@ -64,7 +64,7 @@ public class PreparedWorkoutServiceTests
     [Test]
     public async Task CreateTraining_SavesExercisesInOrder_WithSuperSets()
     {
-        var workout = await GetAsync("biceps_triceps");
+        var workout = await GetAsync("PreparedBicepsTricepsSuperSet");
         var repository = new FakeRepository();
 
         int trainingId = new PreparedWorkoutService(repository).CreateTraining("My training", workout.Exercises);
@@ -84,19 +84,19 @@ public class PreparedWorkoutServiceTests
     [Test]
     public async Task PreviewRow_ShowsSetsWeightAndTime()
     {
-        var strength = new PreparedWorkoutExerciseViewModel((await GetAsync("barbell_strength")).Exercises[0], 0, "kg ");
+        var strength = new PreparedWorkoutExerciseViewModel((await GetAsync("PreparedBarbellStrength")).Exercises[0], 0, "kg ");
         Assert.That(strength.SetsText, Does.StartWith("5 × ").And.EndsWith(" kg"));
         Assert.That(strength.HasWeight, Is.True);
 
-        var squat = new PreparedWorkoutExerciseViewModel((await GetAsync("home_full_body")).Exercises[0], 0, "kg ");
+        var squat = new PreparedWorkoutExerciseViewModel((await GetAsync("PreparedHomeString")).Exercises[0], 0, "kg ");
         Assert.That(squat.SetsText, Does.Match(@"^2 × \d+$"));
 
-        var bike = new PreparedWorkoutExerciseViewModel((await GetAsync("cardio_machines")).Exercises[0], 0, "kg ");
+        var bike = new PreparedWorkoutExerciseViewModel((await GetAsync("PreparedCardioMachines")).Exercises[0], 0, "kg ");
         Assert.That(bike.SetsText, Does.Match(@"^\d+ \S+$"));
     }
 
-    private static async Task<PreparedWorkout> GetAsync(string id, MeasureWeightTypes unit = MeasureWeightTypes.Kilograms) =>
-        (await PreparedWorkoutTestData.BuildAsync(unit)).Single(item => item.Definition.Id == id);
+    private static async Task<PreparedWorkout> GetAsync(string nameKey, MeasureWeightTypes unit = MeasureWeightTypes.Kilograms) =>
+        (await PreparedWorkoutTestData.BuildAsync(unit)).Single(item => item.Definition.NameKey == nameKey);
 
     private static List<WeightAndRepsSet> Sets(GeneratedWorkoutExercise exercise) =>
         JsonSerializer.Deserialize<List<WeightAndRepsSet>>(exercise.WeightAndRepsString)!;

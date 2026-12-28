@@ -39,7 +39,7 @@ public sealed class PreparedWorkoutService(IRepository repository) : IPreparedWo
             var workouts = Build(PreparedWorkoutCatalog.Workouts, repository.GetExerciseItems(), levels, weightUnit);
             foreach (var workout in workouts.Where(item => item.Exercises.Count != item.Definition.CodeNums.Count))
             {
-                LoggingService.TrackEvent($"{nameof(PreparedWorkoutService)}: exercises missing in {workout.Definition.Id}");
+                LoggingService.TrackEvent($"{nameof(PreparedWorkoutService)}: exercises missing in {workout.Definition.NameKey}");
             }
 
             return workouts;
